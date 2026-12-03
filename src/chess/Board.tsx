@@ -250,7 +250,7 @@ export const Board = memo(function Board(props: Props) {
         return move.captured || move.flags.includes('e') ? <circle key={'d' + move.to + (move.promotion ?? '')} className="target capture" cx={x + 50} cy={y + 50} r="44" />
           : <circle key={'d' + move.to + (move.promotion ?? '')} className="target" cx={x + 50} cy={y + 50} r="15" />
       })}
-      {drawn.circles.map((square) => { const [x, y] = xy(square); return <circle key={'c' + square} className="drawn-circle" cx={x + 50} cy={y + 50} r="43" /> })}
+      {drawn.circles.map((square) => { const [x, y] = xy(square); return <rect key={'c' + square} className="drawn-square" x={x} y={y} width="100" height="100" /> })}
       {!hidePieces && <g className={'pieces' + (animate ? ' animate' : '')}>
         {tracked.map((piece) => {
           if (drag?.id === piece.id) return null

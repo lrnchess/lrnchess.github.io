@@ -22,8 +22,9 @@
 .board.colorblind .mark.good rect { stroke: #2c6fd6; fill: rgba(44, 111, 214, 0.25); }
 .board.colorblind .mark.bad rect { stroke: #e08b00; fill: rgba(224, 139, 0, 0.28); }
 /* Right-click annotations: a clean red ring inside the square, like a pen circle on a printed diagram. */
-.board .drawn-circle { fill: none; stroke: #d6402b; stroke-width: 6.5; opacity: 0.85; }
-.board.colorblind .drawn-circle { stroke: #e08b00; }
+/* Right-click marks the whole square, under the piece so it stays readable. */
+.board .drawn-square { fill: #d6402b; opacity: 0.62; }
+.board.colorblind .drawn-square { fill: #e08b00; }
 .board .cursor { fill: none; stroke: var(--gold-strong); stroke-width: 5; }
 .board .pieces .piece { will-change: transform; }
 .board .pieces.animate .piece { transition: transform 300ms var(--ease); }
