@@ -48,6 +48,16 @@ test('every skill check and every concept stage produces solvable exercises', as
   }
 })
 
+test('a lesson that is not about mating never shows a mate puzzle (Lichess "opening" only means early in the game)', async () => {
+  for (const concept of concepts.filter((item) => 'themes' in item.practice && !item.skills.includes('checkmates'))) {
+    const family = conceptFamily(concept.id, 'guided')!
+    for (let index = 0; index < 6; index++) {
+      const exercise = await family.make({ profile: buildProfile([]), challenge: 0, seen: new Set(), index, orientation: 'w', seed: index * 13 })
+      assert.ok(exercise && !exercise.themes.some((theme) => theme.startsWith('mate')), concept.id + ' gave a mate puzzle')
+    }
+  }
+})
+
 test('puzzles missed inside a lesson come back in Repetition (attempt keys carry a :check suffix)', async () => {
   const [puzzle] = JSON.parse(readFileSync('public/data/puzzles.json', 'utf8')) as { id: string }[]
   const miss = { type: 'attempt', id: 'm1', at: Date.now() - 60_000, item: 'puzzle:' + puzzle.id + ':check', context: 'lesson', family: 'puzzle',

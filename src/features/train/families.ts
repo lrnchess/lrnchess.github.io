@@ -1,4 +1,5 @@
 import { adaptiveOffset, currentLevel, pickPuzzle } from '../../core/adaptive.ts'
+import type { Puzzle } from '../../core/adaptive.ts'
 import type { AttemptContext, Skill } from '../../core/events.ts'
 import type { Profile } from '../../core/profile.ts'
 import { skillNames } from '../../core/skills.ts'
@@ -44,9 +45,11 @@ function target(context: FamilyContext, skill?: Skill) {
 const puzzleId = (item: string) => item.split(':')[1]
 const seenPuzzles = (context: FamilyContext) => new Set([...context.seen, ...context.profile.attempts.filter((attempt) => attempt.item.startsWith('puzzle:')).map((attempt) => puzzleId(attempt.item))])
 
-function themed(themes: string[] | undefined, skill?: Skill, options: { offset?: number; concept?: string; fresh?: boolean } = {}) {
+const isMate = (puzzle: Puzzle) => puzzle.themes.some((theme) => theme.startsWith('mate'))
+
+function themed(themes: string[] | undefined, skill?: Skill, options: { offset?: number; concept?: string; fresh?: boolean; allow?: (puzzle: Puzzle) => boolean } = {}) {
   return async (context: FamilyContext) => {
-    const puzzles = await loadPuzzles()
+    const puzzles = options.allow ? (await loadPuzzles()).filter(options.allow) : await loadPuzzles()
     const puzzle = pickPuzzle(puzzles, { themes, target: target(context, skill) + (options.offset ?? 0), exclude: options.fresh === false ? context.seen : seenPuzzles(context), seed: context.seed + context.index })
       ?? pickPuzzle(puzzles, { themes, target: target(context, skill), exclude: context.seen, seed: context.seed + context.index })
     if (!puzzle) return undefined
@@ -128,7 +131,10 @@ export function conceptFamily(conceptId: string, stage: 'guided' | 'independent'
   const practice = concept.practice
   const length = stage === 'guided' ? 3 : stage === 'independent' ? 5 : stage === 'mastery' ? 5 : 3
   const make = 'themes' in practice
-    ? themed(practice.themes, concept.skills[0], { concept: concept.id, offset: stage === 'guided' ? -150 : stage === 'independent' ? -50 : 0 })
+    ? themed(practice.themes, concept.skills[0], { concept: concept.id, offset: stage === 'guided' ? -150 : stage === 'independent' ? -50 : 0,
+      // Lichess tags loosely ("opening" only means early in the game), so a lesson that is not about mating never
+      // shows a mate under its title.
+      allow: (puzzle) => puzzle.rating <= (practice.maxRating ?? Infinity) && (concept.skills.includes('checkmates') || !isMate(puzzle)) })
     : practice.generator === 'coordinates' ? async (context: FamilyContext) => ({ ...coordinateExercise(context.seed + context.index, context.orientation), concept: concept.id })
     : practice.generator === 'piece-moves' ? async (context: FamilyContext) => pieceMoveExercise(context.seed + context.index)
     : practice.generator === 'best-capture' ? async (context: FamilyContext) => bestCaptureExercise(context.seed + context.index)
