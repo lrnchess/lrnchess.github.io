@@ -47,6 +47,7 @@
 - Clearer states: a spinner while sending, a thank-you only after delivery is confirmed, and a plain message if it fails or you are offline. Your report stays in the form so you can try again.
 
 **Your coach**
+- In coach games the coach warns less often and says what is actually wrong, for example "Careful: your opponent can win your queen with Qxd4." Small slips pass, a game that is already won or lost is not nagged, and after a warning it waits a couple of moves before mentioning a smaller mistake. Blunders and moves that allow checkmate are always flagged.
 - The expression picker is removed. Your owl still reacts on its own during lessons and games.
 - New plumage colours: eleven presets (the original five plus Walnut, Ebony, Claret, Royal, Teal and Lavender), any custom colour, and a reset to Gold. Shading, belly and face colours are worked out automatically, so the owl stays readable in any colour. The eyes stay closed.
 - A tidier coach panel: the preview owl stands on a small board, with appearance and teaching style in separate groups.

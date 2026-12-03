@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js'
-import type { Square } from 'chess.js'
+import type { PieceSymbol, Square } from 'chess.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Board } from '../../chess/Board.tsx'
@@ -46,7 +46,9 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   const prefs = usePrefs()
   const profile = useProfile()
   // Assistance sets how big a mistake must be (in expected points) before the coach interrupts.
-  const warnAt = { minimal: 0.3, standard: 0.15, generous: 0.1 }[prefs.coach.assistance]
+  const warnAt = { minimal: 0.3, standard: 0.2, generous: 0.12 }[prefs.coach.assistance]
+  // The player's moves since the coach last interrupted (it lets a couple pass before warning about smaller slips).
+  const sinceWarning = useRef(99)
   const [moves, setMoves] = useState<string[]>(initial?.moves ?? [])
   const [assisted, setAssisted] = useState(initial?.assisted ?? false)
   const [orientation, setOrientation] = useState(setup.color)
@@ -180,7 +182,8 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
       // Hold the computer's reply until the coach has checked the move.
       setPendingTakeback('checking')
       setMoves((list) => [...list, uci])
-      const verdict = await coachCheck(before, uci, analysisRef.current.result, played.color, warnAt)
+      const verdict = await coachCheck(before, uci, analysisRef.current.result, played.color, warnAt, sinceWarning.current)
+      sinceWarning.current = verdict ? 0 : sinceWarning.current + 1
       if (verdict) {
         setMood('concerned')
         setMessages([verdict.text])
@@ -274,21 +277,25 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   </div>
 }
 
-/** Warns only about verified big losses: the expected-score drop Stockfish measures, at the same depth. */
-async function coachCheck(before: string, uci: string, analysis: AnalysisResult, color: 'w' | 'b', warnAt: number) {
+/** Warns only about verified losses: the expected-score drop Stockfish measures, at the same depth (see coachWarning). */
+async function coachCheck(before: string, uci: string, analysis: AnalysisResult, color: 'w' | 'b', warnAt: number, sinceLast: number) {
   try {
     const { analyze } = await import('../../engine/engine.ts')
     const { expectedPoints } = await import('../../feedback/expectedPoints.ts')
+    const { coachWarning } = await import('../../feedback/coachWarning.ts')
     const chess = new Chess(before)
     chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
     if (chess.isGameOver() || analysis.source !== 'stockfish') return null
     const after = await analyze(chess.fen(), 12, 2)
     if (after.source !== 'stockfish') return null
     const side = color === 'w' ? 'white' : 'black'
-    const loss = expectedPoints(analysis.score, side) - expectedPoints(after.score, side)
-    if (loss < warnAt || analysis.bestMove === uci) return null
-    const reply = after.lines[0]?.steps[0]?.san
-    return { loss, text: 'Careful: Stockfish thinks this move costs a lot' + (reply ? '. Your opponent can answer ' + reply + '.' : '.') + ' Want to take it back?' }
+    if (analysis.bestMove === uci) return null
+    const mated = (score: AnalysisResult['score']) => score.kind === 'mate' && score.winner !== side
+    const best = after.lines[0]?.steps[0]?.san
+    let reply: { san: string; captured?: PieceSymbol } | undefined
+    try { if (best) { const answer = new Chess(chess.fen()).move(best); reply = { san: answer.san, captured: answer.captured } } } catch { /* no reply to name */ }
+    const text = coachWarning({ before: expectedPoints(analysis.score, side), after: expectedPoints(after.score, side), allowsMate: mated(after.score) && !mated(analysis.score), reply, warnAt, sinceLast })
+    return text ? { text } : null
   } catch { return null }
 }
 
