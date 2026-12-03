@@ -152,7 +152,7 @@ export default function App() {
         {visible.map((item, index) => {
           const current = item.to === '/' ? path === '/' : path === item.to || path.startsWith(item.to + '/')
           const divide = index > 0 && practice.has(visible[index - 1].id) && !practice.has(item.id)
-          return <Fragment key={item.id}>{divide && <span className="rail-divider" aria-hidden="true" />}<Link to={item.to} className={'nav-item' + (phoneNav.has(item.id) ? '' : ' secondary')} aria-current={current ? 'page' : undefined}>
+          return <Fragment key={item.id}>{divide && <span className="rail-divider" aria-hidden="true" />}<Link to={item.to} data-nav={item.id} className={'nav-item' + (phoneNav.has(item.id) ? '' : ' secondary')} aria-current={current ? 'page' : undefined}>
             <span className={'nav-square ' + (navPiece[item.id][0] === 'w' ? 'dark' : 'light')}><img className="nav-piece" src={pieceSrc(prefs.look.pieces, navPiece[item.id])} alt="" width="28" height="28" /></span><span>{t(item.label)}</span>
             {item.id === 'train' && due > 0 && <span className="count" aria-label={due + ' reviews due'}>{due}</span>}
           </Link></Fragment>
