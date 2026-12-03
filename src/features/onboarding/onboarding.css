@@ -1,0 +1,11 @@
+.onboard { display: grid; gap: 28px; max-width: 1180px; margin: 0 auto; padding-bottom: 40px; }
+.onboard-head { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.onboard-head .brand { flex-direction: row; gap: 0.4em; padding: 0; font-size: 1.4rem; }
+.onboard-head .logo-mark { width: 1.6em; height: 1.6em; }
+.onboard-progress { display: grid; gap: 6px; flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; font-size: 0.85rem; }
+.onboard-step { display: grid; gap: 22px; }
+.onboard-step .lead { max-width: 62ch; }
+.onboard-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+.onboard-welcome { display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 60vh; }
+.onboard-owl { width: 100%; max-width: 340px; aspect-ratio: 1; justify-self: center; }
+@media (max-width: 760px) { .onboard-welcome { grid-template-columns: 1fr; gap: 20px; min-height: 0; } .onboard-owl { max-width: 180px; } }

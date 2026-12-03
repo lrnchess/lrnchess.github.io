@@ -1,0 +1,13 @@
+node_modules
+dist
+.local
+*.log
+
+# Private development documents: kept on this computer, never published.
+LRNCHESS_HANDOFF/
+CLAUDE.md
+.claude/
+PROJECT_STATUS.md
+docs/REQUIREMENTS.md
+docs/SUPPORT_PLAN.md
+docs/mockups/

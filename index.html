@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a09" />
+    <meta name="description" content="lrnchess: a free, private chess academy that learns how to teach you." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/Outfit.ttf" as="font" type="font/ttf" crossorigin />
+    <title>lrnchess</title>
+    <script>
+      // Apply the saved theme before first paint so there is no flash of the wrong colours.
+      try { var p = JSON.parse(localStorage.getItem('lrnchess:prefs') || 'null'); if (p && p.look) { var r = document.documentElement; r.dataset.theme = p.look.theme || 'obsidian'; r.dataset.wallpaper = p.look.wallpaper || 'atelier'; r.style.setProperty('--text-scale', p.look.textSize || 1); if (/^#[0-9a-f]{6}$/i.test(p.look.background || '')) r.style.setProperty('--page-bg', p.look.background) } } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>lrnchess needs JavaScript to run the board and the coach.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

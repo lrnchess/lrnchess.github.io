@@ -1,0 +1,45 @@
+/* Brilliant thunderstrike and Great glow. Brilliant colour: turquoise. Nothing here takes pointer input. */
+.cele-anchor { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.cele-square { position: absolute; width: 12.5%; height: 12.5%; border-radius: 4px; }
+.cele-square.brilliant { background: radial-gradient(circle, rgba(120, 255, 235, 0.75), rgba(38, 194, 163, 0.55) 55%, rgba(38, 194, 163, 0.15));
+  box-shadow: 0 0 0 3px #3ee6cc, 0 0 40px 10px rgba(46, 224, 200, 0.75); mix-blend-mode: screen; animation: cele-square 2.6s ease-out both 0.26s; }
+.cele-square.brilliant.calm { animation: cele-square 2s ease-out both; }
+.cele-square.great { box-shadow: inset 0 0 0 4px #5b9bea, 0 0 26px 4px rgba(91, 155, 234, 0.6); background: rgba(91, 155, 234, 0.25); animation: cele-great 1.05s ease-out both; }
+@keyframes cele-square { 0% { opacity: 0; transform: scale(1.4); } 8% { opacity: 1; transform: scale(1); } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cele-great { 0% { opacity: 0; transform: scale(0.8); } 25% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1); } }
+
+.cele-layer { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+.cele-dim { position: absolute; inset: 0; background: radial-gradient(circle at var(--x) var(--y), transparent 0, transparent calc(var(--s) * 0.7), rgba(2, 8, 10, 0.82) calc(var(--s) * 3.2));
+  animation: cele-dim 2.9s ease both; }
+.cele-layer.calm .cele-dim { animation-duration: 2.2s; opacity: 0.6; }
+@keyframes cele-dim { 0% { opacity: 0; } 9% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
+.cele-flash { position: absolute; inset: 0; background: radial-gradient(circle at var(--x) var(--y), rgba(220, 255, 250, 0.95), rgba(60, 230, 205, 0.35) 40%, transparent 75%); opacity: 0; animation: cele-flash 520ms ease-out 250ms both; }
+@keyframes cele-flash { 0% { opacity: 0; } 8% { opacity: 1; } 22% { opacity: 0.25; } 30% { opacity: 0.8; } 100% { opacity: 0; } }
+.cele-bolt { position: absolute; inset: 0; overflow: visible; }
+.cele-bolt path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: cele-strike 900ms cubic-bezier(.2, .9, .2, 1) 160ms both; }
+.cele-bolt .glow { stroke: rgba(46, 224, 200, 0.55); stroke-width: 18; filter: blur(6px); }
+.cele-bolt .core { stroke: #f2fffd; stroke-width: 4; filter: drop-shadow(0 0 6px #3ee6cc) drop-shadow(0 0 16px #26c2a3); }
+.cele-bolt .fork { stroke: #9ff5e8; stroke-width: 2.5; filter: drop-shadow(0 0 6px #3ee6cc); animation-delay: 220ms; }
+@keyframes cele-strike { 0% { stroke-dashoffset: 3000; opacity: 1; } 12% { stroke-dashoffset: 0; opacity: 1; } 20% { opacity: 0.3; } 26% { opacity: 1; } 40% { opacity: 0.9; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.cele-wave { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%;
+  border: 3px solid rgba(110, 245, 225, 0.9); box-shadow: 0 0 24px rgba(46, 224, 200, 0.8), inset 0 0 18px rgba(46, 224, 200, 0.6); opacity: 0; animation: cele-wave 900ms cubic-bezier(.1, .7, .3, 1) 270ms both; }
+.cele-wave.late { animation-delay: 420ms; border-width: 2px; }
+@keyframes cele-wave { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(6); } }
+.cele-sparks { position: absolute; left: var(--x); top: var(--y); }
+.cele-sparks i { position: absolute; width: 4px; height: 14px; margin: -7px 0 0 -2px; border-radius: 2px; background: linear-gradient(#f2fffd, #3ee6cc); box-shadow: 0 0 8px #3ee6cc;
+  transform: rotate(var(--a)) translateY(0); opacity: 0; animation: cele-spark 700ms ease-out 270ms both; }
+@keyframes cele-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-10px) scaleY(1.4); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(0.4); } }
+.cele-title { position: absolute; left: var(--mid, var(--x)); top: calc(var(--y) - var(--s) * 1.25); transform: translate(-50%, -50%); display: flex; align-items: baseline; gap: 0.08em; white-space: nowrap;
+  font: italic 500 clamp(2.2rem, 5vw, 3.8rem)/1 var(--font-display); letter-spacing: 0.04em; color: #e9fffb;
+  text-shadow: 0 0 10px rgba(62, 230, 204, 0.9), 0 0 28px rgba(38, 194, 163, 0.8), 0 0 60px rgba(38, 194, 163, 0.6), 0 3px 0 #0b4a40; animation: cele-title 2.6s cubic-bezier(.2, .9, .2, 1) 380ms both; }
+.cele-title b { color: #5ff0d9; font-weight: 600; }
+.cele-layer.calm .cele-title { animation: cele-title-calm 2.1s ease both; }
+@keyframes cele-title { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); filter: blur(8px); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(0.96); filter: none; } 22% { transform: translate(-50%, -50%) scale(1.02); }
+  75% { opacity: 1; transform: translate(-50%, -58%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1); } }
+@keyframes cele-title-calm { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+.board.cele-shake { animation: cele-shake 400ms cubic-bezier(.36, .07, .19, .97); }
+@keyframes cele-shake { 10%, 90% { transform: translate(-1px, 1px); } 20%, 80% { transform: translate(3px, -2px); } 30%, 50%, 70% { transform: translate(-5px, 2px); } 40%, 60% { transform: translate(5px, -1px); } }
+@media (max-width: 760px) { .cele-title { top: calc(var(--y) - var(--s) * 1.6); } }
+/* Reduced motion: no movement at all; the glow and words simply appear and disappear. */
+[data-motion='reduced'] .cele-layer *, [data-motion='off'] .cele-layer *, [data-motion='reduced'] .cele-square, [data-motion='off'] .cele-square { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { :root[data-motion='system'] .cele-layer *, :root[data-motion='system'] .cele-square { animation: none !important; } }

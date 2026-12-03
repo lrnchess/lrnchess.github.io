@@ -1,0 +1,92 @@
+/* lrnchess design tokens. One source of truth: every component reads these; themes only swap values. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/Outfit.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', 'URW Palladio L', Georgia, serif;
+
+  --ink: #0b0a09;
+  --surface: #141210;
+  --surface-2: #1b1815;
+  --surface-3: #24201b;
+  --raise: #2c2721;
+  --line: rgba(240, 222, 188, 0.09);
+  --line-strong: rgba(240, 222, 188, 0.18);
+  --text: #f0e8d9;
+  --muted: #b0a593;
+  --faint: #8a8070;
+  --gold: #dcb465;
+  --gold-strong: #f0cd80;
+  --gold-ink: #1a1307;
+  --gold-soft: rgba(220, 180, 101, 0.13);
+  --gold-line: rgba(220, 180, 101, 0.38);
+  --good: #84c9a8;
+  --good-soft: rgba(132, 201, 168, 0.13);
+  --bad: #ec937a;
+  --bad-soft: rgba(236, 147, 122, 0.13);
+  --info: #94b8e6;
+  --info-soft: rgba(148, 184, 230, 0.12);
+  --brilliant: #5fd4d0;
+
+  --glow: radial-gradient(60rem 40rem at 88% -8%, rgba(220, 180, 101, 0.10), transparent 62%),
+          radial-gradient(40rem 30rem at -5% 30%, rgba(120, 90, 60, 0.10), transparent 60%);
+  --floor-line: rgba(240, 222, 188, 0.045);
+
+  --radius-s: 8px;
+  --radius: 14px;
+  --radius-l: 22px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --shadow-board: 0 2px 0 rgba(255, 255, 255, 0.04), 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.55);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fast: 140ms;
+  --mid: 260ms;
+  --slow: 520ms;
+
+  --frame-1: #4a321f; --frame-2: #24170d;
+  --rail: 96px;
+  color-scheme: dark;
+}
+
+[data-theme='walnut'] {
+  --frame-1: #5a3a22; --frame-2: #2b1a0e;
+  --ink: #120c08; --surface: #1b130d; --surface-2: #241a12; --surface-3: #2e2218; --raise: #3a2b1e;
+  --line: rgba(246, 214, 170, 0.1); --line-strong: rgba(246, 214, 170, 0.2);
+  --text: #f6ead6; --muted: #c2ad90; --faint: #9a8569;
+  --gold: #e2a95a; --gold-strong: #f4c383; --gold-soft: rgba(226, 169, 90, 0.14); --gold-line: rgba(226, 169, 90, 0.4);
+  --glow: radial-gradient(60rem 40rem at 85% -10%, rgba(226, 150, 70, 0.14), transparent 60%), radial-gradient(40rem 30rem at 0% 40%, rgba(140, 70, 30, 0.12), transparent 60%);
+}
+[data-theme='midnight'] {
+  --frame-1: #2a3346; --frame-2: #121826;
+  --ink: #070a10; --surface: #0d121b; --surface-2: #131a26; --surface-3: #1a2332; --raise: #222d40;
+  --line: rgba(190, 210, 240, 0.09); --line-strong: rgba(190, 210, 240, 0.18);
+  --text: #e6edf7; --muted: #9eadc2; --faint: #7a889c;
+  --gold: #a9c4ef; --gold-strong: #cfe0fa; --gold-ink: #08101c; --gold-soft: rgba(169, 196, 239, 0.13); --gold-line: rgba(169, 196, 239, 0.4);
+  --glow: radial-gradient(60rem 40rem at 85% -10%, rgba(110, 150, 230, 0.13), transparent 60%), radial-gradient(40rem 30rem at 0% 40%, rgba(80, 60, 160, 0.12), transparent 60%);
+  --floor-line: rgba(190, 210, 240, 0.05);
+}
+[data-theme='ivory'] {
+  --frame-1: #b48a5a; --frame-2: #7c5532;
+  --ink: #f3eee4; --surface: #fbf8f2; --surface-2: #f2ece0; --surface-3: #e8e0d0; --raise: #ffffff;
+  --line: rgba(60, 45, 20, 0.12); --line-strong: rgba(60, 45, 20, 0.24);
+  --text: #201a12; --muted: #5d5243; --faint: #6b604f;
+  --gold: #8a5d12; --gold-strong: #6f4a0c; --gold-ink: #fffaf0; --gold-soft: rgba(160, 110, 30, 0.12); --gold-line: rgba(138, 93, 18, 0.45);
+  --good: #2c7a56; --good-soft: rgba(44, 122, 86, 0.12); --bad: #b14a2e; --bad-soft: rgba(177, 74, 46, 0.1); --info: #2f5f9e; --info-soft: rgba(47, 95, 158, 0.1); --brilliant: #0f7f7b;
+  --glow: radial-gradient(60rem 40rem at 85% -10%, rgba(220, 170, 90, 0.18), transparent 60%);
+  --floor-line: rgba(60, 45, 20, 0.06);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -22px rgba(60, 40, 10, 0.35);
+  --shadow-board: 0 30px 60px -24px rgba(60, 40, 10, 0.5), 0 0 0 1px rgba(60, 40, 10, 0.2);
+  color-scheme: light;
+}
+
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full-forced']) *, :root:not([data-motion='full-forced']) *::before, :root:not([data-motion='full-forced']) *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+[data-motion='reduced'] { --mid: 120ms; --slow: 180ms; }
+[data-motion='reduced'] .ambient, [data-motion='reduced'] .owl * { animation: none !important; }

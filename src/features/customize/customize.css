@@ -1,0 +1,22 @@
+.customize { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.customize-board { position: sticky; top: 16px; }
+.customize-controls { display: grid; gap: 26px; }
+.customize-controls section { display: grid; gap: 14px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.swatch, .piece-set { display: grid; justify-items: center; gap: 6px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted); }
+.swatch span { width: 44px; height: 44px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3); }
+.swatch small, .piece-set small { font-size: 0.75rem; }
+.swatch[aria-checked='true'], .piece-set[aria-checked='true'] { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
+.piece-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.piece-set { grid-template-columns: 1fr 1fr; }
+.piece-set small { grid-column: span 2; }
+@media (max-width: 860px) { .customize { grid-template-columns: 1fr; } .customize-board { position: static; max-width: 420px; } }
+.bg-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.bg-swatch { display: grid; justify-items: center; gap: 5px; min-width: 64px; padding: 7px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font: inherit; }
+.bg-swatch span { position: relative; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4); overflow: hidden; }
+.bg-swatch.theme-default span { background: linear-gradient(135deg, var(--ink) 50%, var(--surface-3) 50%); }
+.bg-swatch small { font-size: 0.75rem; }
+.bg-swatch[aria-pressed='true'], .bg-swatch.on { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
+.bg-swatch:focus-within { outline: 3px solid var(--gold-strong); outline-offset: 2px; }
+.bg-swatch.custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.warn-text { color: var(--bad); }

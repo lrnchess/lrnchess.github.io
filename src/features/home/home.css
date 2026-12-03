@@ -1,0 +1,73 @@
+.home { display: grid; gap: 56px; max-width: 1280px; margin: 0 auto; }
+
+/* Hero: the day's headline beside a living board ------------------------------------------------------------- */
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 500px); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: 8px; }
+.hero-copy { display: grid; gap: 18px; align-content: center; }
+.hero-title { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.4rem); line-height: 1.02; }
+.hero-actions { margin-top: 8px; }
+.hero-actions img { width: 24px; height: 24px; }
+.plan-meta { display: flex; gap: 28px; margin: 4px 0 6px; }
+.plan-meta div { display: flex; flex-direction: column-reverse; }
+.plan-meta dt { color: var(--faint); font-size: 0.85rem; }
+.plan-meta dd { margin: 0; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; }
+@media (max-width: 980px) { .home-hero { grid-template-columns: 1fr; } .living-board { max-width: 460px; justify-self: center; width: 100%; } }
+
+.living-board { margin: 0; }
+.living-stand { position: relative; padding: 14px; isolation: isolate; }
+.living-stand::before { content: ''; position: absolute; inset: -8% -10% -14%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--gold-strong) 20%, transparent), transparent); }
+.living-stand .board { transform: perspective(1400px) rotateX(6deg) rotateY(-8deg); transition: transform 900ms var(--ease); }
+.living-stand:hover .board { transform: perspective(1400px) rotateX(1deg) rotateY(-2deg); }
+.living-stand .board > svg { cursor: default; }
+.living-board figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-top: 16px; color: var(--muted); font-size: 0.84rem; flex-wrap: wrap; }
+.living-board figcaption strong { font-family: var(--font-display); font-weight: 500; color: var(--text); font-size: 0.98rem; }
+.sheet-line { font-family: var(--font-display); color: var(--gold-strong); font-size: 1.05rem; min-width: 7ch; text-align: right; }
+
+/* Section heads with a ruled line ---------------------------------------------------------------------------- */
+.section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+.section-head .section-title { font-size: 1.75rem; }
+.section-head .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
+
+/* The journey: five stages on a strip of board squares, joined by a knight's route --------------------------- */
+.journey { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 24px 50px -34px rgba(0, 0, 0, 0.9); }
+.journey .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.journey .route path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 4 7; opacity: 0.4; vector-effect: non-scaling-stroke; animation: march 2.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -22; } }
+.journey-stage { position: relative; display: grid; align-content: space-between; gap: 18px; min-height: 200px; padding: 30px 20px 20px; color: var(--text); text-decoration: none; transition: background var(--mid); }
+.journey-stage:nth-child(even) { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.journey-stage:nth-child(odd) { background: rgba(0, 0, 0, 0.22); }
+[data-theme='ivory'] .journey-stage:nth-child(odd) { background: rgba(60, 40, 20, 0.06); }
+.journey-stage:hover { background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.journey-stage.current { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 18%, transparent), color-mix(in srgb, var(--gold) 4%, transparent)); }
+.journey-stage img { width: 60px; height: 60px; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.4)); transition: transform 500ms var(--spring); position: relative; }
+.journey-stage:hover img { transform: translateY(-10px) scale(1.06); }
+.journey-stage strong { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; display: block; }
+.journey-stage small { display: block; color: var(--faint); font-size: 0.8rem; margin-top: 8px; }
+.journey-stage .coord { position: absolute; top: 10px; right: 14px; font-family: var(--font-display); color: var(--faint); font-size: 0.8rem; }
+.journey-stage .here { position: absolute; top: 10px; left: 20px; font-size: 0.72rem; color: var(--gold-strong); letter-spacing: 0.04em; }
+.meter { display: block; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--text) 10%, transparent); margin-top: 12px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, var(--gold), var(--gold-strong)); animation: meter-fill 1.4s var(--ease) both 0.6s; transform-origin: left; }
+@keyframes meter-fill { from { transform: scaleX(0); } }
+@media (max-width: 900px) { .journey { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } .journey .route { display: none; } .journey-stage { min-height: 170px; } }
+
+/* Cards --------------------------------------------------------------------------------------------------------- */
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; align-items: start; }
+.picks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.picks a { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; padding: 8px; border-radius: 14px; color: var(--text); text-decoration: none; min-height: 44px; }
+.picks a:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.picks a:hover .pick-square img { transform: translateY(-4px); }
+.picks strong { font-family: var(--font-display); font-weight: 500; font-size: 1.06rem; }
+.picks small { display: block; color: var(--faint); font-size: 0.84rem; }
+.pick-square { width: 56px; height: 56px; border-radius: 8px; display: grid; place-items: center; background: conic-gradient(var(--light-sq, #ecdab8) 0 25%, var(--dark-sq, #a77c55) 0 50%, var(--light-sq, #ecdab8) 0 75%, var(--dark-sq, #a77c55) 0) 0 0 / 50% 50%; box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.pick-square img { width: 34px; height: 34px; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45)); transition: transform var(--mid) var(--spring); }
+.week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.week li { aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font-size: 0.75rem; color: var(--faint); background: color-mix(in srgb, var(--text) 4%, transparent); border: 1px solid var(--line); animation: day-pop 500ms var(--spring) both; animation-delay: calc(var(--d) * 60ms + 400ms); }
+.week li.on { background: linear-gradient(145deg, var(--gold-strong), var(--gold)); color: var(--gold-ink); border-color: transparent; box-shadow: 0 6px 16px -8px var(--gold); }
+@keyframes day-pop { from { transform: scale(0.6); opacity: 0; } }
+.next-milestone { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 0.95rem; } .next-milestone a { font-family: var(--font-display); font-size: 1.05rem; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Your level: the tournament clock beside one honest sentence per rating */
+.level-band { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.level-clock { padding-top: 10px; }
+.level-copy { --gap: 16px; }
+.level-copy .section-title { font-size: 2rem; }
+@media (max-width: 900px) { .level-band { grid-template-columns: 1fr; } }

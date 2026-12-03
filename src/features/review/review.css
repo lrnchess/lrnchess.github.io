@@ -1,0 +1,17 @@
+.review { display: grid; gap: 24px; max-width: 1240px; margin: 0 auto; }
+.game-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
+.game-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; min-height: 44px; }
+.game-row:hover { border-color: var(--gold-line); }
+.game-row small { display: block; color: var(--faint); font-size: 0.84rem; }
+.game-row svg { width: 18px; height: 18px; color: var(--faint); }
+.result { font-size: 0.82rem; text-align: center; padding: 4px 0; border-radius: 999px; background: var(--surface-3); color: var(--muted); }
+.result.r1 { background: var(--good-soft); color: var(--good); }
+.result.r0 { background: var(--bad-soft); color: var(--bad); }
+.move-btn { border: 0; background: transparent; color: var(--text); padding: 3px 8px; border-radius: 6px; text-align: left; cursor: pointer; font: inherit; min-height: 30px; }
+.move-btn:hover { background: var(--surface-3); }
+.move-btn.on { background: var(--gold-soft); color: var(--gold-strong); }
+.move-btn.bad { color: var(--bad); }
+.moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.moments li { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.meter { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--gold); transition: width var(--fast); }

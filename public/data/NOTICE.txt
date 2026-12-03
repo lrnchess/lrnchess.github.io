@@ -1,0 +1,13 @@
+lrnchess data sources
+
+Opening names and PGNs: every line from ECO files A–E, Lichess chess-openings release 2026.10.28, CC0 1.0.
+https://github.com/lichess-org/chess-openings/tree/2026.10.28
+
+Tactical puzzles: a rating and theme-stratified sample from the November 2026 Lichess public puzzle export, CC0 1.0.
+Puzzle IDs, solution moves, theme labels, published ratings, and original game links are preserved.
+The source position was advanced one ply according to Lichess's puzzle format.
+https://database.lichess.org/#puzzles
+
+Endgame examples: teaching positions with recorded Lichess Syzygy standard API outputs, checked with chess.js.
+https://github.com/lichess-org/lila-tablebase
+https://lichess-org.github.io/api/#tag/Tablebase

@@ -1,0 +1,48 @@
+.board { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1; border-radius: 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* A turned wooden frame with a brass inlay, drawn outside the playing surface so board geometry is unchanged. */
+.board::before { content: ''; position: absolute; z-index: -1; inset: calc(var(--frame, 12px) * -1); border-radius: 12px; background: linear-gradient(145deg, var(--frame-1), var(--frame-2) 55%, var(--frame-1)); box-shadow: var(--shadow-board), inset 0 1px 0 rgba(255, 225, 180, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.board::after { content: ''; position: absolute; z-index: -1; inset: -3px; border-radius: 8px; box-shadow: 0 0 0 1px var(--gold-line); pointer-events: none; }
+@media (max-width: 760px) { .board { --frame: 6px; } }
+.board > svg { width: 100%; height: 100%; border-radius: 6px; overflow: hidden; cursor: pointer; }
+.board > svg:focus-visible { outline: 3px solid var(--gold-strong); outline-offset: 3px; }
+.board .board-grain { mix-blend-mode: overlay; pointer-events: none; }
+.board .coord text { font: 600 17px var(--font-ui); opacity: 0.85; pointer-events: none; }
+.board .hl.last { fill: rgba(232, 196, 92, 0.42); mix-blend-mode: multiply; }
+.board .hl.selected { fill: rgba(232, 196, 92, 0.55); mix-blend-mode: multiply; }
+.board .hl.check { fill: rgba(230, 60, 40, 0.55); filter: blur(10px); }
+.board .target { fill: rgba(20, 16, 10, 0.28); pointer-events: none; }
+.board .target.capture { fill: none; stroke: rgba(20, 16, 10, 0.3); stroke-width: 9; }
+.board .mark rect { fill: none; stroke-width: 6; }
+.board .mark.good rect { stroke: #3fa56f; fill: rgba(63, 165, 111, 0.28); }
+.board .mark.bad rect { stroke: #d2553a; fill: rgba(210, 85, 58, 0.26); }
+.board .mark.hint rect { stroke: #4f86d4; stroke-dasharray: 14 10; fill: rgba(79, 134, 212, 0.16); }
+.board .mark.focus rect { stroke: var(--gold); fill: rgba(220, 180, 101, 0.18); }
+.board .mark.target rect { stroke: var(--gold); stroke-width: 5; fill: none; animation: pulse 1.6s ease-in-out infinite; }
+.board .mark text { font: 700 22px var(--font-ui); fill: #111; }
+.board.colorblind .mark.good rect { stroke: #2c6fd6; fill: rgba(44, 111, 214, 0.25); }
+.board.colorblind .mark.bad rect { stroke: #e08b00; fill: rgba(224, 139, 0, 0.28); }
+/* Right-click annotations: a clean red ring inside the square, like a pen circle on a printed diagram. */
+.board .drawn-circle { fill: none; stroke: #d6402b; stroke-width: 6.5; opacity: 0.85; }
+.board.colorblind .drawn-circle { stroke: #e08b00; }
+.board .cursor { fill: none; stroke: var(--gold-strong); stroke-width: 5; }
+.board .pieces .piece { will-change: transform; }
+.board .pieces.animate .piece { transition: transform 300ms var(--ease); }
+.board .lift { transform-box: fill-box; transform-origin: 50% 85%; }
+.board .landed { animation: piece-land 420ms var(--ease); }
+@keyframes piece-land { 0% { transform: scale(1.14) translateY(-6px); filter: drop-shadow(0 12px 8px rgba(0, 0, 0, 0.45)); } 70% { transform: scale(0.98); } 100% { transform: none; filter: none; } }
+.board .pieces image, .board .dragging { pointer-events: none; }
+.board .dragging { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.45)); }
+.board .arrow { opacity: 0.8; }
+.board .arrow path { stroke-opacity: 1; fill-opacity: 1; }
+.board .arrow.gold path { stroke: #e2a93a; fill: #e2a93a; }
+.board .arrow.green path { stroke: #3c9a63; fill: #3c9a63; }
+.board .arrow.blue path { stroke: #3f7fd0; fill: #3f7fd0; }
+.board .arrow.red path { stroke: #d24a31; fill: #d24a31; }
+.board.colorblind .arrow.red path { stroke: #e08b00; fill: #e08b00; }
+.board.colorblind .arrow.green path { stroke: #2c6fd6; fill: #2c6fd6; }
+.board .arrows { pointer-events: none; }
+.promotion { position: absolute; z-index: 5; width: 12.5%; display: flex; background: var(--surface-2); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--gold-line); }
+.promotion button { aspect-ratio: 1; border: 0; background: transparent; cursor: pointer; padding: 6%; }
+.promotion button:hover, .promotion button:focus-visible { background: var(--gold-soft); }
+.promotion .cancel { aspect-ratio: auto; min-height: 28px; color: var(--muted); font-size: 1.2rem; }
+@keyframes pulse { 50% { stroke-opacity: 0.35; } }

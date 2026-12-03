@@ -1,0 +1,81 @@
+.learn, .concept { display: grid; gap: 34px; max-width: 1180px; margin: 0 auto; }
+.learn-hero, .concept-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: 32px; align-items: start; }
+@media (max-width: 920px) { .learn-hero, .concept-head { grid-template-columns: 1fr; } }
+.path-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: path; }
+.path-step { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); }
+.path-step a { color: var(--text); text-decoration: none; font-size: 1.05rem; }
+.path-step a:hover { color: var(--gold-strong); }
+.path-step small { display: block; color: var(--faint); font-size: 0.86rem; }
+.path-index { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold-line); color: var(--gold-strong); font-family: var(--font-display); }
+.path-step:first-child .path-index { background: var(--gold); color: var(--gold-ink); border-color: transparent; }
+.milestones { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.tree { display: grid; gap: 18px; }
+.tree-stage { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.tree-head { display: flex; gap: 14px; align-items: center; align-self: start; }
+.tree-nodes { display: flex; flex-wrap: wrap; gap: 10px; }
+.node { position: relative; display: grid; grid-template-columns: 14px auto; column-gap: 10px; align-items: center; padding: 10px 16px 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; min-height: 44px; transition: border-color var(--fast), transform var(--fast) var(--ease); }
+.node:hover { border-color: var(--gold-line); transform: translateY(-1px); }
+.node-dot { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--faint); }
+.node-title { font-size: 0.95rem; }
+.node-meta { font-size: 0.76rem; color: var(--faint); }
+.node.learning .node-dot { border-color: var(--gold); background: linear-gradient(90deg, var(--gold) 50%, transparent 50%); }
+.node.mastered { background: var(--gold-soft); border-color: var(--gold-line); }
+.node.mastered .node-dot { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.node.review .node-dot { border-color: var(--info); background: var(--info); }
+.node.recommended { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+.node.recommended .node-meta { color: var(--gold); }
+@media (max-width: 760px) { .tree-stage { grid-template-columns: 1fr; } }
+.reasons { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.cycle { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.cycle-step { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.cycle-step small { display: block; color: var(--faint); font-size: 0.84rem; margin-top: 4px; }
+.cycle-step .btn { justify-self: start; }
+.cycle-index { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); font-family: var(--font-display); }
+.cycle-index svg { width: 16px; height: 16px; }
+.cycle-step.done .cycle-index { background: var(--good-soft); color: var(--good); }
+.cycle-step.due { border-color: var(--info); }
+.concept-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.concept-notes ul { padding-left: 20px; margin: 10px 0 0; color: var(--muted); display: grid; gap: 6px; }
+.concept-notes p { margin-top: 10px; color: var(--muted); }
+.lesson-text { color: var(--muted); }
+.lesson-text strong { color: var(--text); }
+.lesson-text ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Mastery board: knowledge as a position ------------------------------------------------------------------- */
+.mastery-split { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.mastery-board { display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); aspect-ratio: 1; padding: 12px; border-radius: 10px; background: linear-gradient(145deg, var(--frame-1), var(--frame-2));
+  box-shadow: var(--shadow-board), inset 0 0 0 1px rgba(255, 255, 255, 0.06); transform: perspective(1600px) rotateX(14deg); transform-origin: 50% 80%; }
+.mb-sq { position: relative; display: grid; place-items: center; background: var(--board-dark, #b58863); transition: filter var(--fast); }
+.mb-sq.l { background: var(--board-light, #ecdab9); }
+.mb-sq.fog { filter: brightness(0.38) saturate(0.4); }
+a.mb-sq:hover, a.mb-sq:focus-visible { filter: brightness(1.12); z-index: 2; }
+a.mb-sq:focus-visible { outline: 3px solid var(--gold-strong); outline-offset: -3px; }
+.mb-sq img { width: 82%; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.45)); transition: transform 400ms var(--spring); animation: mb-drop 700ms var(--spring) both; animation-delay: var(--d); }
+a.mb-sq:hover img { transform: translateY(-9px) scale(1.08); }
+.mb-sq.learning img { opacity: 0.4; filter: grayscale(0.3); }
+.mb-sq.review img { filter: drop-shadow(0 0 8px var(--info)); }
+.mb-sq.next { box-shadow: inset 0 0 0 3px var(--gold-strong); animation: beckon 2.2s ease-in-out infinite; }
+@keyframes beckon { 50% { box-shadow: inset 0 0 0 3px var(--gold-strong), inset 0 0 26px color-mix(in srgb, var(--gold-strong) 80%, transparent); } }
+@keyframes mb-drop { from { transform: translateY(-50px) scale(1.2); opacity: 0; } }
+.mastery-copy { --gap: 14px; }
+.mb-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted); }
+.mb-legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
+.mb-legend .solid::before { background: #f3ead8; } .mb-legend .ghost::before { background: rgba(243, 234, 216, 0.4); } .mb-legend .glow::before { background: var(--gold-strong); }
+.mb-readout { min-height: 128px; padding: 16px 18px; border-left: 2px solid var(--gold); background: linear-gradient(90deg, var(--gold-soft), transparent); display: grid; gap: 4px; align-content: start; }
+.mb-readout strong { font: 400 1.4rem var(--font-display); }
+@media (max-width: 900px) { .mastery-split { grid-template-columns: 1fr; } .mastery-board { transform: none; } }
+@media (max-width: 520px) { .mastery-board { margin-inline: calc(-1 * clamp(16px, 3.2vw, 48px) + 2px); padding: 4px; border-radius: 4px; } }
+
+/* Lessons as an open chess book: ivory pages, a spine, chapter lines and figurine notation ----------------------- */
+.lesson-book { padding: clamp(14px, 2.4vw, 30px); border-radius: 8px; color: #2a2118; background: radial-gradient(ellipse at 50% 40%, #f8f1e3, #ebdec4);
+  box-shadow: 0 0 0 10px var(--frame-2), 0 0 0 11px var(--gold-line), 0 60px 90px -40px #000;
+  --text: #2a2118; --muted: #5e4b35; --faint: #66523b; --gold: #8a5d12; --gold-strong: #6f4a0c; --gold-soft: rgba(160, 110, 30, 0.14); --gold-line: rgba(138, 93, 18, 0.4); --line: rgba(60, 40, 20, 0.16); --surface-2: rgba(60, 40, 20, 0.06); --surface-3: rgba(60, 40, 20, 0.1); }
+.lesson-book .stage-side { background: none; border: 0; border-left: 1px solid rgba(60, 40, 20, 0.22); border-radius: 0; box-shadow: inset 18px 0 22px -18px rgba(60, 40, 20, 0.4); padding: 8px 8px 8px 28px; }
+.lesson-book .stage-board::before { display: none; }
+.lesson-book .chapter { font: italic 0.95rem var(--font-display); color: #6e4609; }
+.lesson-book .page-title { color: #241a10; }
+.lesson-book .lesson-text { color: #4a3a28; font: 1.06rem/1.65 var(--font-display); }
+.lesson-book .lesson-text strong { color: #241a10; }
+.lesson-book .chip { color: #2a2118; background: rgba(255, 255, 255, 0.5); border-color: rgba(60, 40, 20, 0.2); }
+.lesson-book .coach .bubble { box-shadow: 0 0 0 1px rgba(60, 40, 20, 0.16), 0 10px 20px -14px rgba(60, 40, 20, 0.7); font-family: var(--font-display); font-size: 1.02rem; }
+@media (max-width: 1060px) { .lesson-book .stage-side { border-left: 0; border-top: 1px solid rgba(60, 40, 20, 0.22); box-shadow: inset 0 18px 22px -18px rgba(60, 40, 20, 0.4); padding: 20px 4px 4px; } }

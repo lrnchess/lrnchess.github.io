@@ -1,0 +1,68 @@
+.progress { display: grid; gap: 24px; max-width: 1180px; margin: 0 auto; }
+.progress-ratings, .progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+.skill-grid, .dna { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px 28px; }
+.trait { display: grid; gap: 6px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+.compare th, .compare td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.compare thead th { color: var(--faint); font-weight: 500; font-size: 0.82rem; }
+.compare tbody th { font-weight: 500; }
+.rank-glyph { font-size: 3.4rem; line-height: 1; color: var(--gold); text-shadow: 0 0 24px var(--gold-soft); }
+.records { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
+.records dt { color: var(--muted); }
+.records dd { margin: 0; text-align: right; }
+.methods { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.methods li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.section-title svg { width: 20px; height: 20px; vertical-align: -3px; color: var(--gold); }
+@media (max-width: 560px) { .compare th, .compare td { padding: 6px 4px; } }
+
+/* What lrnchess knows: claims marked like annotated moves (! strength, ? weakness, ?! habit) */
+.insight-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.insight-column { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 3%, transparent); }
+.insight-column h3 { margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.insight-column .glyph { font: 600 1.5rem var(--font-display); min-width: 1.4em; color: var(--gold); }
+.insight-column.strength .glyph { color: var(--good); }
+.insight-column.weakness .glyph { color: var(--bad); }
+.insight-column ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.insight-column li { display: grid; gap: 4px; }
+.insight-column small { color: var(--muted); font-size: 0.86rem; }
+.insight-column a { font-size: 0.88rem; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+.tag.likely { background: transparent; border: 1px dashed var(--line-strong); }
+.unknown-line { font-size: 0.9rem; }
+.skill-cell .btn { justify-self: start; }
+
+/* Milestones: a pawn's march up a file, promoting on the goal square */
+.promotion { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); }
+.promotion li { display: grid; gap: 6px; align-content: start; padding: 0 12px 16px; text-align: center; }
+.promotion li:nth-child(odd) { background: rgba(0, 0, 0, 0.2); }
+.promotion li:nth-child(even) { background: color-mix(in srgb, var(--text) 5%, transparent); }
+[data-theme='ivory'] .promotion li:nth-child(odd) { background: rgba(60, 40, 20, 0.06); }
+.promo-square { position: relative; display: grid; place-items: center; height: 84px; margin: 0 -12px 4px; text-decoration: none; color: var(--gold-strong); }
+.promo-square img { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45)); transition: transform 400ms var(--spring); }
+.promo-square:hover img { transform: translateY(-6px); }
+.promo-square .ghost { opacity: 0.35; filter: grayscale(0.4); }
+.promotion li.goal.reached .ghost { opacity: 1; filter: drop-shadow(0 0 14px var(--gold)); }
+.promo-square .tick { font-size: 1.5rem; }
+.promo-square .rank-no { position: absolute; top: 6px; left: 8px; font: 0.72rem var(--font-display); color: var(--faint); }
+.promotion li.current { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--gold) 4%, transparent)); }
+.promotion li.current img { animation: pawn-step 2.6s var(--ease) infinite; }
+@keyframes pawn-step { 0%, 70%, 100% { transform: none; } 82% { transform: translateY(-8px); } }
+.promotion strong { font: 500 1rem var(--font-display); }
+.promotion small { color: var(--faint); font-size: 0.8rem; }
+.promotion li.reached strong { color: var(--muted); }
+@media (max-width: 560px) {
+  .promotion { grid-template-columns: 1fr; }
+  .promotion li { grid-template-columns: 72px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; padding: 0 14px 0 0; }
+  .promo-square { grid-row: span 2; height: 72px; margin: 0; }
+  .promotion strong { align-self: end; }
+  .promotion small { align-self: start; padding-bottom: 6px; }
+}
+.clock-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: center; } @media (max-width: 900px) { .clock-row { grid-template-columns: 1fr; } }
+
+/* Reached milestones are sealed in wax, stamped with a piece */
+.promo-square .wax { position: relative; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #d0533e, #8e1f14 70%); box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.45), inset 0 5px 8px rgba(255, 180, 150, 0.35), 0 10px 18px -8px #000;
+  animation: stamp 600ms var(--spring) both 0.3s; }
+.promo-square .wax::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(60, 0, 0, 0.35), inset 0 0 0 5px rgba(255, 160, 140, 0.18); }
+.promo-square .wax img { width: 34px; height: 34px; filter: brightness(0) invert(14%) sepia(60%) saturate(2500%) hue-rotate(350deg) brightness(0.75) drop-shadow(0 1px 0 rgba(255, 170, 150, 0.5)); }
+.promo-square:hover .wax img { transform: none; }
+@keyframes stamp { from { transform: scale(1.8) rotate(-14deg); opacity: 0; } 60% { transform: scale(0.94); } }

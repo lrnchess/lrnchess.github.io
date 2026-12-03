@@ -1,0 +1,8 @@
+.settings { display: grid; gap: 22px; max-width: 1100px; margin: 0 auto; }
+.settings-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-section { display: grid; gap: 18px; max-width: 1100px; }
+.settings-section > .toggle, .settings-section > .field, .settings-section > p { max-width: 640px; }
+.links { display: grid; gap: 8px; padding-left: 20px; }
+.coach-editor { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.coach-preview { display: grid; gap: 14px; position: sticky; top: 16px; }
+@media (max-width: 820px) { .coach-editor { grid-template-columns: 1fr; } .coach-preview { position: static; } }

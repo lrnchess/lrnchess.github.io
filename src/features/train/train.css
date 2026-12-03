@@ -1,0 +1,39 @@
+/* Board stage: the board is the page, with a slim side panel. */
+.stage { display: grid; grid-template-columns: minmax(0, min(78vh, 760px)) minmax(300px, 400px); gap: clamp(16px, 2.4vw, 32px); align-items: start; justify-content: center; }
+.stage-board { position: relative; }
+.stage-side { display: flex; flex-direction: column; gap: 16px; min-height: min(78vh, 760px); padding: 20px; border-radius: var(--radius-l); background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--surface) 70%, transparent)); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.prompt { display: flex; gap: 12px; align-items: flex-start; }
+.prompt h2 { font-size: 1.35rem; line-height: 1.25; }
+.turn-dot { width: 16px; height: 16px; margin-top: 6px; border-radius: 50%; flex: none; border: 1px solid var(--line-strong); }
+.turn-dot.w { background: #f4efe6; } .turn-dot.b { background: #1b1916; box-shadow: 0 0 0 1px #6b6259; }
+.good-text { color: var(--good); } .bad-text { color: var(--bad); }
+@media (max-width: 1060px) {
+  .stage { grid-template-columns: minmax(0, 640px); }
+  .stage-side { min-height: 0; }
+}
+@media (max-width: 760px) { .stage-side { padding: 16px; } }
+
+.session-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.session-bar .segments { flex: 1; max-width: 520px; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.family { display: grid; gap: 8px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: inherit; cursor: pointer; text-align: left; transition: border-color var(--fast), transform var(--fast) var(--ease), background var(--fast); }
+.family:hover { border-color: var(--gold-line); transform: translateY(-2px); background: var(--surface-2); }
+.family p { color: var(--muted); font-size: 0.93rem; }
+.family .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.lab-title { display: flex; align-items: baseline; gap: 12px; margin: 30px 0 12px; }
+.board.skeleton { background: linear-gradient(110deg, var(--surface-2) 30%, var(--surface-3) 50%, var(--surface-2) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.stat { min-width: 110px; }
+.train-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr); gap: 28px; align-items: end; margin-bottom: 8px; }
+@media (max-width: 900px) { .train-hero { grid-template-columns: 1fr; } }
+.daily-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+.task-list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.task { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.task.current { border-color: var(--gold-line); background: var(--gold-soft); }
+.task.done { opacity: 0.65; }
+.task .badge { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); }
+.task.done .badge { background: var(--good-soft); color: var(--good); }
+.task.current .badge { background: var(--gold); color: var(--gold-ink); }
+.task .badge svg { width: 18px; height: 18px; }
+.task small { display: block; color: var(--faint); font-size: 0.82rem; }
+@media (max-width: 1000px) { .daily-layout { grid-template-columns: 1fr; } }

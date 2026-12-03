@@ -1,0 +1,16 @@
+# Deploy from this folder with: npx wrangler deploy   (see docs/DEPLOY.md, "Live player counter")
+name = "lrnchess-presence"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Sites allowed to report presence: the live site, plus the local preview for testing.
+ALLOWED_ORIGINS = "https://lrnchess.github.io,http://localhost:4173"
+
+[[durable_objects.bindings]]
+name = "PRESENCE"
+class_name = "Presence"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Presence"]

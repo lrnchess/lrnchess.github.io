@@ -1,0 +1,136 @@
+/* "The living board": the layer over the grand salon. A lamp that follows you, statues in the fog, brass that
+   presses like a clock button, and pieces that stand on lit squares. Switched off by performance mode and motion "Off". */
+
+/* Atmosphere ------------------------------------------------------------------------------------------------- */
+.ambient { background: radial-gradient(46rem 32rem at var(--mx, 74%) var(--my, -8%), color-mix(in srgb, var(--gold-strong) 16%, transparent), transparent 66%), var(--glow), var(--page-bg, var(--ink)); }
+.statues { position: absolute; inset: 26vh 0 auto; display: flex; justify-content: space-around; align-items: flex-end; opacity: 0.075; filter: blur(1.5px); }
+.statues img { height: 26vh; filter: brightness(0) invert(1); }
+.statues img:nth-child(2) { height: 36vh; }
+[data-theme='ivory'] .statues { opacity: 0.06; }
+[data-theme='ivory'] .statues img { filter: brightness(0); }
+@media (max-width: 760px) { .statues { display: none; } }
+
+/* Buttons: brass plates and ebony keys that press down like a chess-clock button ---------------------------- */
+.btn:not(.quiet):not(.primary):not(.icon) { background: linear-gradient(180deg, var(--raise), var(--surface-2)); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 color-mix(in srgb, var(--gold-strong) 12%, transparent); }
+[data-theme='ivory'] .btn:not(.quiet):not(.primary):not(.icon) { box-shadow: 0 3px 0 rgba(90, 60, 30, 0.35), inset 0 1px 0 #fff; }
+.btn.primary { color: #1a1307; background: linear-gradient(180deg, #f6dc9e, #d6aa55 55%, #b98b3b); border: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(90, 60, 10, 0.35), 0 4px 0 #7a5520, 0 14px 28px -12px rgba(220, 180, 101, 0.65);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn:not(:disabled):active { transform: translateY(3px); }
+.btn.primary:not(:disabled):active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 #7a5520, 0 6px 14px -8px rgba(220, 180, 101, 0.6); }
+.btn:not(.quiet):not(.primary):not(.icon):not(:disabled):active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55); }
+
+/* Navigation: a compact file of pieces. The current page's piece stands on a lit square ---------------------- */
+.rail { padding: 12px 8px 10px; gap: 1px; overflow-y: auto; scrollbar-width: none; }
+.rail-head { display: grid; justify-items: center; gap: 5px; padding-bottom: 8px; margin-bottom: 2px; }
+.rail-head .brand { padding: 0; }
+.beta { border: 0; font: 600 0.7rem/1 var(--font-ui); letter-spacing: 0.05em; color: #1a1307; padding: 3px 7px 4px; border-radius: 99px;
+  background: linear-gradient(180deg, #f6dc9e, #d6aa55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px -2px rgba(220, 180, 101, 0.6); cursor: pointer; }
+.beta:hover { filter: brightness(1.08); }
+.beta:focus-visible { outline: 3px solid var(--gold-strong); outline-offset: 2px; }
+.nav-item { gap: 2px; padding: 4px 2px 5px; border-radius: 10px; font-size: 0.74rem; line-height: 1.15; text-align: center; }
+.nav-piece { box-sizing: content-box; width: 22px; height: 22px; padding: 5px; border-radius: 7px; transition: transform 320ms var(--spring), filter var(--mid), background var(--mid), box-shadow var(--mid); }
+.nav-item[aria-current='page'] { background: none; box-shadow: none; }
+.nav-item[aria-current='page'] .nav-piece { filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.55));
+  background: conic-gradient(var(--board-light, #ecdab9) 0 25%, var(--board-dark, #b58863) 0 50%, var(--board-light, #ecdab9) 0 75%, var(--board-dark, #b58863) 0) 0 0 / 50% 50%;
+  box-shadow: 0 0 0 2px var(--gold), 0 0 24px color-mix(in srgb, var(--gold-strong) 50%, transparent); transform: translateY(-2px); }
+.rail-divider { flex: none; height: 1px; margin: 7px 14px; background: linear-gradient(90deg, transparent, var(--gold-line), transparent); }
+.rail .bottom { gap: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.nav-item.tool { border: 0; background: transparent; cursor: pointer; padding: 4px 2px; font-size: 0.7rem; color: var(--muted); }
+.nav-item.tool svg { width: 20px; height: 20px; transition: transform 260ms var(--spring); }
+.nav-item.tool:hover svg { transform: translateY(-2px); }
+.nav-item.tool kbd { display: none; }
+.feedback-item svg { color: var(--gold); }
+@media (min-width: 1500px) {
+  .rail { padding: 20px 14px; }
+  .rail-head { grid-auto-flow: column; justify-content: space-between; align-items: center; padding: 0 8px 14px 0; }
+  .rail-head .brand { padding-left: 12px; }
+  .nav-item { padding: 8px 12px; font-size: 0.95rem; text-align: left; }
+  .nav-item.tool { padding: 7px 14px; font-size: 0.9rem; }
+  .nav-item.tool kbd { display: inline; margin-left: auto; }
+}
+@media (max-width: 760px) {
+  .rail .rail-head, .rail-divider { display: none; }
+  .mobile-top .rail-head { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; }
+  .nav-item { min-width: 0; }
+  .nav-piece { width: 24px; height: 24px; padding: 5px; }
+  .nav-item[aria-current='page'] { background: none; }
+  .nav-item[aria-current='page'] .nav-piece { transform: translateY(-10px); }
+}
+
+/* Command palette ------------------------------------------------------------------------------------------ */
+.palette-backdrop { place-items: start center; padding-top: min(14vh, 120px); }
+.palette { width: min(560px, 100%); overflow: hidden; animation: sheet-in var(--mid) var(--spring) both; }
+.palette-search { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.palette-search svg { width: 20px; height: 20px; color: var(--gold); flex: none; }
+.palette-search input { flex: 1; min-width: 0; min-height: 56px; border: 0; background: none; outline: none; font-size: 1.05rem; }
+.palette li small { font: 0.75rem var(--font-ui); color: var(--faint); }
+.palette ul { list-style: none; margin: 0; padding: 6px; max-height: min(52vh, 420px); overflow: auto; }
+.palette li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; cursor: pointer; }
+.palette li svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.palette li small { margin-left: auto; }
+.palette li[aria-selected='true'] { background: var(--gold-soft); color: var(--gold-strong); box-shadow: inset 2px 0 0 var(--gold); }
+.palette li[aria-selected='true'] svg { color: var(--gold); }
+.palette .palette-empty { cursor: default; color: var(--muted); }
+
+/* Page change: a checkerboard sweep -------------------------------------------------------------------------- */
+.page-wipe { position: fixed; inset: 0; z-index: 45; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); pointer-events: none; }
+.page-wipe i { background: var(--frame-2); transform: scale(0); opacity: 0; animation: tile 420ms var(--ease) both; animation-delay: var(--d); }
+.page-wipe i.l { background: var(--frame-1); }
+/* A quick, soft sweep: tiles half-cover the page and the new page shows through as they go. */
+@keyframes tile { 0% { transform: scale(0.4); opacity: 0; } 45% { transform: scale(1); opacity: 0.72; } 100% { transform: scale(0.4); opacity: 0; } }
+
+/* Coach: notes on paper slips, replies on clock buttons ------------------------------------------------------- */
+.coach .bubble { background: linear-gradient(180deg, #f6eedf, #ece0c8); color: #2a2118; border: 0; border-radius: 4px 14px 14px 14px; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9); animation: slip 600ms var(--spring) both; transform-origin: 0 0; }
+.coach .bubble + .bubble { animation-delay: 120ms; }
+.coach .bubble .who { color: #6e4609; font: italic 600 0.82rem var(--font-display); }
+.coach .bubble a { color: #7a4f0c; }
+.coach .bubble .faint, .coach .bubble .muted { color: #5e4b35; }
+@keyframes slip { from { opacity: 0; transform: scale(0.6) rotate(-6deg); } }
+.coach .replies .chip { background: #2a2118; color: #f3ead8; border-color: transparent; box-shadow: 0 3px 0 #000; }
+.coach .replies .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+.coach .replies .chip[aria-pressed='true'] { background: #8a5d12; }
+[data-theme='ivory'] .coach .bubble { background: linear-gradient(180deg, #fffaf0, #f3e8d2); box-shadow: 0 10px 24px -14px rgba(60, 40, 20, 0.6), 0 0 0 1px rgba(60, 40, 20, 0.08); }
+.coach .bubble strong { color: #4d361d; }
+.coach .bubble .good-text { color: #2f6b45; }
+.coach .bubble .bad-text { color: #9b2f1c; }
+
+/* Ratings as evaluation bars: white fills to the estimate, gold hatching marks the 95% range -------------------- */
+.band { height: 16px; border-radius: 4px; background: #1b1713; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.band .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px 0 0 4px; background: linear-gradient(180deg, #fffaf0, #d9cdb6); animation: fill-in 1.2s var(--ease) both 0.2s; transform-origin: left; }
+.band .range { border-radius: 0; border: 0; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--gold) 70%, transparent) 0 4px, transparent 4px 8px); mix-blend-mode: normal; }
+.band .mark { top: -4px; height: 24px; background: var(--gold-strong); }
+[data-theme='ivory'] .band { background: #3a2f25; }
+
+/* The tournament clock ------------------------------------------------------------------------------------------ */
+.rating-clock { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)); overflow: visible; }
+.rating-clock .clock-needle { transition: transform 1.6s var(--spring); }
+.rating-clock .clock-range { stroke-dasharray: 600; animation: clock-arc 1.4s var(--ease) both 0.4s; }
+@keyframes clock-arc { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+/* Decorative glows and tilted boards may spill past the page edge; clip them so phones never scroll sideways. */
+.main { overflow-x: clip; }
+
+/* Scroll reveal: sections rise into place as they enter the view ------------------------------------------------ */
+[data-reveal='pending'] { opacity: 0; transform: translateY(28px) scale(0.985); animation: none !important; }
+[data-reveal='in'] { animation: none !important; transition: opacity 700ms var(--ease) var(--rd, 0ms), transform 700ms var(--ease) var(--rd, 0ms); }
+
+/* Back to top: a pawn on a brass disc, marching back up the board ------------------------------------------------ */
+.back-to-top { position: fixed; right: 22px; bottom: 24px; z-index: 35; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: linear-gradient(180deg, #f6dc9e, #d6aa55 55%, #b98b3b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 0 #7a5520, 0 16px 30px -10px rgba(0, 0, 0, 0.8);
+  opacity: 0; transform: translateY(20px) scale(0.8); pointer-events: none; transition: opacity 300ms var(--ease), transform 400ms var(--spring); }
+.back-to-top.shown { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top::before { content: ''; position: absolute; top: 5px; left: 50%; width: 8px; height: 8px; border: solid #5a3a10; border-width: 2px 0 0 2px; transform: translateX(-50%) rotate(45deg); }
+.back-to-top img { width: 26px; height: 26px; margin-top: 8px; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.4)); transition: transform 300ms var(--spring); }
+.back-to-top:hover img { transform: translateY(-5px); }
+.back-to-top:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 #7a5520, 0 8px 16px -8px rgba(0, 0, 0, 0.8); }
+.back-to-top:focus-visible { outline: 3px solid var(--gold-strong); outline-offset: 3px; }
+@media (max-width: 760px) { .back-to-top { right: 14px; bottom: calc(96px + env(safe-area-inset-bottom)); width: 48px; height: 48px; } }
+@media (pointer: coarse) { .nav-item.tool { min-height: 44px; } }
+
+/* Live presence count: only rendered when the presence service answers. */
+.rail-live { display: grid; justify-items: center; gap: 1px; margin: 0 0 6px; font-size: 0.85rem; color: var(--text); line-height: 1.1; }
+.rail-live small { font-size: 0.66rem; color: var(--muted); }
+.rail-live .dot { width: 7px; height: 7px; border-radius: 50%; background: #3fcf8e; box-shadow: 0 0 0 0 rgba(63, 207, 142, 0.6); animation: live-pulse 2.4s ease-out infinite; }
+@keyframes live-pulse { 70% { box-shadow: 0 0 0 7px rgba(63, 207, 142, 0); } 100% { box-shadow: 0 0 0 0 rgba(63, 207, 142, 0); } }
+[data-motion='off'] .rail-live .dot, [data-motion='reduced'] .rail-live .dot { animation: none; }
