@@ -31,7 +31,6 @@ jobs:
         env:
           # "/<repo>/" for a project site, "/" for a user site or a custom domain.
           LRNCHESS_BASE: ${{ steps.pages.outputs.base_path }}/
-          VITE_FEEDBACK_REPO: ${{ github.repository }}
           # Optional. Repository variables (Settings > Secrets and variables > Actions > Variables); see docs/DEPLOY.md.
           VITE_FEEDBACK_KEY: ${{ vars.WEB3FORMS_KEY }}
           VITE_PRESENCE_URL: ${{ vars.PRESENCE_URL }}

@@ -11,3 +11,4 @@ PROJECT_STATUS.md
 docs/REQUIREMENTS.md
 docs/SUPPORT_PLAN.md
 docs/mockups/
+*.tsbuildinfo

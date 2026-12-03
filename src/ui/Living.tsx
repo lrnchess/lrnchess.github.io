@@ -5,7 +5,7 @@ import { decorativeMotion } from './motion.ts'
 
 /** Elements that rise into view as you scroll. Boards, exercises and dialogs are never hidden. */
 const REVEAL = 'section, .panel, .tree-stage, .modes > *, .home-grid > *, .progress-grid > *, .skill-grid > *, .entry, .game-row, .family, .insight-column, .promotion > li'
-const SKIP = '.stage, .sheet-backdrop, .mobile-top, .page-wipe'
+const SKIP = '.stage, .sheet-backdrop, .mobile-top, .page-sweep'
 
 /**
  * Scroll reveal for every page and tab. Only content below the fold is held back, so nothing visible on arrival ever

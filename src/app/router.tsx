@@ -15,11 +15,21 @@ const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((listener) => listener())
 window.addEventListener('popstate', notify)
 
+// A page transition may hold a navigation briefly while it covers the screen, then let it through. Redirects
+// (replace) and the browser's own back and forward buttons never wait.
+type Gate = (to: string, go: () => void) => void
+let gate: Gate | null = null
+export const setNavigationGate = (next: Gate | null) => { gate = next }
+
 export function navigate(to: string, options: { replace?: boolean } = {}) {
   if (to === snapshot()) return
-  history[options.replace ? 'replaceState' : 'pushState'](null, '', href(to))
-  window.scrollTo({ top: 0 })
-  notify()
+  const go = () => {
+    if (to === snapshot()) return
+    history[options.replace ? 'replaceState' : 'pushState'](null, '', href(to))
+    window.scrollTo({ top: 0 })
+    notify()
+  }
+  if (gate && !options.replace) gate(to, go); else go()
 }
 
 function snapshot() { const path = location.pathname; return (path.startsWith(BASE) ? path.slice(BASE.length) || '/' : path) + location.search }

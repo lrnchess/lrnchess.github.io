@@ -1,5 +1,5 @@
 import { useLearningNow } from '../core/presence.ts'
-import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 import type { NavItem } from '../core/prefs.ts'
 import { usePrefs, useProfile, useStoreReady } from '../data/store.ts'
@@ -9,6 +9,7 @@ import { Logo } from '../ui/Logo.tsx'
 import { Icon } from '../ui/icons.tsx'
 import { decorativeMotion } from '../ui/motion.ts'
 import { BackToTop, useScrollReveal } from '../ui/Living.tsx'
+import { PageTransition } from './PageTransition.tsx'
 import { Link, navigate, routes, useLocation } from './router.tsx'
 
 const Home = lazy(() => import('../features/home/Home'))
@@ -47,6 +48,8 @@ const pages: { prefix: string; page: ComponentType }[] = [
   { prefix: routes.learn, page: Learn }, { prefix: routes.review, page: Review }, { prefix: routes.analyze, page: Analyze },
   { prefix: routes.progress, page: Progress }, { prefix: routes.library, page: Library }, { prefix: routes.settings, page: Settings },
 ]
+// Which page a path belongs to; moving within one page (tabs, sections) is not a page change.
+const pageOf = (to: string) => { const path = to.split(/[?#]/)[0]; return pages.find(({ prefix }) => path === prefix || path.startsWith(prefix + '/'))?.prefix ?? '/' }
 
 function useApplyLook() {
   const { look, language } = usePrefs()
@@ -92,18 +95,6 @@ function useLamp(on: boolean) {
     addEventListener('pointermove', move, { passive: true })
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(frame); root.style.removeProperty('--mx'); root.style.removeProperty('--my') }
   }, [on])
-}
-
-/** A checkerboard sweep over the page area when the page changes. Purely decorative; never blocks input. */
-function PageWipe({ page }: { page: string }) {
-  const { look } = usePrefs()
-  const first = useRef(true)
-  const [run, setRun] = useState(0)
-  useEffect(() => { if (first.current) { first.current = false; return } if (decorativeMotion(look.animation) && !look.performance && look.pageTransition) setRun((n) => n + 1) }, [page]) // eslint-disable-line react-hooks/exhaustive-deps
-  if (!run) return null
-  return <div key={run} className="page-wipe" aria-hidden="true" onAnimationEnd={(event) => { if (event.target === event.currentTarget.lastElementChild) setRun(0) }}>
-    {Array.from({ length: 64 }, (_, i) => <i key={i} className={(Math.floor(i / 8) + i) % 2 ? 'l' : ''} style={{ ['--d' as string]: (Math.floor(i / 8) + (i % 8)) * 11 + 'ms' }} />)}
-  </div>
 }
 
 function Ambient() {
@@ -162,7 +153,7 @@ export default function App() {
           const current = item.to === '/' ? path === '/' : path === item.to || path.startsWith(item.to + '/')
           const divide = index > 0 && practice.has(visible[index - 1].id) && !practice.has(item.id)
           return <Fragment key={item.id}>{divide && <span className="rail-divider" aria-hidden="true" />}<Link to={item.to} className={'nav-item' + (phoneNav.has(item.id) ? '' : ' secondary')} aria-current={current ? 'page' : undefined}>
-            <span className="rank" aria-hidden="true">{8 - index}</span><img className="nav-piece" src={pieceSrc(prefs.look.pieces, navPiece[item.id])} alt="" width="30" height="30" /><span>{t(item.label)}</span>
+            <span className={'nav-square ' + (navPiece[item.id][0] === 'w' ? 'dark' : 'light')}><img className="nav-piece" src={pieceSrc(prefs.look.pieces, navPiece[item.id])} alt="" width="28" height="28" /></span><span>{t(item.label)}</span>
             {item.id === 'train' && due > 0 && <span className="count" aria-label={due + ' reviews due'}>{due}</span>}
           </Link></Fragment>
         })}
@@ -186,7 +177,7 @@ export default function App() {
         {ready ? <Suspense fallback={<PageLoading />}><Page key={match?.prefix ?? '/'} /></Suspense> : <PageLoading />}
       </main>
     </div>
-    {!onboarding && <PageWipe page={page} />}
+    {!onboarding && <PageTransition enabled={decorativeMotion(prefs.look.animation) && !prefs.look.performance && prefs.look.pageTransition} pageOf={pageOf} />}
     <BackToTop />
     <Suspense fallback={null}>
       {sheet === 'customize' && <QuickCustomize onClose={close} />}

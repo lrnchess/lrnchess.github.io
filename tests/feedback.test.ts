@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { emailPayload, isEmail, browserName, feedbackReport, issueUrl, MAX_DETAILS } from '../src/core/feedback.ts'
+import { emailPayload, isEmail, browserName, feedbackReport, MAX_DETAILS } from '../src/core/feedback.ts'
 
 const meta = { page: '/train/puzzles?id=abc#x', version: '0.1.0+abc1234', browser: 'Chrome 140 on Windows', screen: '1280×800', theme: 'obsidian', language: 'en' }
 
@@ -15,11 +15,9 @@ test('report keeps the path without query, and leaves technical details out when
   assert.match(without.body, /`puzzle 00sHx`/)
 })
 
-test('long details are cut so the issue link stays openable', () => {
+test('long details are cut so the email stays readable', () => {
   const report = feedbackReport({ kind: 'idea', summary: 'x', details: 'é'.repeat(20000), technical: true }, meta)
   assert.ok(report.body.length < MAX_DETAILS + 400)
-  assert.ok(issueUrl('someone/lrnchess', report).length < 8192 * 4)
-  assert.ok(issueUrl('someone/lrnchess', report).startsWith('https://github.com/someone/lrnchess/issues/new?title='))
 })
 
 test('browser name never includes the full user agent', () => {

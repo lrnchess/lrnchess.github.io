@@ -8,23 +8,10 @@
 [data-theme='ivory'] .dust { display: none; }
 [data-performance='true'] .dust, [data-motion='reduced'] .dust, [data-motion='off'] .dust { display: none; }
 
-/* Navigation: a walnut file of pieces with the ranks 8 to 1 along its edge ------------------------------------ */
+/* Navigation rail: a walnut frame with a gilt edge ------------------------------------------------------------ */
 .rail { background: linear-gradient(90deg, color-mix(in srgb, var(--frame-2) 92%, var(--ink)), color-mix(in srgb, var(--frame-2) 55%, var(--ink))); border-right: 1px solid color-mix(in srgb, var(--gold) 22%, transparent); box-shadow: 10px 0 34px -16px rgba(0, 0, 0, 0.8); }
 [data-theme='ivory'] .rail { background: linear-gradient(90deg, #efe4cf, #e6d8bd); }
 .rail::after { content: ''; position: absolute; right: -1px; top: 0; bottom: 0; width: 1px; background: linear-gradient(transparent, var(--gold-line), transparent); pointer-events: none; }
-.nav-piece { width: 30px; height: 30px; filter: grayscale(1) brightness(1.5) opacity(0.6); transition: transform 320ms var(--spring), filter var(--mid); }
-[data-theme='ivory'] .nav-piece { filter: grayscale(1) opacity(0.55); }
-.nav-item:hover .nav-piece { transform: translateY(-6px) rotate(-6deg); filter: none; }
-.nav-item[aria-current='page'] .nav-piece { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--gold-strong) 60%, transparent)); }
-.nav-item[aria-current='page'] { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 17%, transparent), color-mix(in srgb, var(--gold) 5%, transparent)); box-shadow: inset 0 0 0 1px var(--gold-line); }
-.nav-item[aria-current='page']::before { display: none; }
-.nav-item .rank { position: absolute; left: -3px; top: 50%; transform: translateY(-50%); font: 0.68rem var(--font-display); color: var(--faint); }
-@media (min-width: 1500px) { .nav-item .rank { left: 2px; } .nav-piece { width: 26px; height: 26px; } }
-@media (max-width: 760px) {
-  .nav-item .rank { display: none; }
-  .nav-piece { width: 26px; height: 26px; }
-  .nav-item[aria-current='page'] { background: var(--gold-soft); box-shadow: none; }
-}
 
 /* Entrances: page sections rise in turn, like pieces being set up ------------------------------------------ */
 .fade-in > * { animation: rise var(--slow) var(--ease) both; }

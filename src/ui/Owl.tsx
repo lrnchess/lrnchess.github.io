@@ -1,9 +1,11 @@
-import { memo } from 'react'
+import { memo, useId } from 'react'
+import { owlPalette, shades } from '../core/color.ts'
 import type { CoachPrefs } from '../core/prefs.ts'
 
 export type Mood = 'idle' | 'happy' | 'thinking' | 'surprised' | 'concerned' | 'proud'
 
-const plumage = {
+// The original plumages keep their hand-tuned colours; any other colour gets a generated palette.
+export const plumage: Record<string, readonly [string, string, string, string]> = {
   gold: ['#c9973f', '#f1dcaa', '#f8ecd0', '#2a1d0b'],
   snow: ['#d9dee6', '#ffffff', '#f3f5f8', '#2f3644'],
   ember: ['#c4623a', '#f2c6a6', '#f9e3d2', '#2c120a'],
@@ -11,18 +13,22 @@ const plumage = {
   moss: ['#647e4d', '#cfdaae', '#eaf0d6', '#172010'],
 } as const
 
-/** The coach: an original owl drawn for lrnchess, eyes closed in contentment. Mood changes the brows, beak and pose; CSS animates breathing. */
+/** The coach: an original owl drawn for lrnchess, eyes closed in contentment. Mood changes the brows, beak and pose; CSS animates breathing.
+ * Its body has a soft light and shadow derived from the plumage colour. */
 export const Owl = memo(function Owl({ coach, mood = 'idle', title }: { coach: Pick<CoachPrefs, 'plumage' | 'accessory'>; mood?: Mood; title?: string }) {
-  const [body, belly, disc, line] = plumage[coach.plumage]
+  const [body, belly, disc, line] = plumage[coach.plumage] ?? owlPalette(coach.plumage)
+  const [light, shade] = shades(body)
+  const fill = 'owl' + useId().replace(/[^w-]/g, '')
   return <svg className="owl" viewBox="0 0 100 100" data-mood={mood} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
     <ellipse cx="50" cy="96" rx="26" ry="3.2" fill="#000" opacity="0.28" />
+    <defs><radialGradient id={fill} cx="40%" cy="30%" r="78%"><stop offset="0" stopColor={light} /><stop offset="0.55" stopColor={body} /><stop offset="1" stopColor={shade} /></radialGradient></defs>
     <g className="body">
       {/* ear tufts */}
       <path d="M26 30 20 10l15 12zM74 30l6-20-15 12z" fill={body} stroke={line} strokeWidth="1.6" strokeLinejoin="round" />
       {/* body */}
-      <path d="M50 16c20 0 31 14 31 34 0 24-12 42-31 42S19 74 19 50c0-20 11-34 31-34z" fill={body} stroke={line} strokeWidth="1.8" />
+      <path d="M50 16c20 0 31 14 31 34 0 24-12 42-31 42S19 74 19 50c0-20 11-34 31-34z" fill={'url(#' + fill + ')'} stroke={line} strokeWidth="1.8" />
       {/* wings */}
-      <path d="M21 52c-6 10-5 24 5 32 2-11 2-22-5-32zM79 52c6 10 5 24-5 32-2-11-2-22 5-32z" fill={body} stroke={line} strokeWidth="1.4" strokeLinejoin="round" opacity="0.95" />
+      <path d="M21 52c-6 10-5 24 5 32 2-11 2-22-5-32zM79 52c6 10 5 24-5 32-2-11-2-22 5-32z" fill={shade} stroke={line} strokeWidth="1.4" strokeLinejoin="round" opacity="0.95" />
       {/* belly with feather chevrons */}
       <path d="M50 52c12 0 18 10 18 20s-8 18-18 18-18-8-18-18 6-20 18-20z" fill={belly} />
       <path d="M42 64l4 3 4-3 4 3 4-3M40 72l4 3 4-3 4 3 4-3 4 3M43 80l3.5 2.5 3.5-2.5 3.5 2.5 3.5-2.5" fill="none" stroke={line} strokeOpacity="0.35" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />

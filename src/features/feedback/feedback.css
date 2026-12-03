@@ -1,11 +1,26 @@
 .feedback { display: grid; gap: 16px; }
 .feedback textarea.input { padding: 12px 14px; resize: vertical; min-height: 120px; }
 .feedback .segmented { flex-wrap: wrap; }
-.feedback-shot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.feedback-shot img { width: 160px; max-height: 100px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line-strong); }
 .feedback-preview pre { white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 0.85rem; }
 .feedback-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.feedback-actions .disabled { opacity: 0.5; pointer-events: none; }
-.feedback-status { min-height: 1.5em; margin: 0; color: var(--gold-strong); }
-.feedback-capturing .sheet-backdrop { visibility: hidden; }
 .feedback-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.feedback fieldset { display: grid; gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.feedback fieldset:disabled { opacity: 0.7; }
+.feedback .toggle.consent { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--gold-line); background: color-mix(in srgb, var(--gold) 7%, transparent); }
+.feedback-actions { align-items: center; }
+.feedback-error { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 12px; color: var(--text);
+  background: color-mix(in srgb, var(--bad, #d6402b) 14%, transparent); border: 1px solid color-mix(in srgb, var(--bad, #d6402b) 45%, transparent); animation: rise var(--mid) var(--ease) both; }
+.feedback-error svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--bad, #d6402b); }
+.btn .spinner { width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Sent: a gold seal on a little board square, then the thank-you. */
+.feedback-sent { display: grid; justify-items: center; gap: 12px; padding: 18px 8px 6px; text-align: center; }
+.feedback-sent h3 { margin: 4px 0 0; }
+.feedback-sent .muted { max-width: 42ch; margin: 0; }
+.feedback-seal { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; color: #1a1307;
+  background: conic-gradient(var(--board-light, #ecdab9) 0 25%, var(--board-dark, #b58863) 0 50%, var(--board-light, #ecdab9) 0 75%, var(--board-dark, #b58863) 0) 0 0 / 50% 50%;
+  box-shadow: 0 0 0 3px var(--gold), 0 10px 30px -10px color-mix(in srgb, var(--gold-strong) 80%, transparent); animation: seal 520ms var(--spring) both; }
+.feedback-seal svg { width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: linear-gradient(180deg, #f6dc9e, #d6aa55); stroke-width: 2.6; }
+@keyframes seal { from { transform: scale(0.4) rotate(-12deg); opacity: 0; } }
+[data-motion='reduced'] .feedback-seal, [data-motion='off'] .feedback-seal, [data-motion='reduced'] .feedback-error, [data-motion='off'] .feedback-error { animation: none; }

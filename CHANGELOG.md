@@ -1,5 +1,27 @@
 # Changelog
 
+## Beta 0.1.3 (2026-12-03)
+
+**Page transition**
+- Moving between pages now sweeps a chessboard across the screen in your board's colours. The tiles are fully opaque, so the old page never shows through, and the whole sweep takes under a second.
+- The new page is swapped in only while the board fully covers the screen, so nothing flickers. If you click twice quickly, the last click wins. Back and forward stay instant.
+- Reduced motion, animations off and performance mode still skip the sweep entirely.
+
+**Sidebar**
+- Rank numbers are gone. Each page keeps its chess piece, now set on a small board square: white pieces on dark squares, black pieces on light ones, so Analyze and Library are clearly visible on every theme.
+- One size and spacing for every item. The current page gets a gold ring.
+
+**Feedback**
+- Reports are sent only by private email (Web3Forms). The "Open as a GitHub issue" option and the screenshot option are removed.
+- Clearer states: a spinner while sending, a thank-you only after delivery is confirmed, and a plain message if it fails or you are offline. Your report stays in the form so you can try again.
+
+**Your coach**
+- The expression picker is removed. Your owl still reacts on its own during lessons and games.
+- New plumage colours: eleven presets (the original five plus Walnut, Ebony, Claret, Royal, Teal and Lavender), any custom colour, and a reset to Gold. Shading, belly and face colours are worked out automatically, so the owl stays readable in any colour. The eyes stay closed.
+- A tidier coach panel: the preview owl stands on a small board, with appearance and teaching style in separate groups.
+
+Saves from earlier versions load normally. Your progress, ratings, preferences and coach are kept.
+
 ## Beta 0.1.2 (2026-12-03)
 
 - The owl coach is back to its original look: eyes peacefully closed. Eye colours, eye tracking and blinking are removed.

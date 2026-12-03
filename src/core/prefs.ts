@@ -1,3 +1,4 @@
+import { isHex } from './color.ts'
 /**
  * Small, synchronously readable preferences (look, sound, coach, goals, onboarding) live in localStorage so the first
  * paint already uses the player's theme. Learning history lives in IndexedDB (see data/store.ts).
@@ -22,7 +23,8 @@ export type Personality = typeof personalities[number]
 export type NavItem = typeof navItems[number]
 export interface CoachPrefs {
   name: string
-  plumage: typeof plumages[number]
+  /** One of the original plumages, or any #rrggbb the player picked. */
+  plumage: typeof plumages[number] | string
   accessory: typeof accessories[number]
   personality: Personality
   explanation: 'short' | 'balanced' | 'detailed'
@@ -103,7 +105,7 @@ export function decodePrefs(raw: unknown): Prefs {
       experienced: typeof o.experienced === 'boolean' ? o.experienced : undefined },
     coach: {
       name: text(co.name, d.coach.name, 24).trim() || d.coach.name,
-      plumage: pick(co.plumage, plumages, d.coach.plumage), accessory: pick(co.accessory, accessories, d.coach.accessory),
+      plumage: isHex(co.plumage) ? co.plumage.toLowerCase() : pick(co.plumage, plumages, d.coach.plumage), accessory: pick(co.accessory, accessories, d.coach.accessory),
       personality: pick(co.personality, personalities, d.coach.personality),
       explanation: pick(co.explanation, ['short', 'balanced', 'detailed'] as const, d.coach.explanation),
       feedback: pick(co.feedback, ['gentle', 'balanced', 'blunt'] as const, d.coach.feedback),

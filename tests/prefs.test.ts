@@ -14,3 +14,10 @@ test('0.1.1 saves with an eye colour still load; new backdrops are kept; unknown
   assert.equal(saved.look.wallpaper, 'scoresheet'); assert.equal(saved.coach.accessory, 'scarf'); assert.equal(saved.coach.name, 'Ada')
   assert.equal(decodePrefs({ look: { wallpaper: 'disco' } }).look.wallpaper, decodePrefs({}).look.wallpaper)
 })
+
+test('owl plumage: original names and custom colours are kept, anything else falls back', () => {
+  assert.equal(decodePrefs({ coach: { plumage: 'moss' } }).coach.plumage, 'moss')
+  assert.equal(decodePrefs({ coach: { plumage: '#3E5194' } }).coach.plumage, '#3e5194')
+  assert.equal(decodePrefs({ coach: { plumage: 'url(javascript:x)' } }).coach.plumage, 'gold')
+  assert.equal(decodePrefs({ coach: { plumage: '#12345' } }).coach.plumage, 'gold')
+})

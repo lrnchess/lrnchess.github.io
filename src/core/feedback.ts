@@ -1,7 +1,7 @@
 /**
- * Feedback reports. Nothing is sent without the player pressing Send: they copy the report, open a pre-filled GitHub
- * issue, or (when the site has a Web3Forms key) email it after ticking consent. Reports carry only what the player sees in the preview: no ratings, history or
- * saved data, and the page path without its query string.
+ * Feedback reports, sent privately by email through Web3Forms once the player ticks consent and presses Send.
+ * Reports carry only what the player sees in the preview: no ratings, history or saved data, and the page path
+ * without its query string.
  */
 export const feedbackKinds = [
   { id: 'bug', label: 'Bug', prompt: 'What happened, and what did you expect?' },
@@ -14,7 +14,7 @@ export type FeedbackKind = typeof feedbackKinds[number]['id']
 export type FeedbackInput = { kind: FeedbackKind; summary: string; details: string; position?: string; technical: boolean }
 export type FeedbackMeta = { page: string; version: string; browser: string; screen: string; theme: string; language: string }
 
-/** GitHub accepts issue URLs up to about 8 kB; long details are cut so the link always opens. */
+/** Long details are cut so a report stays a readable email. */
 export const MAX_DETAILS = 4000
 
 export function feedbackReport(input: FeedbackInput, meta: FeedbackMeta) {
@@ -35,9 +35,6 @@ export const emailPayload = (key: string, report: { title: string; body: string 
   ...(isEmail(contact.trim()) ? { email: contact.trim(), replyto: contact.trim() } : {}),
   botcheck: '',
 })
-
-export const issueUrl = (repo: string, report: { title: string; body: string }) =>
-  'https://github.com/' + repo + '/issues/new?' + new URLSearchParams({ title: report.title, body: report.body }).toString()
 
 /** Browser family and major version only, never the full user-agent string. */
 export function browserName(ua: string) {

@@ -3,10 +3,35 @@
 .settings-section { display: grid; gap: 18px; max-width: 1100px; }
 .settings-section > .toggle, .settings-section > .field, .settings-section > p { max-width: 640px; }
 .links { display: grid; gap: 8px; padding-left: 20px; }
-.coach-editor { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
-.coach-preview { display: grid; gap: 14px; position: sticky; top: 16px; }
-@media (max-width: 820px) { .coach-editor { grid-template-columns: 1fr; } .coach-preview { position: static; } }
 
-/* Coach preview: try each expression. */
-.mood-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
-.mood-picker .chip { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; }
+
+/* Coach: the owl on a little board square at the left, choices in two calm groups at the right ---------------- */
+.coach-editor { display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.coach-stage { display: grid; gap: 14px; position: sticky; top: 16px; padding: 22px 20px 18px; }
+.owl-pedestal { position: relative; width: 168px; height: 168px; margin: 0 auto 4px; isolation: isolate; }
+.owl-pedestal::before { content: ''; position: absolute; z-index: -1; left: 6%; right: 6%; bottom: -4%; height: 34%; border-radius: 50%;
+  background: repeating-conic-gradient(var(--board-light, #ecdab9) 0 25%, var(--board-dark, #b58863) 0 50%) 50% 50% / 28px 28px;
+  transform: perspective(240px) rotateX(58deg); box-shadow: 0 0 0 2px var(--gold-line), 0 18px 30px -12px rgba(0, 0, 0, 0.7);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+.coach-effect { font-size: 0.85rem; margin: 0; }
+.coach-groups { display: grid; gap: 18px; }
+.coach-group { display: grid; gap: 16px; padding: 18px 20px 20px; border-radius: var(--radius-l, 18px); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.coach-group h3 { margin: 0; display: flex; align-items: center; gap: 10px; }
+/* A small checker bar before each heading, in the player's board colours. */
+.coach-group h3::before { content: ''; width: 14px; height: 14px; border-radius: 3px; flex: none;
+  background: conic-gradient(var(--board-light, #ecdab9) 0 25%, var(--board-dark, #b58863) 0 50%, var(--board-light, #ecdab9) 0 75%, var(--board-dark, #b58863) 0) 0 0 / 50% 50%; box-shadow: 0 0 0 1px var(--gold-line); }
+.plumages { display: flex; flex-wrap: wrap; gap: 8px; }
+.plumage { display: grid; justify-items: center; gap: 5px; min-width: 60px; min-height: 44px; padding: 7px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font: inherit;
+  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.plumage:hover { border-color: var(--gold-line); transform: translateY(-1px); }
+.plumage[aria-pressed='true'], .plumage.on { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
+.plumage:focus-within { outline: 3px solid var(--gold-strong); outline-offset: 2px; }
+.plumage small { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+/* Each swatch is a tiny owl front: plumage around a lighter breast. */
+.plumage span { position: relative; width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(ellipse 46% 40% at 50% 74%, var(--belly) 96%, transparent), var(--body); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35); }
+.plumage.custom span { background: conic-gradient(#c99a4e, #9b5a55, #5b7396, #5c937a, #c99a4e); }
+.plumage.custom.on span { background: radial-gradient(ellipse 46% 40% at 50% 74%, var(--belly) 96%, transparent), var(--body); }
+.plumage.custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.reset-plumage { justify-self: start; margin-top: 2px; }
+@media (max-width: 820px) { .coach-editor { grid-template-columns: 1fr; } .coach-stage { position: static; } }

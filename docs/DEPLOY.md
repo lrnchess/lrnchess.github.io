@@ -6,7 +6,7 @@ Nothing here publishes anything by itself. The workflow runs only when you start
 
 - **Sub-path support.** GitHub Pages serves a project site from `https://<user>.github.io/<repo>/`. The build reads `LRNCHESS_BASE`, so links, pieces, sounds, puzzle data, fonts, the Stockfish worker and the offline cache all live under that path.
 - **Deep links and refresh.** The build writes `404.html` as a copy of the app. GitHub Pages serves it for paths like `/lrnchess/train/puzzles`, and the app routes from there.
-- **Feedback.** The workflow sets `VITE_FEEDBACK_REPO` to your repository. Send feedback then offers "Open as a GitHub issue": a pre-filled issue the tester submits themselves. Testers need a GitHub account for that. Everyone can use "Copy report" instead.
+- **Feedback.** Send feedback emails reports privately to the support inbox through Web3Forms (see "Email feedback" below). Without the key, the form says sending is not set up.
 - **Workflow.** `.github/workflows/pages.yml` installs packages, runs the tests, builds and deploys.
 
 ## Steps (one time)
@@ -25,7 +25,7 @@ Nothing here publishes anything by itself. The workflow runs only when you start
 
 - Open the site on a phone and a computer: Home, a puzzle, a lesson, a game against the computer, Analyze (Stockfish should reach a depth above 0), Settings → About (licence links open).
 - Refresh on a deep page such as `/lrnchess/progress`: it should open that page, not an error.
-- Open Send feedback and check the GitHub issue link points at your repository.
+- Send yourself a test report and check it arrives in the support inbox.
 
 ## Test the Pages build on your computer
 
@@ -37,13 +37,13 @@ Then open `http://127.0.0.1:4179/lrnchess/`. Run `npm run build` afterwards to g
 
 ## Email feedback (optional)
 
-Without this, Send feedback still works: testers copy the report or open a GitHub issue. With it, they can also email the report to lrnchesssupport@gmail.com after ticking a consent box.
+Send feedback needs this: reports are emailed privately to lrnchesssupport@gmail.com after the tester ticks a consent box. Without the key, the form explains that sending is not set up.
 
 1. Go to web3forms.com and enter lrnchesssupport@gmail.com. Web3Forms emails that inbox an **access key**. It is free (250 emails a month at the time of writing; check their pricing page).
 2. On GitHub: your repository → **Settings → Secrets and variables → Actions → Variables → New repository variable**. Name `WEB3FORMS_KEY`, value the key.
 3. Run the Pages workflow again. Send yourself a test report from the live site and check the inbox (and spam folder) to confirm delivery.
 
-Limits and safety: the key is public by design (it can only send mail to that one inbox). Spam is held back by a hidden honeypot field, one email a minute per browser, and Web3Forms' own filtering. Screenshots cannot be emailed on the free plan; testers can download theirs instead. If the monthly quota runs out, sending fails with a clear message and the report can still be copied, so nothing is lost.
+Limits and safety: the key is public by design (it can only send mail to that one inbox). Spam is held back by a hidden honeypot field, one email a minute per browser, and Web3Forms' own filtering. The free plan cannot carry attachments, so the form has no screenshot option. If the monthly quota runs out, sending fails with a clear message and the report stays in the form, so nothing typed is lost.
 
 ## Live player counter (optional)
 

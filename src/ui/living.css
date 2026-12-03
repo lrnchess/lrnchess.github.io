@@ -20,7 +20,8 @@
 .btn.primary:not(:disabled):active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 #7a5520, 0 6px 14px -8px rgba(220, 180, 101, 0.6); }
 .btn:not(.quiet):not(.primary):not(.icon):not(:disabled):active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55); }
 
-/* Navigation: a compact file of pieces. The current page's piece stands on a lit square ---------------------- */
+/* Navigation: each destination is a piece on its own board square, in the player's board colours. White pieces
+   stand on dark squares and black pieces on light ones, so every icon contrasts in every theme. */
 .rail { padding: 12px 8px 10px; gap: 1px; overflow-y: auto; scrollbar-width: none; }
 .rail-head { display: grid; justify-items: center; gap: 5px; padding-bottom: 8px; margin-bottom: 2px; }
 .rail-head .brand { padding: 0; }
@@ -28,12 +29,20 @@
   background: linear-gradient(180deg, #f6dc9e, #d6aa55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px -2px rgba(220, 180, 101, 0.6); cursor: pointer; }
 .beta:hover { filter: brightness(1.08); }
 .beta:focus-visible { outline: 3px solid var(--gold-strong); outline-offset: 2px; }
-.nav-item { gap: 2px; padding: 4px 2px 5px; border-radius: 10px; font-size: 0.74rem; line-height: 1.15; text-align: center; }
-.nav-piece { box-sizing: content-box; width: 22px; height: 22px; padding: 5px; border-radius: 7px; transition: transform 320ms var(--spring), filter var(--mid), background var(--mid), box-shadow var(--mid); }
-.nav-item[aria-current='page'] { background: none; box-shadow: none; }
-.nav-item[aria-current='page'] .nav-piece { filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.55));
-  background: conic-gradient(var(--board-light, #ecdab9) 0 25%, var(--board-dark, #b58863) 0 50%, var(--board-light, #ecdab9) 0 75%, var(--board-dark, #b58863) 0) 0 0 / 50% 50%;
-  box-shadow: 0 0 0 2px var(--gold), 0 0 24px color-mix(in srgb, var(--gold-strong) 50%, transparent); transform: translateY(-2px); }
+.nav-item { gap: 5px; padding: 6px 2px 7px; border-radius: 12px; font-size: 0.74rem; line-height: 1.15; text-align: center; }
+.nav-item:hover { background: none; }
+.nav-item:focus-visible { outline: 3px solid var(--gold-strong); outline-offset: 1px; }
+.nav-square { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--board-dark, #b58863);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.35);
+  filter: saturate(0.55) brightness(0.86); opacity: 0.82; transition: filter var(--mid), opacity var(--mid), transform 320ms var(--spring), box-shadow var(--mid); }
+.nav-square.light { background: var(--board-light, #ecdab9); }
+.nav-piece { width: 28px; height: 28px; transition: transform 320ms var(--spring); }
+.nav-item:hover .nav-square { filter: none; opacity: 1; transform: translateY(-2px); }
+.nav-item:hover .nav-piece { transform: translateY(-2px) rotate(-5deg); }
+.nav-item[aria-current='page'] { color: var(--gold-strong); font-weight: 600; background: none; box-shadow: none; }
+.nav-item[aria-current='page']::before { display: none; }
+.nav-item[aria-current='page'] .nav-square { filter: none; opacity: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.22), 0 0 0 2px var(--gold), 0 6px 18px -6px color-mix(in srgb, var(--gold-strong) 75%, transparent); }
 .rail-divider { flex: none; height: 1px; margin: 7px 14px; background: linear-gradient(90deg, transparent, var(--gold-line), transparent); }
 .rail .bottom { gap: 0; padding-top: 8px; border-top: 1px solid var(--line); }
 .nav-item.tool { border: 0; background: transparent; cursor: pointer; padding: 4px 2px; font-size: 0.7rem; color: var(--muted); }
@@ -45,17 +54,17 @@
   .rail { padding: 20px 14px; }
   .rail-head { grid-auto-flow: column; justify-content: space-between; align-items: center; padding: 0 8px 14px 0; }
   .rail-head .brand { padding-left: 12px; }
-  .nav-item { padding: 8px 12px; font-size: 0.95rem; text-align: left; }
+  .nav-item { padding: 6px 12px; font-size: 0.95rem; text-align: left; }
   .nav-item.tool { padding: 7px 14px; font-size: 0.9rem; }
   .nav-item.tool kbd { display: inline; margin-left: auto; }
 }
 @media (max-width: 760px) {
   .rail .rail-head, .rail-divider { display: none; }
   .mobile-top .rail-head { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; }
-  .nav-item { min-width: 0; }
-  .nav-piece { width: 24px; height: 24px; padding: 5px; }
-  .nav-item[aria-current='page'] { background: none; }
-  .nav-item[aria-current='page'] .nav-piece { transform: translateY(-10px); }
+  .nav-item { min-width: 0; padding: 4px 2px; gap: 3px; }
+  .nav-square { width: 32px; height: 32px; border-radius: 8px; }
+  .nav-piece { width: 25px; height: 25px; }
+  .nav-item[aria-current='page'] .nav-square { transform: translateY(-3px); }
 }
 
 /* Command palette ------------------------------------------------------------------------------------------ */
@@ -73,12 +82,21 @@
 .palette li[aria-selected='true'] svg { color: var(--gold); }
 .palette .palette-empty { cursor: default; color: var(--muted); }
 
-/* Page change: a checkerboard sweep -------------------------------------------------------------------------- */
-.page-wipe { position: fixed; inset: 0; z-index: 45; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); pointer-events: none; }
-.page-wipe i { background: var(--frame-2); transform: scale(0); opacity: 0; animation: tile 420ms var(--ease) both; animation-delay: var(--d); }
-.page-wipe i.l { background: var(--frame-1); }
-/* A quick, soft sweep: tiles half-cover the page and the new page shows through as they go. */
-@keyframes tile { 0% { transform: scale(0.4); opacity: 0; } 45% { transform: scale(1); opacity: 0.72; } 100% { transform: scale(0.4); opacity: 0; } }
+/* Page change: the screen becomes a chessboard in the player's board colours, then the squares turn over ------ */
+.page-sweep { position: fixed; inset: 0; z-index: 45; display: grid; pointer-events: none; perspective: 1400px; overflow: hidden; }
+.page-sweep i { background: var(--board-light, #ecdab9); will-change: transform;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 6px -2px rgba(0, 0, 0, 0.28); }
+.page-sweep i.dark { background: var(--board-dark, #b58863); }
+/* Cover: each square swings in from edge-on along the diagonals (about 0.3 s). Slightly oversized so no seams show. */
+.page-sweep.cover i { transform-origin: 0 50%; animation: square-in 180ms cubic-bezier(0.22, 0.8, 0.3, 1) both; animation-delay: calc(var(--t) * 130ms); }
+/* Reveal: the squares turn away in the same direction, like cards being flipped (about 0.6 s). */
+.page-sweep.reveal i { transform: scale(1.02); transform-origin: 100% 50%; animation: square-out 330ms cubic-bezier(0.55, 0, 0.35, 1) both; animation-delay: calc(var(--t) * 250ms); }
+/* A single gilt glint crosses the board as it completes. */
+.page-sweep::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 236, 190, 0.22) 50%, transparent 62%);
+  transform: translateX(-110%); animation: sweep-glint 620ms cubic-bezier(0.3, 0.6, 0.3, 1) 140ms both; }
+@keyframes square-in { from { transform: rotateY(88deg) scale(0.92); } to { transform: scale(1.02); } }
+@keyframes square-out { from { transform: scale(1.02); } to { transform: rotateY(-88deg) scale(0.92); } }
+@keyframes sweep-glint { to { transform: translateX(110%); } }
 
 /* Coach: notes on paper slips, replies on clock buttons ------------------------------------------------------- */
 .coach .bubble { background: linear-gradient(180deg, #f6eedf, #ece0c8); color: #2a2118; border: 0; border-radius: 4px 14px 14px 14px; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9); animation: slip 600ms var(--spring) both; transform-origin: 0 0; }
