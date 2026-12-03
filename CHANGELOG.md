@@ -14,6 +14,7 @@
 
 **Training**
 - Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.
+- Puzzle attempts made before this fix are no longer counted in your ratings and statistics, because those puzzles could not measure anything. They stay in your saved history and backups, and Progress says how many were set aside.
 
 **Board**
 - Fixed the board colours: a1 is now a dark square and h1 a light one ("light on the right"), as on a real board. Every square was the wrong colour before.

@@ -16,7 +16,7 @@ import { pieceSrc } from '../../chess/themes.ts'
 import { conceptById } from '../../content/concepts.ts'
 import { families } from '../train/families.ts'
 import { concepts } from '../../content/concepts.ts'
-import { useEvents, usePrefs, useProfile } from '../../data/store.ts'
+import { uncountedCount, useEvents, usePrefs, useProfile } from '../../data/store.ts'
 import { Link, routes } from '../../app/router.tsx'
 import { Icon } from '../../ui/icons.tsx'
 import { formatDate, RatingBand, Sparkline } from '../../ui/kit.tsx'
@@ -53,6 +53,7 @@ export default function Progress() {
     <header className="stack" style={{ ['--gap' as string]: '10px' }}>
       <h1 className="page-title">Your <em>progress</em>.</h1>
       <p className="lead">Every number here is measured from your own play, with an honest range. lrnchess ratings are training estimates, not FIDE, Chess.com or Lichess ratings.</p>
+      {uncountedCount() > 0 && <p className="faint" style={{ fontSize: '0.88rem' }}>{uncountedCount() === 1 ? 'One puzzle attempt' : uncountedCount() + ' puzzle attempts'} from before Beta 0.1.3 {uncountedCount() === 1 ? 'is' : 'are'} not counted: those puzzles opened one move late, so they could not measure anything. They stay in your saved history and backups.</p>}
     </header>
 
     <section className="clock-row">

@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import type { AttemptEvent, LearningEvent } from '../core/events.ts'
-import { decodeEvent, newId } from '../core/events.ts'
+import { counts, decodeEvent, newId, stamp } from '../core/events.ts'
 import { decodePrefs, defaultPrefs } from '../core/prefs.ts'
 import type { Prefs } from '../core/prefs.ts'
 import { buildProfile } from '../core/profile.ts'
@@ -84,7 +84,7 @@ function readPending(): Pending | null {
 }
 function settlePending(pending: Pending | null) {
   try { localStorage.removeItem(PENDING_KEY) } catch { /* private mode */ }
-  if (pending && typeof pending.item === 'string' && !events.some((event) => event.type === 'attempt' && event.item === pending.item))
+  if (pending && typeof pending.item === 'string' && !countedEvents().some((event) => event.type === 'attempt' && event.item === pending.item))
     record<AttemptEvent>({ ...pending, success: false, hints: 0, revealed: false })
 }
 /** Called when a rated item appears. A different item still waiting is settled as a miss first. */
@@ -98,7 +98,7 @@ export function clearPending(item: string) {
 }
 
 export function record<T extends LearningEvent>(event: Omit<T, 'id' | 'at'> & { id?: string; at?: number }) {
-  const full = { ...event, id: event.id ?? newId(), at: event.at ?? Date.now() } as T
+  const full = stamp({ ...event, id: event.id ?? newId(), at: event.at ?? Date.now() }) as T
   const checked = decodeEvent(full)
   if (!checked) { console.error('lrnchess: refused invalid event', full); return null }
   events = [...events, checked]
@@ -123,12 +123,20 @@ export async function setKv(key: string, value: unknown) {
 
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => listeners.delete(listener) }
 export const useStoreVersion = () => useSyncExternalStore(subscribe, () => version)
+// Everything the app reads goes through the counted list; backups and the raw store keep every record.
+let countedFrom: LearningEvent[] | null = null, counted: LearningEvent[] = []
+function countedEvents() {
+  if (countedFrom !== events) { counted = events.filter(counts); countedFrom = events } // events is always replaced, never mutated
+  return counted
+}
+/** Saved records that are kept but not counted (puzzle attempts from before Beta 0.1.3). */
+export const uncountedCount = () => events.length - countedEvents().length
 export function useEvents() {
   useStoreVersion()
-  return events
+  return countedEvents()
 }
 export const useStoreReady = () => { useStoreVersion(); return { ready, error: storageError } }
-export const allEvents = () => events
+export const allEvents = () => countedEvents()
 
 /** The player profile, rebuilt only when events change (and at most once a minute for time-based drift). */
 export function useProfile() {

@@ -32,7 +32,19 @@ export interface AttemptEvent {
   ms?: number
   /** Teaching method used before this attempt, for teaching experiments. */
   method?: TeachingMethod
+  /** 2 on puzzle attempts recorded once puzzles started at the right position (Beta 0.1.3). See `counts`. */
+  v?: 2
 }
+
+/** Puzzle attempts are stamped `v: 2` when recorded. */
+export const stamp = <T extends { type: string; item?: string }>(event: T): T =>
+  event.type === 'attempt' && event.item?.startsWith('puzzle:') ? { ...event, v: 2 } : event
+
+/**
+ * Whether an event counts as evidence. Before Beta 0.1.3 every puzzle opened one move late, with its answer already
+ * played, so those attempts measured nothing. They stay saved (and in backups) but no rating or statistic uses them.
+ */
+export const counts = (event: LearningEvent) => !(event.type === 'attempt' && event.item.startsWith('puzzle:') && event.v !== 2)
 
 export const teachingMethods = ['explanation', 'visual', 'guided', 'comparison', 'repetition', 'play-it-out'] as const
 export type TeachingMethod = typeof teachingMethods[number]
@@ -172,6 +184,7 @@ export function decodeEvent(raw: unknown, now = Date.now()): LearningEvent | nul
       if (raw.difficulty !== undefined && !num(raw.difficulty, 100, 3300)) return null
       if (raw.difficultyRd !== undefined && !num(raw.difficultyRd, 30, 350)) return null
       if (raw.method !== undefined && !(teachingMethods as readonly unknown[]).includes(raw.method)) return null
+      if (raw.v !== undefined && raw.v !== 2) return null
       return raw as unknown as AttemptEvent
     }
     case 'game':

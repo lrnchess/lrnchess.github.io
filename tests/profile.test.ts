@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { AttemptEvent, GameEvent, LearningEvent, Skill } from '../src/core/events.ts'
-import { decodeEvent } from '../src/core/events.ts'
+import { counts, decodeEvent, stamp } from '../src/core/events.ts'
 import { buildProfile, conceptState, reviewCards } from '../src/core/profile.ts'
 import { driftRd, expectedScore, RD_MAX } from '../src/core/rating.ts'
 
@@ -143,4 +143,15 @@ test('saved mistakes follow the spaced schedule and reset on a lapse', () => {
   const [lapsed] = reviewCards([mistake], [{ type: 'review', id: 'r1', at: T0 + 1, card: 'm', success: true }, { type: 'review', id: 'r2', at: T0 + 2, card: 'm', success: false }])
   assert.equal(lapsed.step, 0)
   assert.equal(lapsed.lapses, 1)
+})
+
+test('puzzle attempts from before the 0.1.3 fix are kept but not counted; new ones are stamped and count', () => {
+  const base = { type: 'attempt', id: 'a1', at: 1_780_000_000_000, context: 'rated', family: 'puzzle', skills: ['tactics'], success: true, hints: 0, revealed: false } as const
+  const old = decodeEvent({ ...base, item: 'puzzle:00008' })!
+  assert.ok(old && !counts(old))
+  const fresh = decodeEvent(stamp({ ...base, item: 'puzzle:00008' }))!
+  assert.ok(fresh && counts(fresh))
+  assert.ok(counts(decodeEvent({ ...base, item: 'threat:12', family: 'find-threat' })!))
+  assert.equal(stamp({ ...base, item: 'threat:12' }).v, undefined)
+  assert.equal(decodeEvent({ ...base, item: 'puzzle:00008', v: 3 }), null)
 })
