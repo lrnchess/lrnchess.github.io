@@ -47,7 +47,7 @@ Limits and safety: the key is public by design (it can only send mail to that on
 
 ## Live player counter (optional)
 
-The "learning now" number above Send feedback appears only when this is set up and answering. It counts browsers with lrnchess open (several tabs count once), drops anyone quiet for 2.5 minutes, stores nothing on disk, and keeps no IP addresses or cookies.
+The "learning now" number above Send feedback appears only when this is set up and answering. It counts browsers with lrnchess open (several tabs count once), drops anyone quiet for 45 seconds, stores nothing on disk, and keeps no IP addresses or cookies.
 
 Steps (PowerShell or Git Bash, from the project folder; needs a free Cloudflare account):
 
@@ -55,7 +55,7 @@ Steps (PowerShell or Git Bash, from the project folder; needs a free Cloudflare 
 2. `cd presence`, then `npx wrangler login` (opens the browser to sign in to Cloudflare), then `npx wrangler deploy`. It prints a URL ending in `workers.dev`.
 3. Add a repository variable `PRESENCE_URL` with that URL, and run the Pages workflow again.
 
-Limits: the free Workers plan allows 100,000 requests a day. Each open browser sends one small request a minute while a tab is visible, so that covers about 70 people online around the clock, or a launch hour with 1,000 people (60,000 requests). Past the limit, requests fail and the counter simply hides until the next day; nothing else on the site is affected. Cloudflare's paid plan (5 USD a month) lifts the limit if you ever need it.
+Limits: the free Workers plan allows 100,000 requests a day. Each open browser sends one small request every 15 seconds while a tab is visible (the browser asks permission once every two hours, not before each request), so that covers about 800 visitors a day who stay half an hour, about 17 people online around the clock, or a launch hour with 400 people (96,000 requests). Past the limit, requests fail and the counter simply hides until the next day; nothing else on the site is affected. Cloudflare's paid plan (5 USD a month) lifts the limit if you ever need it.
 
 ## Privacy and security
 

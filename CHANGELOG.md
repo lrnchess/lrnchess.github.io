@@ -27,6 +27,9 @@
 - Fixed the Progress page after visiting a board: the milestones list could collapse into a narrow strip running underneath the cards below it.
 - Fixed other places where a page looked different depending on which pages you had opened before: the search box (Ctrl K) after visiting Analyze, the progress bars on Home and Review, green and red result text on the welcome screens, in Library and in the feedback form, and the choice cards on the welcome screens.
 
+**Learning now counter**
+- The number updates every 15 seconds instead of every minute, and people who leave drop off within 45 seconds instead of 2.5 minutes.
+
 **Feedback**
 - Reports are sent only by private email (Web3Forms). The "Open as a GitHub issue" option and the screenshot option are removed.
 - Clearer states: a spinner while sending, a thank-you only after delivery is confirmed, and a plain message if it fails or you are offline. Your report stays in the form so you can try again.

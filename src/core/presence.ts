@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 // Set at build time to the deployed presence worker; without it the counter never shows.
 const url = /^(https:\/\/[\w.-]+|http:\/\/(localhost|127\.0\.0\.1):\d+)(\/[\w./-]*)?$/.test(import.meta.env.VITE_PRESENCE_URL ?? '') ? import.meta.env.VITE_PRESENCE_URL as string : ''
-const BEAT = 60_000
+const BEAT = 15_000 // keep in step with TTL in presence/worker.js (three beats)
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('lrnchess-presence') : null
 
 /** One random id per browser, shared by its tabs, so several tabs count as one learner. Not linked to anything else. */

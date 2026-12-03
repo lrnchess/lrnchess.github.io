@@ -1,10 +1,11 @@
 /**
  * lrnchess "Learning now" presence counter: a Cloudflare Worker with one Durable Object.
- * Each browser sends a random id about once a minute while a tab is visible; the count is the number of ids
+ * Each browser sends a random id every 15 seconds while a tab is visible; the count is the number of ids
  * heard from in the last TTL. Nothing is stored on disk, and no IP address, cookie or user data is kept.
  * If the object restarts, the count rebuilds itself within one heartbeat.
  */
-export const TTL = 150_000
+// Three missed check-ins: a closed or hidden tab drops off within 45 seconds.
+export const TTL = 45_000
 
 /** Drops ids not heard from within the TTL and returns how many remain. */
 export function prune(seen, now, ttl = TTL) {
@@ -28,7 +29,7 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') ?? ''
     const allowed = (env.ALLOWED_ORIGINS ?? '').split(',').map((item) => item.trim()).filter(Boolean)
-    const cors = { 'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0] ?? '', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' }
+    const cors = { 'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0] ?? '', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '7200', Vary: 'Origin' }
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
     if (request.method !== 'POST' || !allowed.includes(origin)) return new Response('Not allowed', { status: 403, headers: cors })
     const stub = env.PRESENCE.get(env.PRESENCE.idFromName('global'))
