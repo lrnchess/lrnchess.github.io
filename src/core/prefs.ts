@@ -7,13 +7,13 @@
 export const personalities = ['supportive', 'analytical', 'direct', 'challenging'] as const
 export const plumages = ['gold', 'snow', 'ember', 'slate', 'moss'] as const
 export const accessories = ['none', 'scarf', 'monocle', 'cap', 'bowtie'] as const
-export const eyeColors = ['amber', 'sky', 'jade'] as const
+export const eyeColors = ['amber', 'honey', 'hazel', 'sky', 'jade', 'violet'] as const
 export const ambitions = ['fun', 'confidence', 'potential', 'elo', 'competitive', 'grandmaster', 'custom'] as const
 export const focusGoals = ['blunders', 'openings', 'calculation', 'tactics', 'strategy', 'defense', 'mates', 'endgames'] as const
 export const sessionLengths = [5, 10, 15, 20, 30, 60] as const
 export const ratingTargets = [600, 800, 1000, 1200, 1500, 1800, 2000, 2200, 2500] as const
 export const siteThemes = ['obsidian', 'walnut', 'ivory', 'midnight'] as const
-export const wallpapers = ['atelier', 'constellation', 'plain'] as const
+export const wallpapers = ['atelier', 'constellation', 'diagonals', 'squares', 'scoresheet', 'plain'] as const
 export const soundPacks = ['classic', 'tournament', 'soft', 'marble', 'digital', 'retro', 'silent'] as const
 export const pieceSetIds = ['classic', 'merida', 'chessnut', 'spatial', 'fantasy', 'celtic', 'papercut', 'rhosgfx', 'kiwen-suwi'] as const
 export const materials = ['flat', 'wood', 'marble', 'granite'] as const

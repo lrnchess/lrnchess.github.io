@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { browserName } from '../../core/feedback.ts'
 import { navItems } from '../../core/prefs.ts'
 import type { NavItem } from '../../core/prefs.ts'
 import { allEvents, makeBackup, resetData, restoreBackup, setPrefs, usePrefs } from '../../data/store.ts'
@@ -41,7 +42,7 @@ export default function Settings() {
       setMessage('Restored ' + added + ' records' + (skipped ? '; ' + skipped + ' unreadable records were skipped' : '') + '.')
     } catch (error) { setMessage((error as Error).message || 'That file could not be read.') }
   }
-  const report = ['lrnchess bug report', 'Version: 0.1.0', 'Browser: ' + navigator.userAgent, 'Screen: ' + innerWidth + '×' + innerHeight, 'Language: ' + prefs.language,
+  const report = ['lrnchess bug report', 'Version: ' + __APP_VERSION__, 'Browser: ' + browserName(navigator.userAgent), 'Screen: ' + innerWidth + '×' + innerHeight, 'Language: ' + prefs.language,
     'Theme: ' + prefs.look.theme, 'Stored records: ' + allEvents().length, '', 'What happened:', '', 'What I expected:', ''].join('\n')
 
   return <div className="settings fade-in">

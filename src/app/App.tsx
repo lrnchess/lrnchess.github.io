@@ -50,20 +50,28 @@ const pages: { prefix: string; page: ComponentType }[] = [
 
 function useApplyLook() {
   const { look, language } = usePrefs()
+  // One effect per concern, keyed on its own fields: changing one choice never rewrites the others (each rewrite
+  // invalidates styles for the whole page, which is what made colour dragging lag).
+  const root = document.documentElement
   useEffect(() => {
-    const root = document.documentElement
     root.dataset.theme = look.theme
     root.dataset.wallpaper = look.wallpaper
     root.dataset.motion = look.animation === 'full' ? 'full-forced' : look.animation
     root.dataset.performance = String(look.performance)
     root.style.setProperty('--text-scale', String(look.textSize))
+  }, [root, look.theme, look.wallpaper, look.animation, look.performance, look.textSize])
+  useEffect(() => {
     if (look.background) root.style.setProperty('--page-bg', look.background); else root.style.removeProperty('--page-bg')
+    // Hand over from the colour picker's live preview (painted inline while dragging) to the saved colour.
+    for (const layer of [document.body, document.querySelector<HTMLElement>('.ambient')]) layer?.style.removeProperty('background-color')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', look.background || getComputedStyle(root).getPropertyValue('--ink').trim())
+  }, [root, look.background, look.theme])
+  useEffect(() => {
     // Board colours are shared with decorative boards (mastery board, the lit nav square).
     const board = boardTheme(look.board)
     root.style.setProperty('--board-light', board.light); root.style.setProperty('--board-dark', board.dark)
-    root.lang = language
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', look.background || getComputedStyle(root).getPropertyValue('--ink').trim())
-  }, [look, language])
+  }, [root, look.board])
+  useEffect(() => { root.lang = language }, [root, language])
 }
 
 // Fixed positions for the specks of dust drifting through the lamp light (deterministic, no layout cost).

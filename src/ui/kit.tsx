@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import type { RatingSummary } from '../core/rating.ts'
 import { usePrefs } from '../data/store.ts'
@@ -13,6 +13,30 @@ export function DraftInput({ value, onCommit, ...rest }: Omit<InputHTMLAttribute
   const commit = () => { if (draft !== null) { onCommit(draft.trim()); setDraft(null) } }
   return <input {...rest} value={draft ?? value} onChange={(event) => setDraft(event.target.value)}
     onBlur={(event) => { commit(); rest.onBlur?.(event) }} onKeyDown={(event) => { if (event.key === 'Enter') commit(); rest.onKeyDown?.(event) }} />
+}
+
+/**
+ * Holds a value locally while the player drags a slider or colour picker. Only the small control re-renders; the
+ * saved preference (which re-renders the app and writes storage) updates once they pause, let go, or leave.
+ */
+export function useDraft<T>(saved: T, commit: (value: T) => void, delay = 350) {
+  const [draft, setDraft] = useState(saved)
+  const pending = useRef<{ value: T } | null>(null)
+  const timer = useRef(0)
+  const save = useRef(commit)
+  save.current = commit
+  // Follow outside changes (a preset, another tab) unless the player is mid-drag.
+  useEffect(() => { if (!pending.current) setDraft(saved) }, [saved])
+  const flush = useCallback(() => {
+    clearTimeout(timer.current)
+    if (pending.current) { const { value } = pending.current; pending.current = null; save.current(value) }
+  }, [])
+  const change = useCallback((value: T) => {
+    setDraft(value); pending.current = { value }
+    clearTimeout(timer.current); timer.current = window.setTimeout(flush, delay)
+  }, [flush, delay])
+  useEffect(() => flush, [flush])
+  return [draft, change, flush] as const
 }
 
 export function Ring({ value, size = 84, stroke = 7, children, label }: { value: number; size?: number; stroke?: number; children?: ReactNode; label: string }) {

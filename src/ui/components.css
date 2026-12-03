@@ -114,15 +114,25 @@ input[type='range']:focus-visible { outline: 3px solid var(--gold-strong); outli
 /* Owl coach animation -------------------------------------------------------------------------------------- */
 .owl { width: 100%; height: 100%; overflow: visible; }
 .owl .body { transform-origin: 50px 92px; animation: owl-breathe 4.2s ease-in-out infinite; }
-.owl .lids { transform-box: fill-box; transform-origin: 50% 0; animation: owl-blink 5.4s infinite; transform: scaleY(0); }
 .owl .pupils { transition: transform var(--mid) var(--ease); }
 .owl[data-mood='thinking'] .pupils { transform: translate(2.5px, -3px); }
 .owl[data-mood='thinking'] .body { animation: owl-tilt 2.6s ease-in-out infinite; }
 .owl[data-mood='happy'] .body, .owl[data-mood='proud'] .body { animation: owl-hop 0.7s var(--spring) 1, owl-breathe 4.2s 0.7s ease-in-out infinite; }
-.owl[data-mood='surprised'] .eye-white { transform: scale(1.12); transform-origin: center; transform-box: fill-box; }
 .owl[data-mood='concerned'] .brow { transform: rotate(var(--brow-tilt, 8deg)); transform-box: fill-box; transform-origin: center; }
 @keyframes owl-breathe { 50% { transform: scale(1.018, 0.985); } }
-@keyframes owl-blink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+/* Eyelids slide over the eye (clipped to it); each mood sets how far. Left and right tilt in mirror image. */
+.owl .lid { transform-box: view-box; transform-origin: var(--cx) 43px; transition: transform 200ms var(--ease); }
+.owl .lid.top { transform: rotate(calc(var(--lid-tilt, 0deg) * var(--side))) translateY(var(--lid-top, 2.5px)); }
+.owl .lid.bottom { transform: translateY(calc(-1 * var(--lid-bottom, 0px))); }
+.owl .eye.l { --side: -1; } .owl .eye.r { --side: 1; }
+.owl[data-mood='happy'] { --lid-top: 1.5px; --lid-bottom: 6.5px; }
+.owl[data-mood='proud'] { --lid-top: 5.5px; --lid-bottom: 4.5px; }
+.owl[data-mood='thinking'] { --lid-top: 4.5px; --lid-bottom: 1.5px; }
+.owl[data-mood='concerned'] { --lid-top: 4px; --lid-tilt: 13deg; }
+.owl[data-mood='surprised'] { --lid-top: -2px; }
+.owl[data-blink] { --lid-top: 17px; --lid-bottom: 2px; --lid-tilt: 0deg; }
+.owl[data-blink] .lid { transition-duration: 70ms; }
+[data-motion='reduced'] .owl .lid, [data-motion='off'] .owl .lid { transition: none; }
 @keyframes owl-tilt { 50% { transform: rotate(-5deg); } }
 @keyframes owl-hop { 40% { transform: translateY(-7px) scale(1.03); } }
 
