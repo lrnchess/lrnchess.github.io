@@ -3,7 +3,7 @@ import { setNavigationGate } from './router.tsx'
 
 // Cover, swap while fully covered, collapse: about 1.75 s in all. The swap happens under opaque tiles, so the old and
 // new pages never show at once and nothing flickers. Keep in step with the .page-sweep timings in living.css.
-const COVER = 640, REVEAL = 1100
+const COVER = 427, REVEAL = 733
 
 type Sweep = { id: number; phase: 'cover' | 'reveal' }
 
