@@ -3,7 +3,7 @@
 ## Beta 0.1.3 (2026-12-03)
 
 **Page transition**
-- The familiar checkerboard sweep, now slower and fully opaque: the squares grow in along the diagonals, then the whole board gently fades away to show the new page (about 1.3 seconds in all).
+- A new chessboard transition: a fully opaque board lays itself down column by column from left to right, then collapses from right to left like a falling bridge, each square tipping and dropping away to show the new page.
 - The new page is swapped in only while the board fully covers the screen, so nothing flickers. If you click twice quickly, the last click wins. Back and forward stay instant.
 - Reduced motion, animations off and performance mode still skip the sweep entirely.
 

@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { setNavigationGate } from './router.tsx'
 
-// Cover, swap while fully covered, fade: about 1.35 s in all. The swap happens under opaque tiles, so the old and
+// Cover, swap while fully covered, collapse: about 1.75 s in all. The swap happens under opaque tiles, so the old and
 // new pages never show at once and nothing flickers. Keep in step with the .page-sweep timings in living.css.
-const COVER = 640, REVEAL = 700
+const COVER = 640, REVEAL = 1100
 
 type Sweep = { id: number; phase: 'cover' | 'reveal' }
 
 /**
- * The page change: an 8 by 8 board in the theme's frame colours grows in square by square along the diagonals,
- * the page changes underneath, then the whole board fades away.
+ * The page change: an 8 by 8 board in the theme's frame colours lays itself down column by column from left to
+ * right, the page changes underneath, then it collapses from right to left like a falling bridge.
  * Only active when decorative motion is allowed; otherwise navigation is instant.
  */
 export function PageTransition({ enabled, pageOf }: { enabled: boolean; pageOf: (to: string) => string }) {
@@ -27,7 +27,7 @@ export function PageTransition({ enabled, pageOf }: { enabled: boolean; pageOf: 
       if (target === pageOf(currentPath())) { go(); return }
       // Clicked again while covering: the latest destination wins, the sweep carries on.
       if (phase.current === 'cover') { pending.current = go; return }
-      // Clicked while fading: go now; the board is already on its way out.
+      // Clicked while collapsing: go now; the board is already on its way out.
       if (phase.current === 'reveal') { go(); return }
       pending.current = go
       phase.current = 'cover'
@@ -50,7 +50,8 @@ export function PageTransition({ enabled, pageOf }: { enabled: boolean; pageOf: 
 
   if (!sweep) return null
   return <div key={sweep.id} className={'page-sweep ' + sweep.phase} aria-hidden="true">
-    {Array.from({ length: 64 }, (_, i) => <i key={i} className={(Math.floor(i / 8) + i) % 2 ? 'l' : ''} style={{ ['--d' as string]: (Math.floor(i / 8) + (i % 8)) * 17 + 'ms' }} />)}
+    {Array.from({ length: 64 }, (_, i) => <i key={i} className={(Math.floor(i / 8) + i) % 2 ? 'l' : ''}
+      style={{ ['--c' as string]: i % 8, ['--r' as string]: Math.floor(i / 8), ['--spin' as string]: ((i * 37) % 13) - 6 + 'deg' }} />)}
   </div>
 }
 

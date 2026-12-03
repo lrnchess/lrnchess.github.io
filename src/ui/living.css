@@ -82,16 +82,16 @@
 .palette li[aria-selected='true'] svg { color: var(--gold); }
 .palette .palette-empty { cursor: default; color: var(--muted); }
 
-/* Page change: the old checkerboard sweep, slower and fully opaque, then the whole board fades away ----------- */
-.page-sweep { position: fixed; inset: 0; z-index: 45; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); pointer-events: none; }
+/* Page change: an opaque board lays down left to right, then collapses right to left like a falling bridge ---- */
+.page-sweep { position: fixed; inset: 0; z-index: 45; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); pointer-events: none; overflow: hidden; }
 .page-sweep i { background: var(--frame-2); transform: scale(1.01); }
 .page-sweep i.l { background: var(--frame-1); }
-/* Cover: each tile grows in along the diagonals (400 ms each, 17 ms apart: about 0.64 s). Slightly oversized so no seams show. */
-.page-sweep.cover i { animation: tile-in 400ms var(--ease) both; animation-delay: var(--d); }
-/* Reveal: the new page is already underneath; the board fades out as one. */
-.page-sweep.reveal { animation: sweep-fade 700ms ease-in-out both; }
-@keyframes tile-in { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1.01); opacity: 1; } }
-@keyframes sweep-fade { to { opacity: 0; } }
+/* Cover: each column swings down from the left, 45 ms apart (about 0.64 s). Slightly oversized so no seams show. */
+.page-sweep.cover i { transform-origin: 0 50%; animation: plank-in 320ms cubic-bezier(0.22, 0.8, 0.3, 1) both; animation-delay: calc(var(--c) * 45ms); }
+/* Reveal: the rightmost column gives way first; each plank creaks, tips and drops with gravity (about 1.1 s). */
+.page-sweep.reveal i { animation: plank-fall 600ms cubic-bezier(0.5, 0, 0.9, 0.5) both; animation-delay: calc((7 - var(--c)) * 60ms + var(--r) * 10ms); }
+@keyframes plank-in { from { transform: scaleX(0); } to { transform: scale(1.01); } }
+@keyframes plank-fall { 0% { transform: scale(1.01); } 18% { transform: translateY(1.5vh) rotate(calc(var(--spin) * 0.4)); } 100% { transform: translateY(105vh) rotate(var(--spin)); } }
 
 /* Coach: notes on paper slips, replies on clock buttons ------------------------------------------------------- */
 .coach .bubble { background: linear-gradient(180deg, #f6eedf, #ece0c8); color: #2a2118; border: 0; border-radius: 4px 14px 14px 14px; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9); animation: slip 600ms var(--spring) both; transform-origin: 0 0; }
