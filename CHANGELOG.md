@@ -12,6 +12,9 @@
 - One size and spacing for every item. The current page gets a gold ring.
 - On phones, Home sits in the middle of the tab bar: Play, Train, Home, Learn, Progress.
 
+**Training**
+- Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.
+
 **Board**
 - Fixed the board colours: a1 is now a dark square and h1 a light one ("light on the right"), as on a real board. Every square was the wrong colour before.
 - Knight arrows draw cleanly again: the bent shaft was being filled in as a wide wedge.

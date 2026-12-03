@@ -32,8 +32,20 @@ test('every distributed puzzle replays legally and every concept theme has pract
     const chess = new Chess(puzzle.fen)
     for (const uci of puzzle.moves) chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
   }
+  // The stored FEN is the position to solve: no setup move, the player to move, nothing already finished,
+  // and a mate-in-1 is mated by the player's first move.
+  for (const puzzle of puzzles) {
+    const exercise = fromPuzzle(puzzle)
+    assert.equal(exercise.setup, undefined)
+    assert.deepEqual(exercise.line, puzzle.moves)
+    const chess = new Chess(exercise.fen)
+    assert.equal(chess.turn(), exercise.orientation)
+    assert.ok(!chess.isGameOver(), puzzle.id + ' starts finished')
+    const [first] = exercise.line
+    chess.move({ from: first.slice(0, 2), to: first.slice(2, 4), promotion: first[4] })
+    if (puzzle.themes.includes('mateIn1')) assert.ok(chess.isCheckmate(), puzzle.id + ': the first move should mate')
+  }
   const exercise = fromPuzzle(puzzles[0])
-  assert.equal(exercise.line.length, puzzles[0].moves.length - 1)
   assert.ok(exercise.skills.includes('tactics'))
   for (const concept of concepts) {
     if (!('themes' in concept.practice)) continue

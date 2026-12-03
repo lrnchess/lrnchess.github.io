@@ -15,7 +15,7 @@ export interface Exercise {
   family: string
   kind: 'line' | 'square' | 'choice'
   fen: string
-  /** An opponent move played before the player starts (Lichess puzzles begin this way). */
+  /** An opponent move played before the player starts (mistake reviews). */
   setup?: string
   /** Main solution in UCI, alternating player and opponent moves. */
   line: string[]
@@ -35,16 +35,16 @@ export interface Exercise {
 
 const turnName = (fen: string) => fen.split(' ')[1] === 'w' ? 'White' : 'Black'
 
+// The importer (scripts/import-lichess.mjs) has already played the opponent's move: the stored FEN is the position
+// the player solves, and every stored move is part of the solution, starting with the player's.
 export function fromPuzzle(puzzle: Puzzle, concept?: string): Exercise {
-  const chess = new Chess(puzzle.fen)
-  const setup = puzzle.moves[0]
-  chess.move({ from: setup.slice(0, 2), to: setup.slice(2, 4), promotion: setup[4] })
   const mate = puzzle.themes.find((theme) => /^mateIn\d$/.test(theme))
+  const side = turnName(puzzle.fen)
   return {
-    key: 'puzzle:' + puzzle.id, family: 'puzzle', kind: 'line', fen: puzzle.fen, setup, line: puzzle.moves.slice(1),
-    prompt: mate ? turnName(chess.fen()) + ' to move: mate in ' + mate.slice(6) + '.' : 'Find the best move for ' + turnName(chess.fen()) + '.',
+    key: 'puzzle:' + puzzle.id, family: 'puzzle', kind: 'line', fen: puzzle.fen, line: puzzle.moves,
+    prompt: mate ? side + ' to move: mate in ' + mate.slice(6) + '.' : 'Find the best move for ' + side + '.',
     difficulty: puzzle.rating, difficultyRd: 75, themes: puzzle.themes, concept, skills: puzzleSkills(puzzle.themes),
-    orientation: chess.turn(), source: { label: 'Lichess puzzle ' + puzzle.id + ' (CC0)', url: puzzle.url },
+    orientation: puzzle.fen.split(' ')[1] as 'w' | 'b', source: { label: 'Lichess puzzle ' + puzzle.id + ' (CC0)', url: puzzle.url },
   }
 }
 
