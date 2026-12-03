@@ -7,7 +7,6 @@
 export const personalities = ['supportive', 'analytical', 'direct', 'challenging'] as const
 export const plumages = ['gold', 'snow', 'ember', 'slate', 'moss'] as const
 export const accessories = ['none', 'scarf', 'monocle', 'cap', 'bowtie'] as const
-export const eyeColors = ['amber', 'honey', 'hazel', 'sky', 'jade', 'violet'] as const
 export const ambitions = ['fun', 'confidence', 'potential', 'elo', 'competitive', 'grandmaster', 'custom'] as const
 export const focusGoals = ['blunders', 'openings', 'calculation', 'tactics', 'strategy', 'defense', 'mates', 'endgames'] as const
 export const sessionLengths = [5, 10, 15, 20, 30, 60] as const
@@ -25,7 +24,6 @@ export interface CoachPrefs {
   name: string
   plumage: typeof plumages[number]
   accessory: typeof accessories[number]
-  eyes: typeof eyeColors[number]
   personality: Personality
   explanation: 'short' | 'balanced' | 'detailed'
   feedback: 'gentle' | 'balanced' | 'blunt'
@@ -64,7 +62,7 @@ export interface Prefs {
 }
 
 export const defaultCoach: CoachPrefs = {
-  name: 'Mira', plumage: 'gold', accessory: 'none', eyes: 'amber', personality: 'supportive',
+  name: 'Mira', plumage: 'gold', accessory: 'none', personality: 'supportive',
   explanation: 'balanced', feedback: 'balanced', assistance: 'standard',
 }
 
@@ -106,7 +104,7 @@ export function decodePrefs(raw: unknown): Prefs {
     coach: {
       name: text(co.name, d.coach.name, 24).trim() || d.coach.name,
       plumage: pick(co.plumage, plumages, d.coach.plumage), accessory: pick(co.accessory, accessories, d.coach.accessory),
-      eyes: pick(co.eyes, eyeColors, d.coach.eyes), personality: pick(co.personality, personalities, d.coach.personality),
+      personality: pick(co.personality, personalities, d.coach.personality),
       explanation: pick(co.explanation, ['short', 'balanced', 'detailed'] as const, d.coach.explanation),
       feedback: pick(co.feedback, ['gentle', 'balanced', 'blunt'] as const, d.coach.feedback),
       assistance: pick(co.assistance, ['minimal', 'standard', 'generous'] as const, d.coach.assistance),

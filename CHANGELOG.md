@@ -1,5 +1,11 @@
 # Changelog
 
+## Beta 0.1.2 (2026-12-03)
+
+- The owl coach is back to its original look: eyes peacefully closed. Eye colours, eye tracking and blinking are removed.
+- Expressions stay: pleased, proud (stars), thinking (tilt and dots), surprised (raised brows), concerned (tilted brows), plus breathing and hopping, and the expression preview in the coach editor.
+- Saves from 0.1.1 that include an eye colour load normally; the unused setting is simply dropped. Everything else about your coach is kept.
+
 ## Beta 0.1.1 (2026-12-03)
 
 **Faster customization**
@@ -7,10 +13,8 @@
 - Volume sliders and the "in your own words" goal box no longer re-render the whole site on every movement or keystroke.
 - Changing one look setting no longer rewrites all the others.
 
-**Your coach's eyes**
-- The owl's eyes are now visible in every mood (the coach preview used to show them closed). Expressions come from real eyelids: pleased, proud, thinking, surprised and concerned.
-- Natural, irregular blinking, sometimes a double blink. It stops when animations are reduced or off.
-- Six eye colours (amber, honey, hazel, sky, jade, violet), shown as little irises, and an expression preview in the coach editor.
+**Your coach**
+- An expression preview in the coach editor. (0.1.1 also added eye colours and blinking; 0.1.2 removed them.)
 
 **More backgrounds**
 - Three new backdrops: Bishop's diagonals, Quiet squares and Score sheet. All are static and faint, so they cost nothing once drawn.

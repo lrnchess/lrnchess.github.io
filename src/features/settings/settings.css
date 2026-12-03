@@ -7,15 +7,6 @@
 .coach-preview { display: grid; gap: 14px; position: sticky; top: 16px; }
 @media (max-width: 820px) { .coach-editor { grid-template-columns: 1fr; } .coach-preview { position: static; } }
 
-/* Coach preview: try each expression; eye colour swatches are little irises. */
+/* Coach preview: try each expression. */
 .mood-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
 .mood-picker .chip { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; }
-.eye-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-.eye-swatch { display: grid; justify-items: center; gap: 5px; min-width: 60px; min-height: 44px; padding: 7px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font: inherit;
-  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
-.eye-swatch:hover { border-color: var(--gold-line); transform: translateY(-1px); }
-.eye-swatch[aria-checked='true'] { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
-.eye-swatch small { font-size: 0.75rem; }
-.eye-swatch span { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #111 0 28%, var(--iris) 30% 66%, color-mix(in srgb, var(--iris) 60%, #000) 70% 72%, #fffdf6 74%);
-  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35); position: relative; }
-.eye-swatch span::after { content: ''; position: absolute; left: 58%; top: 26%; width: 5px; height: 5px; border-radius: 50%; background: #fff; }

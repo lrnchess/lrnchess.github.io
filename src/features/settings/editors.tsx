@@ -1,9 +1,9 @@
 import { coachPolicy, say } from '../../core/coach.ts'
-import { accessories, ambitions, eyeColors, focusGoals, personalities, plumages, ratingTargets, sessionLengths } from '../../core/prefs.ts'
+import { accessories, ambitions, focusGoals, personalities, plumages, ratingTargets, sessionLengths } from '../../core/prefs.ts'
 import type { CoachPrefs, Prefs } from '../../core/prefs.ts'
 import { setPrefs, usePrefs } from '../../data/store.ts'
 import { useState } from 'react'
-import { irises, Owl } from '../../ui/Owl.tsx'
+import { Owl } from '../../ui/Owl.tsx'
 import type { Mood } from '../../ui/Owl.tsx'
 import { DraftInput, Segmented } from '../../ui/kit.tsx'
 import './settings.css'
@@ -39,9 +39,6 @@ export function CoachEditor() {
       <label className="field"><span>Name</span><DraftInput className="input" value={coach.name} maxLength={24} onCommit={(name) => { if (name) setCoach({ name }) }} /></label>
       <div className="field"><span>Plumage</span><div className="chips">{plumages.map((value) => <button key={value} className="chip" aria-pressed={coach.plumage === value} onClick={() => setCoach({ plumage: value })}>{cap(value)}</button>)}</div></div>
       <div className="field"><span>Accessory</span><div className="chips">{accessories.map((value) => <button key={value} className="chip" aria-pressed={coach.accessory === value} onClick={() => setCoach({ accessory: value })}>{value === 'none' ? 'None' : value === 'bowtie' ? 'Bow tie' : cap(value)}</button>)}</div></div>
-      <div className="field"><span>Eye colour</span><div className="eye-swatches" role="radiogroup" aria-label="Eye colour">{eyeColors.map((value) =>
-        <button key={value} type="button" role="radio" aria-checked={coach.eyes === value} className="eye-swatch" onClick={() => { setCoach({ eyes: value }); setMood('surprised'); setTimeout(() => setMood('happy'), 650) }}>
-          <span style={{ ['--iris' as string]: irises[value] }} /><small>{cap(value)}</small></button>)}</div></div>
       <div className="field"><span>Personality</span><div className="chips">{personalities.map((value) => <button key={value} className="chip" aria-pressed={coach.personality === value} onClick={() => setCoach({ personality: value })}>{personalityText[value]}</button>)}</div></div>
       <div className="field"><span>Explanations</span><Segmented label="Explanation length" value={coach.explanation} onChange={(explanation) => setCoach({ explanation })} options={[{ value: 'short', label: 'Short' }, { value: 'balanced', label: 'Balanced' }, { value: 'detailed', label: 'Detailed' }]} /></div>
       <div className="field"><span>Feedback tone</span><Segmented label="Feedback tone" value={coach.feedback} onChange={(feedback) => setCoach({ feedback })} options={[{ value: 'gentle', label: 'Gentle' }, { value: 'balanced', label: 'Balanced' }, { value: 'blunt', label: 'Blunt' }]} /></div>

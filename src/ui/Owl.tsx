@@ -1,6 +1,4 @@
-import { memo, useEffect, useId, useRef } from 'react'
-import { usePrefs } from '../data/store.ts'
-import { decorativeMotion } from './motion.ts'
+import { memo } from 'react'
 import type { CoachPrefs } from '../core/prefs.ts'
 
 export type Mood = 'idle' | 'happy' | 'thinking' | 'surprised' | 'concerned' | 'proud'
@@ -12,66 +10,11 @@ const plumage = {
   slate: ['#5d6c83', '#bcc6d4', '#e2e7ef', '#141a24'],
   moss: ['#647e4d', '#cfdaae', '#eaf0d6', '#172010'],
 } as const
-export const irises = { amber: '#eaa53a', honey: '#e2bd3c', hazel: '#a8763e', sky: '#58a6e3', jade: '#41b98a', violet: '#9a7fd6' } as const
 
-/**
- * The coach: an original owl drawn for lrnchess. Eyes stay visible in every mood; expressions come from the eyelids,
- * brows and gaze. Blinks are irregular (sometimes double) like a real bird, and stop when motion is reduced.
- */
-export const Owl = memo(function Owl({ coach, mood = 'idle', title }: { coach: Pick<CoachPrefs, 'plumage' | 'accessory' | 'eyes'>; mood?: Mood; title?: string }) {
+/** The coach: an original owl drawn for lrnchess, eyes closed in contentment. Mood changes the brows, beak and pose; CSS animates breathing. */
+export const Owl = memo(function Owl({ coach, mood = 'idle', title }: { coach: Pick<CoachPrefs, 'plumage' | 'accessory'>; mood?: Mood; title?: string }) {
   const [body, belly, disc, line] = plumage[coach.plumage]
-  const iris = irises[coach.eyes]
-  const ref = useRef<SVGSVGElement>(null)
-  const clip = 'owl' + useId().replace(/[^w-]/g, '')
-  const { look } = usePrefs()
-  const follow = decorativeMotion(look.animation) && !look.performance
-  // The eyes follow the pointer. Moves one group directly; React never re-renders for it.
-  useEffect(() => {
-    if (!follow || mood === 'thinking' || !matchMedia('(pointer: fine)').matches) return
-    let frame = 0
-    const move = (event: PointerEvent) => {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        const svg = ref.current
-        if (!svg) return
-        const box = svg.getBoundingClientRect(), dx = event.clientX - (box.left + box.width / 2), dy = event.clientY - (box.top + box.height * 0.43)
-        const length = Math.hypot(dx, dy) || 1, reach = Math.min(1, length / 300) * 2.4
-        const shift = 'translate(' + (dx / length * reach).toFixed(2) + ' ' + (dy / length * reach).toFixed(2) + ')'
-        svg.querySelectorAll('.pupils').forEach((pupils) => pupils.setAttribute('transform', shift))
-      })
-    }
-    addEventListener('pointermove', move, { passive: true })
-    return () => { removeEventListener('pointermove', move); cancelAnimationFrame(frame) }
-  }, [follow, mood])
-  // Blinking: toggles one attribute on irregular timers; React never re-renders for it. A new mood gets a blink too.
-  useEffect(() => {
-    const svg = ref.current
-    if (!follow || !svg) return
-    let timer = 0
-    const blink = (times: number) => {
-      svg.setAttribute('data-blink', '')
-      timer = window.setTimeout(() => { svg.removeAttribute('data-blink'); timer = window.setTimeout(() => times > 1 ? blink(times - 1) : wait(), times > 1 ? 130 : 0) }, 110)
-    }
-    const wait = () => { timer = window.setTimeout(() => blink(Math.random() < 0.22 ? 2 : 1), 2200 + Math.random() * 4600) }
-    timer = window.setTimeout(() => blink(1), 260)
-    return () => { clearTimeout(timer); svg.removeAttribute('data-blink') }
-  }, [follow, mood])
-  const eye = (cx: number, side: 'l' | 'r') => <g className={'eye ' + side} style={{ ['--cx' as string]: cx + 'px' }}>
-    <clipPath id={clip + side}><circle cx={cx} cy="43" r="8.2" /></clipPath>
-    <circle className="eye-white" cx={cx} cy="43" r="8.2" fill="#fffdf6" />
-    <g clipPath={'url(#' + clip + side + ')'}>
-      <g className="pupils">
-        <circle cx={cx + (side === 'l' ? 0.6 : -0.6)} cy="43.6" r="5.3" fill={iris} stroke="#000" strokeOpacity="0.28" strokeWidth="0.8" />
-        <circle cx={cx + (side === 'l' ? 0.8 : -0.8)} cy="43.8" r={mood === 'surprised' ? 2 : mood === 'happy' ? 3.3 : 2.9} fill="#111" />
-        <circle cx={cx + 2.4} cy="41.4" r="1.4" fill="#fff" /><circle cx={cx - 1.6} cy="46" r="0.6" fill="#fff" opacity="0.8" />
-      </g>
-      <circle className="lid top" cx={cx} cy="23.8" r="11" fill={body} stroke={line} strokeWidth="1.2" />
-      <circle className="lid bottom" cx={cx} cy="62.2" r="11" fill={disc} stroke={line} strokeWidth="1" strokeOpacity="0.6" />
-    </g>
-    <circle cx={cx} cy="43" r="8.2" fill="none" stroke={line} strokeWidth="1.2" />
-  </g>
-  return <svg ref={ref} className="owl" viewBox="0 0 100 100" data-mood={mood} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
+  return <svg className="owl" viewBox="0 0 100 100" data-mood={mood} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
     <ellipse cx="50" cy="96" rx="26" ry="3.2" fill="#000" opacity="0.28" />
     <g className="body">
       {/* ear tufts */}
@@ -86,7 +29,7 @@ export const Owl = memo(function Owl({ coach, mood = 'idle', title }: { coach: P
       {/* facial disc */}
       <path d="M50 30c-9-6-24-3-25 12-1 11 8 17 17 16 4 0 7-2 8-4 1 2 4 4 8 4 9 1 18-5 17-16-1-15-16-18-25-12z" fill={disc} stroke={line} strokeWidth="1.4" />
       {/* eyes */}
-      {eye(37, 'l')}{eye(63, 'r')}
+      <path d="M31 44q6-7 12 0M57 44q6-7 12 0" fill="none" stroke={line} strokeWidth="2.6" strokeLinecap="round" />
       {/* brows */}
       <path className="brow" d="M29 33q7-4 14 0" fill="none" stroke={line} strokeWidth="2" strokeLinecap="round" style={{ ['--brow-tilt' as string]: '10deg' }} />
       <path className="brow" d="M57 33q7-4 14 0" fill="none" stroke={line} strokeWidth="2" strokeLinecap="round" style={{ ['--brow-tilt' as string]: '-10deg' }} />
