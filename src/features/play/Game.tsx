@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Board } from '../../chess/Board.tsx'
 import type { Arrow, BoardMove } from '../../chess/Board.tsx'
+import { endPieceClass, GameEnd } from '../../chess/GameEnd.tsx'
+import { endScene } from '../../chess/gameEnd.ts'
+import type { EndScene } from '../../chess/gameEnd.ts'
 import { playSound, soundForMove } from '../../chess/sound.ts'
 import { chessDna } from '../../core/dna.ts'
 import type { BotStyle, GameEvent, GameMode } from '../../core/events.ts'
@@ -49,6 +52,7 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   const [orientation, setOrientation] = useState(setup.color)
   const [thinking, setThinking] = useState(false)
   const [result, setResult] = useState<GameEvent | null>(null)
+  const [ending, setEnding] = useState<EndScene | null>(null)
   const [messages, setMessages] = useState<ReactNode[]>([])
   const [mood, setMood] = useState<Mood>('idle')
   const [arrows, setArrows] = useState<Arrow[]>([])
@@ -65,7 +69,7 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   const fen = chess.fen()
   const history = chess.history({ verbose: true })
   const last = history.at(-1)
-  const botTurn = chess.turn() !== setup.color && !result
+  const botTurn = chess.turn() !== setup.color && !result && !chess.isGameOver()
 
   // Persist after every move so a closed tab resumes the same game.
   useEffect(() => {
@@ -82,8 +86,10 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   // Game end detection.
   useEffect(() => {
     if (result || endedRef.current) return
-    if (chess.isCheckmate()) finish(chess.turn() === setup.color ? 0 : 1, 'checkmate')
-    else if (chess.isStalemate()) finish(0.5, 'stalemate')
+    if (chess.isCheckmate() || chess.isStalemate()) {
+      finish(chess.isStalemate() ? 0.5 : chess.turn() === setup.color ? 0 : 1, chess.isStalemate() ? 'stalemate' : 'checkmate')
+      setEnding(endScene(fen, setup.color, last && { to: last.to, san: last.san }))
+    }
     else if (chess.isThreefoldRepetition()) finish(0.5, 'repetition')
     else if (chess.isInsufficientMaterial()) finish(0.5, 'insufficient material')
     else if (chess.isDraw()) finish(0.5, 'fifty-move rule')
@@ -237,7 +243,10 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   return <div className="stage">
     <div className="stage-board">
       <Board fen={fen} orientation={orientation} movable={result || thinking || pendingTakeback ? false : setup.color} onMove={onMove}
-        lastMove={last ? [last.from, last.to] : null} arrows={arrows} label={'Game against ' + botName} />
+        lastMove={last ? [last.from, last.to] : null} arrows={arrows} label={'Game against ' + botName}
+        pieceClass={ending && prefs.look.celebration !== 'off' ? endPieceClass(ending, orientation) : undefined}>
+        {ending && <GameEnd scene={ending} orientation={orientation} />}
+      </Board>
     </div>
     <aside className="stage-side">
       {header}

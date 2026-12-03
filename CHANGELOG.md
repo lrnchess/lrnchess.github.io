@@ -12,6 +12,14 @@
 - One size and spacing for every item. The current page gets a gold ring.
 - On phones, Home sits in the middle of the tab bar: Play, Train, Home, Learn, Progress.
 
+**Game endings**
+- Checkmate and stalemate in Play now end with an effect that also teaches. The mating line is drawn, each square the king could flee to is crossed off, and its own pieces that blocked it are boxed. The result card reads like a scoresheet: 1–0, ½–½ or 0–1, the final move, and the pattern's name when it is certain (back-rank or smothered mate).
+- Giving checkmate: a gold burst from the mating piece, a wave across the squares, the beaten king tips over, and gold chess pieces rain down.
+- Stalemate: calm and silver. The kings bow to each other and a small scale settles level.
+- Being checkmated: the room darkens, a dark red bolt strikes your king with soft thunder, cracks spread across the board and slowly fade, and your king tips over. It never uses a white flash.
+- All the sounds are made in the browser, so there is nothing to license. The Celebration setting (full, calm or off) and reduced motion are respected: calm shows the marks and the card without movement.
+- Fixed: the computer's "thinking" dots no longer keep spinning after the game is over.
+
 **Training**
 - Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.
 - "Mate in N" now gives the real number of moves. Puzzles with a mate in 6 or more were all labelled "mate in 5".

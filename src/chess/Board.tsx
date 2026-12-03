@@ -30,6 +30,8 @@ interface Props {
   coordinates?: boolean
   /** Square clicks for exercises that are not moves (coordinate trainer, "click the threatened piece"). */
   onSquareClick?: (square: Square) => void
+  /** Extra class for the piece on a square (the end-of-game effect tips a king over). */
+  pieceClass?: Partial<Record<Square, string>>
   children?: ReactNode
 }
 
@@ -74,7 +76,7 @@ function load(fen: string) {
 }
 
 export const Board = memo(function Board(props: Props) {
-  const { fen, orientation = 'w', movable = false, onMove, lastMove, arrows = [], marks = [], label, hidePieces, onSquareClick, children } = props
+  const { fen, orientation = 'w', movable = false, onMove, lastMove, arrows = [], marks = [], label, hidePieces, onSquareClick, pieceClass, children } = props
   const { look } = usePrefs()
   const theme = boardTheme(look.board)
   const coordinates = props.coordinates ?? look.coordinates
@@ -257,7 +259,7 @@ export const Board = memo(function Board(props: Props) {
           // The piece that just arrived gets a short lift-and-settle; its key changes per move so the animation replays.
           const landed = animate && lastMove?.[1] === piece.square && dropped.current !== piece.id
           return <g key={piece.id} className="piece" style={{ transform: 'translate(' + x + 'px,' + y + 'px)', transition: dropped.current === piece.id ? 'none' : undefined }}>
-            <g key={landed ? lastMove!.join('') : 'still'} className={landed ? 'lift landed' : 'lift'}>
+            <g key={landed ? lastMove!.join('') : 'still'} className={(landed ? 'lift landed' : 'lift') + (pieceClass?.[piece.square] ? ' ' + pieceClass[piece.square] : '')}>
               <image href={pieceSrc(look.pieces, piece.color + piece.type.toUpperCase())} width="100" height="100" />
             </g>
           </g>

@@ -47,3 +47,44 @@ export function chime(volume: number) {
     })
   }).catch(() => { /* sound is optional */ })
 }
+
+/**
+ * End-of-game sounds, synthesised like the thunder: a warm rising chord for a win, two soft even tones for a
+ * stalemate, and for a loss a quiet thunder strike, a falling minor line and the knock of the king tipping over.
+ */
+export function endSound(kind: 'win' | 'lose' | 'stalemate', volume: number) {
+  const audio = audioContext()
+  if (!audio || volume <= 0) return
+  void audio.resume().then(() => {
+    const now = audio.currentTime + 0.01, level = Math.min(1, volume)
+    const tone = (frequency: number, start: number, seconds: number, peak: number, type: OscillatorType = 'sine', glide?: number, attack = 0.02) => {
+      const osc = audio.createOscillator(), gain = audio.createGain(), t = now + start
+      osc.type = type; osc.frequency.setValueAtTime(frequency, t)
+      if (glide) osc.frequency.exponentialRampToValueAtTime(glide, t + seconds)
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(peak * level, t + attack); gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds)
+      osc.connect(gain).connect(audio.destination); osc.start(t); osc.stop(t + seconds + 0.05)
+    }
+    // A wooden piece knocking on the board: a short band-passed burst with a falling body tone.
+    const knock = (start: number, peak: number, pitch = 1) => {
+      const t = now + start, buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * 0.09), audio.sampleRate), data = buffer.getChannelData(0)
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 6)
+      const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain()
+      source.buffer = buffer; filter.type = 'bandpass'; filter.frequency.value = 1100 * pitch; filter.Q.value = 3; gain.gain.value = peak * level
+      source.connect(filter).connect(gain).connect(audio.destination); source.start(t)
+      tone(210 * pitch, start, 0.12, peak * 0.35, 'sine', 140 * pitch, 0.002)
+    }
+    if (kind === 'win') {
+      tone(110, 0.3, 0.5, 0.2, 'sine', 55)
+      knock(1.63, 0.4, 0.7); knock(1.78, 0.18, 0.75)
+      ;[523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { tone(f, 1.6 + i * 0.11, 1.6, 0.11, 'triangle'); tone(f * 2, 1.6 + i * 0.11, 0.9, 0.025) })
+      ;[523.25, 659.25, 783.99].forEach((f) => tone(f, 2.1, 2.2, 0.06))
+    } else if (kind === 'stalemate') {
+      tone(392, 0.9, 2.4, 0.09, 'sine', undefined, 0.3); tone(587.33, 0.9, 2.4, 0.06, 'sine', undefined, 0.3); tone(392, 1.9, 1.8, 0.04, 'sine', undefined, 0.2)
+    } else {
+      window.setTimeout(() => thunder(volume * 0.2), 600)
+      window.setTimeout(() => thunder(volume * 0.06, true), 2200)
+      ;[440, 349.23, 293.66].forEach((f, i) => tone(f, 2.4 + i * 0.38, 1.5, 0.09, 'sine', undefined, 0.06)); tone(146.83, 3.2, 2.4, 0.08, 'sine', undefined, 0.2)
+      knock(3.05, 0.45, 0.6); knock(3.2, 0.18, 0.65)
+    }
+  }).catch(() => { /* sound is optional */ })
+}

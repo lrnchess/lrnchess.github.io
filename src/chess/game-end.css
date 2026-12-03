@@ -1,0 +1,154 @@
+/* End-of-game effect. Times count from the moment the final move has landed. Nothing here takes pointer input. */
+.ge { position: absolute; inset: 0; pointer-events: none; z-index: 7; transition: opacity 600ms ease; }
+.ge.leaving { opacity: 0; }
+.ge-sq { position: absolute; width: 12.5%; height: 12.5%; }
+.ge-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); }
+.ge-grid i { opacity: 0; }
+.ge-marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* Teaching marks: the mating line, covered escape squares, squares blocked by the king's own pieces. */
+.ge-line { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: ge-draw 520ms cubic-bezier(.4, 0, .2, 1) both; }
+.ge-head { opacity: 0; animation: ge-pop 260ms ease-out 480ms both; }
+.ge-x line { stroke-width: 8; stroke-linecap: round; stroke-dasharray: 80; stroke-dashoffset: 80; animation: ge-draw 200ms ease-out both; animation-delay: calc(var(--t) + var(--k) * 120ms); }
+.ge-x line + line { animation-delay: calc(var(--t) + var(--k) * 120ms + 110ms); }
+.ge-x circle { stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ge-pop 260ms ease-out both; animation-delay: calc(var(--t) + var(--k) * 120ms); }
+.ge-blocked { fill: none; stroke-width: 3; stroke-dasharray: 6 6; opacity: 0; animation: ge-in 400ms ease both; animation-delay: calc(var(--t) + 200ms); }
+.ge-teach { --t: 250ms; animation: ge-out 900ms ease 5200ms both; }
+@keyframes ge-draw { to { stroke-dashoffset: 0; } }
+@keyframes ge-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ge-in { to { opacity: 1; } }
+@keyframes ge-out { to { opacity: 0; } }
+
+/* Result card, written like a scoresheet. */
+.ge-card { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; text-align: center; min-width: 62%; max-width: 92%; padding: 14px 26px;
+  border-radius: 18px; background: rgba(10, 11, 15, .74); backdrop-filter: blur(6px) saturate(1.2); box-shadow: 0 20px 60px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08); opacity: 0; }
+.ge-score { display: block; font: 600 .95rem/1 var(--font-display); letter-spacing: .3em; opacity: 0; margin-bottom: 6px; }
+.ge-word { display: block; font: italic 500 clamp(1.9rem, 7.2vw, 3.5rem)/1.05 var(--font-display); white-space: nowrap; }
+.ge-word i { display: inline-block; font-style: inherit; opacity: 0; }
+.ge-rule { display: block; height: 2px; margin: 9px auto 8px; width: 0; border-radius: 2px; }
+.ge-move { display: block; font: 600 1rem/1.25 var(--font-display); opacity: 0; }
+.ge-move small { font: 400 .9rem var(--font-body, system-ui); opacity: .88; }
+.ge-sub { display: block; font-size: .93rem; opacity: 0; margin-top: 3px; }
+@keyframes ge-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ge-rule { to { width: 80%; } }
+
+/* Pieces on the board itself (classes come from endPieceClass; they start 300 ms earlier than the overlay). */
+.board .lift.ge-fall-win, .board .lift.ge-fall-lose, .board .lift.ge-bow, .board .lift.ge-stand { transform-box: fill-box; transform-origin: 50% 92%; }
+.board .lift.ge-fall-win { animation: ge-tremble 360ms linear 900ms 1, ge-topple 1100ms cubic-bezier(.55, 0, .8, .3) 1250ms both; }
+.board .lift.ge-fall-lose { animation: ge-tremble 420ms linear 950ms 3, ge-topple-back 1500ms cubic-bezier(.6, 0, .9, .4) 2150ms both; }
+.board .lift.ge-stand { animation: ge-stand 1.2s cubic-bezier(.2, .9, .3, 1.2) 1300ms both; }
+.board .lift.ge-bow { animation: ge-bow 1.5s ease-in-out 1300ms both; }
+.board .lift.ge-left { --dir: -1; } .board .lift.ge-right { --dir: 1; }
+@keyframes ge-tremble { 0%, 100% { translate: 0; } 25% { translate: -2px 0; } 50% { translate: 2px 0; } 75% { translate: -1px 0; } }
+@keyframes ge-topple { 0% { rotate: 0deg; } 62% { rotate: 96deg; } 76% { rotate: 80deg; } 88% { rotate: 92deg; } 100% { rotate: 90deg; translate: 0 6px; filter: brightness(.7); } }
+@keyframes ge-topple-back { 0% { rotate: 0deg; } 80% { rotate: -94deg; } 100% { rotate: -90deg; translate: 0 6px; filter: brightness(.55); } }
+@keyframes ge-stand { to { translate: 0 -5px; scale: 1.08; filter: drop-shadow(0 0 10px rgba(255, 214, 120, .9)); } }
+@keyframes ge-bow { 0%, 100% { rotate: 0deg; translate: 0; } 35%, 55% { rotate: calc(var(--dir) * 14deg); translate: 0 4px; } }
+
+/* ---------- You checkmated: gold ---------- */
+.ge-win .ge-grid i { background: radial-gradient(circle, rgba(255, 236, 170, .85), rgba(243, 200, 101, .45)); animation: ge-ripple 760ms ease-out both; animation-delay: calc(450ms + var(--dist) * 75ms); }
+@keyframes ge-ripple { 0% { opacity: 0; } 30% { opacity: .7; } 100% { opacity: 0; } }
+.ge-win .ge-flash { background: radial-gradient(circle, #fffbe8 0, #ffd97a 30%, transparent 70%); scale: 3; opacity: 0; animation: ge-flash 650ms ease-out both; }
+@keyframes ge-flash { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 0; scale: 5; } }
+.ge-win .ge-ring { border-radius: 50%; border: 3px solid #ffe08f; box-shadow: 0 0 26px #f3c865; opacity: 0; animation: ge-ring 1.1s cubic-bezier(.1, .75, .25, 1) both; }
+.ge-win .ge-ring.late { animation-delay: 150ms; border-width: 2px; }
+@keyframes ge-ring { 0% { opacity: 1; scale: .3; } 100% { opacity: 0; scale: 8; } }
+.ge-win .ge-rays { scale: 12; opacity: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 220, 130, .5) 0deg 4deg, transparent 4deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 12%, transparent 60%); mask: radial-gradient(circle, #000 12%, transparent 60%); animation: ge-rays 2.6s ease-out 60ms both; }
+@keyframes ge-rays { 0% { opacity: 0; rotate: 0deg; } 15% { opacity: .85; } 100% { opacity: 0; rotate: 35deg; } }
+.ge-win .ge-crown { background: radial-gradient(circle, rgba(255, 226, 140, .65), transparent 68%); animation: ge-crown 2s ease-in-out 1000ms both; }
+@keyframes ge-crown { 0% { opacity: 0; scale: .6; } 40% { opacity: 1; scale: 1.5; } 100% { opacity: .8; scale: 1.25; } }
+.ge-win .ge-line { stroke: #ffd978; filter: drop-shadow(0 0 8px #f3b340); } .ge-win .ge-head { fill: #ffd978; }
+.ge-win .ge-x line { stroke: #ffd978; filter: drop-shadow(0 0 5px #f3b340); } .ge-win .ge-x circle { fill: rgba(40, 25, 0, .45); stroke: #ffd978; }
+.ge-win .ge-blocked { stroke: #fff2c8; }
+.ge-win .ge-card { animation: ge-card-in 900ms cubic-bezier(.2, .9, .25, 1.15) 1300ms both; }
+@keyframes ge-card-in { 0% { opacity: 0; scale: .7; } 100% { opacity: 1; scale: 1; } }
+.ge-win .ge-score { color: #ffe3a3; animation: ge-rise 600ms ease 1500ms both; }
+.ge-win .ge-word i { background: linear-gradient(100deg, #b9842a 0%, #ffe9a8 30%, #fff8e0 45%, #f3c865 60%, #b9842a 100%); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #5c3d0c) drop-shadow(0 0 14px rgba(243, 200, 101, .55));
+  animation: ge-letter-up 700ms cubic-bezier(.2, .9, .25, 1.2) both, ge-gold 2.6s ease-in-out both; animation-delay: calc(1450ms + var(--i) * 55ms), calc(2000ms + var(--i) * 40ms); }
+@keyframes ge-letter-up { 0% { opacity: 0; transform: translateY(40%) scale(.6) rotate(-8deg); filter: blur(6px); } 100% { opacity: 1; transform: none; } }
+@keyframes ge-gold { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.ge-win .ge-rule { background: linear-gradient(90deg, transparent, #f3c865, transparent); animation: ge-rule 900ms ease-out 2000ms both; }
+.ge-win .ge-move { color: #fff0c8; animation: ge-rise 600ms ease 2200ms both; }
+.ge-win .ge-sub { color: #ffe6ae; animation: ge-rise 600ms ease 2400ms both; }
+
+/* ---------- Stalemate: calm silver ---------- */
+.ge-stalemate .ge-grid { backdrop-filter: saturate(.25) brightness(.88); animation: ge-in 1.2s ease both; opacity: 0; }
+.ge-stalemate .ge-grid i { background: rgba(170, 190, 220, .4); animation: ge-settle 1.2s ease both; animation-delay: calc(200ms + var(--dist) * 90ms); }
+@keyframes ge-settle { 0% { opacity: 0; } 40% { opacity: .9; } 100% { opacity: .25; } }
+.ge-stalemate .ge-pulse { border-radius: 50%; border: 2px solid #cfd9e4; box-shadow: 0 0 18px rgba(200, 215, 230, .6); opacity: 0; animation: ge-pulse 1.5s ease-in-out 1000ms 3 both; }
+@keyframes ge-pulse { 0% { opacity: 0; scale: .85; } 45% { opacity: 1; scale: 1.2; } 100% { opacity: 0; scale: 1.7; } }
+.ge-stalemate .ge-teach { --t: 300ms; }
+.ge-stalemate .ge-x line { stroke: #dfe7ef; filter: drop-shadow(0 0 4px #9fb2c6); } .ge-stalemate .ge-x circle { fill: rgba(20, 28, 40, .45); stroke: #dfe7ef; }
+.ge-stalemate .ge-blocked { stroke: #dfe7ef; }
+.ge-safe { fill: none; stroke: #dfe7ef; stroke-width: 4; stroke-dasharray: 10 8; opacity: 0; animation: ge-in 600ms ease both; }
+.ge-stalemate .ge-card { animation: ge-card-fade 1.2s ease 1300ms both; }
+@keyframes ge-card-fade { from { opacity: 0; translate: -50% -46%; } to { opacity: 1; translate: -50% -50%; } }
+.ge-stalemate .ge-score { color: #dfe7ef; animation: ge-rise 700ms ease 1400ms both; }
+.ge-stalemate .ge-word i { background: linear-gradient(180deg, #fff, #b8c4d2); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #2c3440) drop-shadow(0 0 12px rgba(190, 205, 225, .4)); animation: ge-letter-fog 900ms ease both; animation-delay: calc(1500ms + var(--i) * 45ms); }
+@keyframes ge-letter-fog { from { opacity: 0; filter: blur(8px); } to { opacity: 1; } }
+.ge-scale { display: block; width: 74px; height: 32px; margin: 0 auto 4px; overflow: visible; fill: none; stroke: #dfe7ef; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ge-scale circle { fill: #fff; stroke: none; }
+.ge-beam { transform-origin: 37px 10px; animation: ge-balance 2.4s cubic-bezier(.4, 0, .2, 1) 1400ms both; }
+@keyframes ge-balance { 0% { rotate: -14deg; } 30% { rotate: 10deg; } 55% { rotate: -5deg; } 78% { rotate: 2deg; } 100% { rotate: 0deg; } }
+.ge-stalemate .ge-rule { background: linear-gradient(90deg, transparent, #c8d3df, transparent); animation: ge-rule 1s ease 2100ms both; }
+.ge-stalemate .ge-move { color: #e6ecf2; animation: ge-rise 700ms ease 2300ms both; }
+.ge-stalemate .ge-sub { color: #cbd4de; animation: ge-rise 700ms ease 2500ms both; }
+
+/* ---------- You got checkmated: a dark red storm (deep red, never a white flash) ---------- */
+.ge-lose .ge-grid { backdrop-filter: saturate(.3) brightness(.62); animation: ge-in 1.4s ease 300ms both; opacity: 0; }
+.ge-lose .ge-grid i { background: rgba(20, 4, 4, .6); animation: ge-settle 1.1s ease both; animation-delay: calc(600ms + var(--dist) * 85ms); }
+.ge-vignette { position: absolute; inset: 0; background: radial-gradient(circle at var(--kx) var(--ky), transparent 25%, rgba(95, 12, 10, .55) 95%); animation: ge-breathe 3.4s ease-in-out 300ms both; }
+@keyframes ge-breathe { 0% { opacity: 0; } 35% { opacity: 1; } 65% { opacity: .75; } 100% { opacity: .9; } }
+.ge-kingsq { background: radial-gradient(circle, rgba(225, 70, 55, .8), rgba(150, 25, 20, .45) 55%, transparent 75%); animation: ge-kingsq 2.4s ease-in-out both; }
+@keyframes ge-kingsq { 0% { opacity: 0; scale: .6; } 30% { opacity: 1; scale: 1.15; } 100% { opacity: .85; scale: 1; } }
+.ge-lose .ge-teach { --t: 150ms; }
+.ge-lose .ge-line { stroke: #e0564a; filter: drop-shadow(0 0 6px #b52a20); } .ge-lose .ge-head { fill: #e0564a; }
+.ge-lose .ge-x line { stroke: #ff7a68; filter: drop-shadow(0 0 4px #b52a20); } .ge-lose .ge-x circle { fill: rgba(40, 0, 0, .5); stroke: #ff7a68; }
+.ge-lose .ge-blocked { stroke: #f0b8ae; }
+.ge-vein { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  animation: ge-draw var(--dur) cubic-bezier(.3, .2, .4, 1) var(--at) both, ge-vein-flicker 1.1s ease var(--at) both, ge-vein-fade 3.2s ease-in 3900ms forwards; }
+.ge-vein.glow { stroke: rgba(230, 45, 30, .55); stroke-width: 9; filter: blur(4px); }
+.ge-vein.core { stroke: #ffb3a2; stroke-width: 2.2; filter: drop-shadow(0 0 3px #ff4a30); }
+.ge-vein.thin { stroke-width: 1.3; }
+@keyframes ge-vein-flicker { 0% { opacity: 1; } 18% { opacity: .4; } 30% { opacity: 1; } 55% { opacity: .7; } 100% { opacity: .9; } }
+@keyframes ge-vein-fade { from { opacity: .9; } to { opacity: 0; } }
+.ge-lose .ge-card { animation: ge-card-sink 1.4s cubic-bezier(.3, .7, .3, 1) 2000ms both; }
+@keyframes ge-card-sink { from { opacity: 0; translate: -50% -64%; } to { opacity: 1; translate: -50% -50%; } }
+.ge-lose .ge-score { color: #e7bdb6; animation: ge-rise 700ms ease 2200ms both; }
+.ge-lose .ge-word i { color: #f1d3cd; text-shadow: 0 2px 0 #3a0f0c, 0 0 22px rgba(190, 45, 35, .55); animation: ge-letter-drop 800ms cubic-bezier(.5, 0, .3, 1.25) both; animation-delay: calc(2200ms + var(--i) * 60ms); }
+@keyframes ge-letter-drop { 0% { opacity: 0; transform: translateY(-60%); } 100% { opacity: 1; transform: none; } }
+.ge-lose .ge-rule { background: linear-gradient(90deg, transparent, #b8473c, transparent); animation: ge-rule 1s ease 2800ms both; }
+.ge-lose .ge-move { color: #f1d3cd; animation: ge-rise 700ms ease 3000ms both; }
+.ge-lose .ge-sub { color: #e7bdb6; animation: ge-rise 700ms ease 3200ms both; }
+
+/* The storm over the page: the room darkens around the board, a crimson bolt strikes the king, distant flickers follow. */
+.ge-storm-dark { position: fixed; inset: 0; z-index: 78; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--cx) var(--cy), transparent 0, transparent var(--r), rgba(8, 0, 0, .8) calc(var(--r) * 1.9)); animation: ge-storm-dark 4.6s ease 200ms both; }
+@keyframes ge-storm-dark { 0% { opacity: 0; } 12% { opacity: 1; } 78% { opacity: .9; } 100% { opacity: 0; } }
+.ge-storm { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+.ge-flash-strike { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at var(--x) var(--y), rgba(255, 140, 115, .6), rgba(190, 25, 18, .42) 26%, rgba(90, 0, 0, .2) 55%, transparent 80%);
+  animation: ge-strike 760ms ease-out 600ms both; }
+.ge-flash-strike.far { animation: ge-far 1.1s ease-out 2200ms both; } .ge-flash-strike.far2 { animation: ge-far 900ms ease-out 3200ms both; }
+@keyframes ge-strike { 0% { opacity: 0; } 5% { opacity: 1; } 14% { opacity: .15; } 22% { opacity: .9; } 34% { opacity: .35; } 100% { opacity: 0; } }
+@keyframes ge-far { 0% { opacity: 0; } 8% { opacity: .38; } 18% { opacity: .05; } 28% { opacity: .26; } 100% { opacity: 0; } }
+.ge-bolt { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ge-bolt path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; stroke-dashoffset: 4000; animation: ge-bolt 1s cubic-bezier(.2, .9, .2, 1) 560ms both; }
+.ge-bolt .glow { stroke: rgba(210, 30, 22, .6); stroke-width: 26; filter: blur(8px); }
+.ge-bolt .core { stroke: #ffe1d8; stroke-width: 4.5; filter: drop-shadow(0 0 6px #ff5a40) drop-shadow(0 0 18px #c0180f); }
+.ge-bolt .fork { stroke: #ff9a85; stroke-width: 2.4; filter: drop-shadow(0 0 6px #e0301f); animation-delay: 620ms; }
+@keyframes ge-bolt { 0% { stroke-dashoffset: 4000; opacity: 1; } 10% { stroke-dashoffset: 0; opacity: 1; } 18% { opacity: .2; } 25% { opacity: 1; } 34% { opacity: .45; } 44% { opacity: .95; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.ge-shock { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%;
+  border: 3px solid rgba(255, 110, 90, .9); box-shadow: 0 0 26px rgba(220, 40, 30, .85), inset 0 0 18px rgba(220, 40, 30, .6); opacity: 0; animation: ge-shock 1s cubic-bezier(.1, .7, .3, 1) 620ms both; }
+.ge-shock.late { animation-delay: 780ms; border-width: 2px; }
+@keyframes ge-shock { 0% { opacity: 1; scale: .3; } 100% { opacity: 0; scale: 7; } }
+.board.ge-quake { animation: ge-quake 480ms cubic-bezier(.36, .07, .19, .97); }
+@keyframes ge-quake { 10%, 90% { translate: -1px 1px; } 20%, 80% { translate: 4px -2px; } 30%, 50%, 70% { translate: -6px 2px; } 40%, 60% { translate: 6px -1px; } }
+.ge-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 79; pointer-events: none; }
+
+/* Calm mode and reduced motion: no movement. Everything lands in its final state at once; the overlay still clears itself. */
+.ge.calm *, .ge.calm .ge-grid i, .board:has(.ge.calm) .lift[class*='ge-'] { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+.ge.calm .ge-grid i { opacity: 0 !important; }
+.ge.calm .ge-teach { animation: none !important; }
