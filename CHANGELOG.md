@@ -3,7 +3,7 @@
 ## Beta 0.1.3 (2026-12-03)
 
 **Page transition**
-- A new chessboard transition: a fully opaque board lays itself down column by column from left to right, then collapses from right to left like a falling bridge, each square tipping and dropping away to show the new page.
+- A new chessboard transition: a fully opaque board lays itself down column by column from left to right, then collapses from right to left like a falling bridge, each square tipping and dropping away to show the new page. It takes about a second.
 - The new page is swapped in only while the board fully covers the screen, so nothing flickers. If you click twice quickly, the last click wins. Back and forward stay instant.
 - Reduced motion, animations off and performance mode still skip the sweep entirely.
 
@@ -20,6 +20,7 @@
 - All the sounds are made in the browser, so there is nothing to license. The Celebration setting (full, calm or off) and reduced motion are respected: calm shows the marks and the card without movement.
 - Fixed: the computer's "thinking" dots no longer keep spinning after the game is over.
 - Fixed: on phones, tapping the board no longer flashes a highlight over the whole board.
+- Fixed: on phones, swiping on a board you cannot move on (like the famous game on Home) now scrolls the page instead of getting stuck.
 
 **Training**
 - Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.

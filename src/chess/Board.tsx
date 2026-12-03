@@ -217,7 +217,7 @@ export const Board = memo(function Board(props: Props) {
   const allArrows = [...arrows, ...drawn.arrows]
   const animate = look.animation !== 'off'
   const colorblind = look.colorblind
-  return <div className={'board' + (colorblind ? ' colorblind' : '') + (selected ? ' selecting' : '')} style={{ ['--light' as string]: theme.light, ['--dark' as string]: theme.dark }}>
+  return <div className={'board' + (colorblind ? ' colorblind' : '') + (selected ? ' selecting' : '') + (movable || onSquareClick ? '' : ' still')} style={{ ['--light' as string]: theme.light, ['--dark' as string]: theme.dark }}>
     <svg ref={svg} viewBox="0 0 800 800" role="application" aria-roledescription="chessboard" aria-label={label + '. Use arrow keys to move between squares and Enter to select or move.'}
       tabIndex={0} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => { press.current = null; setDrag(null) }}
       onContextMenu={(event) => event.preventDefault()} onKeyDown={onKeyDown} onBlur={() => setCursor(null)}>
