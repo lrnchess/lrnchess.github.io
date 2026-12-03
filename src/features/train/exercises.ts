@@ -38,11 +38,12 @@ const turnName = (fen: string) => fen.split(' ')[1] === 'w' ? 'White' : 'Black'
 // The importer (scripts/import-lichess.mjs) has already played the opponent's move: the stored FEN is the position
 // the player solves, and every stored move is part of the solution, starting with the player's.
 export function fromPuzzle(puzzle: Puzzle, concept?: string): Exercise {
-  const mate = puzzle.themes.find((theme) => /^mateIn\d$/.test(theme))
+  // Lichess tags every mate of five or more moves "mateIn5", so the count comes from the solution itself.
+  const mate = puzzle.themes.some((theme) => /^mateIn\d$/.test(theme)) ? Math.ceil(puzzle.moves.length / 2) : 0
   const side = turnName(puzzle.fen)
   return {
     key: 'puzzle:' + puzzle.id, family: 'puzzle', kind: 'line', fen: puzzle.fen, line: puzzle.moves,
-    prompt: mate ? side + ' to move: mate in ' + mate.slice(6) + '.' : 'Find the best move for ' + side + '.',
+    prompt: mate ? side + ' to move: mate in ' + mate + '.' : 'Find the best move for ' + side + '.',
     difficulty: puzzle.rating, difficultyRd: 75, themes: puzzle.themes, concept, skills: puzzleSkills(puzzle.themes),
     orientation: puzzle.fen.split(' ')[1] as 'w' | 'b', source: { label: 'Lichess puzzle ' + puzzle.id + ' (CC0)', url: puzzle.url },
   }

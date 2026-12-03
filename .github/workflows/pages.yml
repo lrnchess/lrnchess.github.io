@@ -27,6 +27,7 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci --no-audit --no-fund
       - run: npm test
+      - run: npm run validate
       - run: npm run build
         env:
           # "/<repo>/" for a project site, "/" for a user site or a custom domain.

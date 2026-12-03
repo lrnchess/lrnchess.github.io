@@ -5,7 +5,8 @@ const cache = new Map<string, Promise<unknown>>()
 function load<T>(name: string): Promise<T> {
   let request = cache.get(name)
   if (!request) {
-    request = fetch(import.meta.env.BASE_URL + 'data/' + name + '.json').then((response) => {
+    // import.meta.env is absent when tests run under plain node.
+    request = fetch((import.meta.env?.BASE_URL ?? '/') + 'data/' + name + '.json').then((response) => {
       if (!response.ok) throw new Error('Could not load ' + name)
       return response.json()
     }).catch((error: unknown) => { cache.delete(name); throw error })

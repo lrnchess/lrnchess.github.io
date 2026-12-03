@@ -40,7 +40,9 @@ function target(context: FamilyContext, skill?: Skill) {
   return base + adaptiveOffset(recent) + context.challenge
 }
 
-const seenPuzzles = (context: FamilyContext) => new Set([...context.seen, ...context.profile.attempts.map((attempt) => attempt.item.replace('puzzle:', ''))])
+// Attempt keys are puzzle:<id>, with :check or :lesson appended inside lessons; the id is always the second part.
+const puzzleId = (item: string) => item.split(':')[1]
+const seenPuzzles = (context: FamilyContext) => new Set([...context.seen, ...context.profile.attempts.filter((attempt) => attempt.item.startsWith('puzzle:')).map((attempt) => puzzleId(attempt.item))])
 
 function themed(themes: string[] | undefined, skill?: Skill, options: { offset?: number; concept?: string; fresh?: boolean } = {}) {
   return async (context: FamilyContext) => {
@@ -61,7 +63,7 @@ export const families: Family[] = [
     make: (context) => themed(undefined, undefined, { offset: -300 + context.index * 45 })(context) },
   { id: 'repetition', lab: 'puzzles', title: 'Repetition', purpose: 'Puzzles you missed before, until they stick. Repeats never change ratings.', context: 'review', hints: true, length: 8,
     make: async (context) => {
-      const missed = [...new Set(context.profile.attempts.filter((a) => a.family === 'puzzle' && !a.success).map((a) => a.item.replace('puzzle:', '')))].filter((id) => !context.seen.has(id))
+      const missed = [...new Set(context.profile.attempts.filter((a) => a.family === 'puzzle' && !a.success).map((a) => puzzleId(a.item)))].filter((id) => !context.seen.has(id))
       const puzzles = await loadPuzzles()
       const puzzle = puzzles.find((item) => item.id === missed[context.index % Math.max(1, missed.length)])
       if (!puzzle) return undefined
