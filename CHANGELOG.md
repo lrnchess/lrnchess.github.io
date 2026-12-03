@@ -3,7 +3,7 @@
 ## Beta 0.1.3 (2026-12-03)
 
 **Page transition**
-- A new chessboard transition: a fully opaque board lays itself down column by column from left to right, then collapses from right to left like a falling bridge, each square tipping and dropping away to show the new page. It takes about a second.
+- A new chessboard transition: a fully opaque board lays itself down column by column from left to right, then collapses from right to left like a falling bridge, each square tipping and dropping away to show the new page. It takes about nine tenths of a second.
 - The new page is swapped in only while the board fully covers the screen, so nothing flickers. If you click twice quickly, the last click wins. Back and forward stay instant.
 - Reduced motion, animations off and performance mode still skip the sweep entirely.
 
