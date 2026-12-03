@@ -6,7 +6,7 @@ import { usePrefs } from '../data/store.ts'
 import { arrowPath } from './arrows.ts'
 import { boardTexture } from './boardTexture.ts'
 import type { Material } from './boardTexture.ts'
-import { castleOntoRook } from './rules.ts'
+import { castleOntoRook, isLightSquare } from './rules.ts'
 import { boardTheme, pieceSrc } from './themes.ts'
 import './board.css'
 
@@ -223,7 +223,7 @@ export const Board = memo(function Board(props: Props) {
         const file = index % 8, rank = 8 - Math.floor(index / 8)
         const square = sq(file, rank)
         const [x, y] = xy(square)
-        const light = (file + rank) % 2 === 1
+        const light = isLightSquare(square)
         return <rect key={square} x={x} y={y} width="100" height="100" className="sq" fill={light ? 'var(--light)' : 'var(--dark)'} />
       })}
       {texture ? <image className="board-grain" href={texture} x="0" y="0" width="800" height="800" preserveAspectRatio="none" /> : null}
@@ -231,8 +231,7 @@ export const Board = memo(function Board(props: Props) {
         const fileSquare = orientation === 'w' ? sq(i, 1) : sq(7 - i, 8)
         const rankSquare = orientation === 'w' ? sq(0, 8 - i) : sq(7, i + 1)
         const [fx, fy] = xy(fileSquare), [rx, ry] = xy(rankSquare)
-        const fileLight = (fileSquare.charCodeAt(0) - 97 + Number(fileSquare[1])) % 2 === 1
-        const rankLight = (rankSquare.charCodeAt(0) - 97 + Number(rankSquare[1])) % 2 === 1
+        const fileLight = isLightSquare(fileSquare), rankLight = isLightSquare(rankSquare)
         return <g key={i} className="coord" aria-hidden="true">
           <text x={fx + 92} y={fy + 93} textAnchor="end" fill={fileLight ? 'var(--dark)' : 'var(--light)'}>{fileSquare[0]}</text>
           <text x={rx + 7} y={ry + 22} fill={rankLight ? 'var(--dark)' : 'var(--light)'}>{rankSquare[1]}</text>

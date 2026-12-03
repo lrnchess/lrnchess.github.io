@@ -87,3 +87,6 @@ export function castleOntoRook(moves: Move[], from: Square, to: Square) {
   return moves.find((move) => move.from === from && move.piece === 'k' && to[1] === from[1]
     && (move.flags.includes('k') && to[0] === 'h' || move.flags.includes('q') && to[0] === 'a'))
 }
+
+/** a1 is dark, h1 is light: "light on the right" for both players. */
+export const isLightSquare = (square: string) => (square.charCodeAt(0) - 97 + Number(square[1])) % 2 === 0

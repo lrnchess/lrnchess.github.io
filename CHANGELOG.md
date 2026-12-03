@@ -13,6 +13,7 @@
 - On phones, Home sits in the middle of the tab bar: Play, Train, Home, Learn, Progress.
 
 **Board**
+- Fixed the board colours: a1 is now a dark square and h1 a light one ("light on the right"), as on a real board. Every square was the wrong colour before.
 - Knight arrows draw cleanly again: the bent shaft was being filled in as a wide wedge.
 - Castling is easier on phones: tap or drag your king onto its own rook to castle, as well as onto the castling square.
 - While a piece is picked up, arrows fade so the legal-move dots underneath stay visible.
