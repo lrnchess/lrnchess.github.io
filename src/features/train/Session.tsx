@@ -38,7 +38,9 @@ export function Session({ family, onFinish, title, method, finishLabel = 'Done' 
       .then((next) => { if (live) setExercise(next) })
       .catch(() => { if (live) setError('This exercise could not be loaded. Check your connection and try again.') })
     return () => { live = false }
-  }, [index, family]) // eslint-disable-line react-hooks/exhaustive-deps
+    // Keyed by id, not the object: callers such as Daily rebuild the family on every render (each solve updates the
+    // profile), and reloading here swapped the solved puzzle for a new one, so the session never reached its end.
+  }, [index, family.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const done = useCallback((result: ExerciseResult) => setResults((list) => [...list, result]), [])
   const next = useCallback(() => setIndex((value) => value + 1), [])

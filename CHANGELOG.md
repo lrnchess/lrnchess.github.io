@@ -17,6 +17,7 @@
 - "Mate in N" now gives the real number of moves. Puzzles with a mate in 6 or more were all labelled "mate in 5".
 - Puzzles you have already seen in a lesson no longer come back as "fresh" in rated puzzles, and ones you missed in a lesson now come back in Repetition.
 - Lessons now practise what their title says. "Opening principles", "Hanging pieces", "Pins" and other lessons that are not about mating no longer show mate puzzles (Lichess tags a puzzle "opening" just because it happens early in a game). The opening lesson also keeps to its intended level (puzzles up to 1500).
+- Practice in daily training and in Learn now ends when the counter says it should. Before, a solved puzzle was swapped for a new one before you could press Next, so a session could sit at "2 / 2" forever.
 - Puzzle attempts made before this fix are no longer counted in your ratings and statistics, because those puzzles could not measure anything. They stay in your saved history and backups, and Progress says how many were set aside.
 
 **Board**
