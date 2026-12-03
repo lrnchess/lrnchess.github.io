@@ -44,8 +44,8 @@
 .board.colorblind .arrow.red { color: #e08b00; }
 .board.colorblind .arrow.green { color: #2c6fd6; }
 .board .arrows { pointer-events: none; }
-.promotion { position: absolute; z-index: 5; width: 12.5%; display: flex; background: var(--surface-2); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--gold-line); }
-.promotion button { aspect-ratio: 1; border: 0; background: transparent; cursor: pointer; padding: 6%; }
-.promotion button:hover, .promotion button:focus-visible { background: var(--gold-soft); }
-.promotion .cancel { aspect-ratio: auto; min-height: 28px; color: var(--muted); font-size: 1.2rem; }
+.board .promotion { position: absolute; z-index: 5; width: 12.5%; display: flex; background: var(--surface-2); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--gold-line); }
+.board .promotion button { aspect-ratio: 1; border: 0; background: transparent; cursor: pointer; padding: 6%; }
+.board .promotion button:hover, .board .promotion button:focus-visible { background: var(--gold-soft); }
+.board .promotion .cancel { aspect-ratio: auto; min-height: 28px; color: var(--muted); font-size: 1.2rem; }
 @keyframes pulse { 50% { stroke-opacity: 0.35; } }

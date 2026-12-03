@@ -17,6 +17,7 @@
 - Castling is easier on phones: tap or drag your king onto its own rook to castle, as well as onto the castling square.
 - While a piece is picked up, arrows fade so the legal-move dots underneath stay visible.
 - Right-clicking a square now colours the whole square red instead of drawing a ring. Right-click it again to clear it.
+- Fixed the Progress page after visiting a board: the milestones list could collapse into a narrow strip running underneath the cards below it.
 
 **Feedback**
 - Reports are sent only by private email (Web3Forms). The "Open as a GitHub issue" option and the screenshot option are removed.
