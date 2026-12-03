@@ -90,3 +90,23 @@ export function castleOntoRook(moves: Move[], from: Square, to: Square) {
 
 /** a1 is dark, h1 is light: "light on the right" for both players. */
 export const isLightSquare = (square: string) => (square.charCodeAt(0) - 97 + Number(square[1])) % 2 === 0
+
+/**
+ * Whether a piece could ever go from one square to another by its own way of moving, ignoring the pieces in between.
+ * Premoves are queued on this alone; whether the move is legal is only known once the opponent has replied.
+ */
+export function premoveReach(type: string, color: 'w' | 'b', from: Square, to: Square) {
+  const dx = to.charCodeAt(0) - from.charCodeAt(0), dy = Number(to[1]) - Number(from[1])
+  const ax = Math.abs(dx), ay = Math.abs(dy)
+  if (!ax && !ay) return false
+  const home = color === 'w' ? '1' : '8', forward = color === 'w' ? 1 : -1
+  switch (type) {
+    case 'n': return ax * ay === 2
+    case 'b': return ax === ay
+    case 'r': return !ax || !ay
+    case 'q': return ax === ay || !ax || !ay
+    case 'k': return Math.max(ax, ay) === 1 || (from === 'e' + home && to[1] === home && 'acgh'.includes(to[0]))
+    case 'p': return (dy === forward && ax <= 1) || (!ax && dy === 2 * forward && from[1] === (color === 'w' ? '2' : '7'))
+    default: return false
+  }
+}

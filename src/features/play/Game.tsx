@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Board } from '../../chess/Board.tsx'
 import type { Arrow, BoardMove } from '../../chess/Board.tsx'
+import { castleOntoRook } from '../../chess/rules.ts'
 import { endPieceClass, GameEnd } from '../../chess/GameEnd.tsx'
 import { endScene } from '../../chess/gameEnd.ts'
 import type { EndScene } from '../../chess/gameEnd.ts'
@@ -62,6 +63,7 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   const [engineDown, setEngineDown] = useState(false)
   const [clocks, setClocks] = useState<[number, number]>(initial?.clocks ?? (setup.clock ? [setup.clock.base, setup.clock.base] : [0, 0]))
   const [pendingTakeback, setPendingTakeback] = useState<string | null>(null)
+  const [premove, setPremove] = useState<BoardMove | null>(null)
   const analysisRef = useRef<{ fen: string; result: AnalysisResult } | null>(null)
   const endedRef = useRef(false)
   const dna = useMemo(() => chessDna(profile.games.slice(-40)), [profile.games])
@@ -156,6 +158,16 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
     return () => { live = false }
   }, [fen, botTurn]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A queued premove is played as soon as it is the player's turn, if it is legal now; otherwise it is dropped.
+  useEffect(() => {
+    if (!premove || botTurn) return
+    setPremove(null)
+    if (result || pendingTakeback) return
+    const legal = chess.moves({ verbose: true })
+    const move = castleOntoRook(legal, premove.from, premove.to) ?? legal.find((m) => m.from === premove.from && m.to === premove.to && (!m.promotion || m.promotion === premove.promotion))
+    if (move) void onMove({ from: move.from, to: move.to, promotion: move.promotion as BoardMove['promotion'] })
+  }, [fen, botTurn]) // eslint-disable-line react-hooks/exhaustive-deps
+
   function finish(score: 1 | 0.5 | 0, termination: string) {
     if (endedRef.current) return
     endedRef.current = true
@@ -199,7 +211,7 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   function takeBack() {
     const remove = pendingTakeback && pendingTakeback !== 'checking' ? 1 : chess.turn() === setup.color ? 2 : 1
     setMoves((list) => list.slice(0, Math.max(0, list.length - remove)))
-    setAssisted(true); setPendingTakeback(null); setMood('idle')
+    setAssisted(true); setPendingTakeback(null); setPremove(null); setMood('idle')
     setMessages(['Taken back. Have another look.'])
   }
 
@@ -245,7 +257,8 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
 
   return <div className="stage">
     <div className="stage-board">
-      <Board fen={fen} orientation={orientation} movable={result || thinking || pendingTakeback ? false : setup.color} onMove={onMove}
+      <Board fen={fen} orientation={orientation} movable={result || pendingTakeback ? false : setup.color} onMove={onMove}
+        premove={result ? null : premove} onPremove={setPremove}
         lastMove={last ? [last.from, last.to] : null} arrows={arrows} label={'Game against ' + botName}
         pieceClass={ending && prefs.look.celebration !== 'off' ? endPieceClass(ending, orientation) : undefined}>
         {ending && <GameEnd scene={ending} orientation={orientation} />}

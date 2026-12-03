@@ -6,7 +6,7 @@ import { usePrefs } from '../data/store.ts'
 import { arrowPath } from './arrows.ts'
 import { boardTexture } from './boardTexture.ts'
 import type { Material } from './boardTexture.ts'
-import { castleOntoRook, isLightSquare } from './rules.ts'
+import { castleOntoRook, isLightSquare, premoveReach } from './rules.ts'
 import { boardTheme, pieceSrc } from './themes.ts'
 import './board.css'
 
@@ -32,6 +32,10 @@ interface Props {
   onSquareClick?: (square: Square) => void
   /** Extra class for the piece on a square (the end-of-game effect tips a king over). */
   pieceClass?: Partial<Record<Square, string>>
+  /** A move queued during the opponent's turn: drawn in red with the piece already on its target square. */
+  premove?: BoardMove | null
+  /** Lets the player queue (or with null, cancel) a premove while it is not their turn. */
+  onPremove?: (move: BoardMove | null) => void
   children?: ReactNode
 }
 
@@ -76,7 +80,7 @@ function load(fen: string) {
 }
 
 export const Board = memo(function Board(props: Props) {
-  const { fen, orientation = 'w', movable = false, onMove, lastMove, arrows = [], marks = [], label, hidePieces, onSquareClick, pieceClass, children } = props
+  const { fen, orientation = 'w', movable = false, onMove, lastMove, arrows = [], marks = [], label, hidePieces, onSquareClick, pieceClass, premove, onPremove, children } = props
   const { look } = usePrefs()
   const theme = boardTheme(look.board)
   const coordinates = props.coordinates ?? look.coordinates
@@ -115,10 +119,23 @@ export const Board = memo(function Board(props: Props) {
     return orientation === 'w' ? sq(col, 8 - row) : sq(7 - col, row + 1)
   }
   const canMove = (color: 'w' | 'b') => Boolean(game && onMove && movable && (movable === 'both' || movable === color) && game.turn() === color)
+  const canPremove = (color: 'w' | 'b') => Boolean(game && onPremove && movable === color && game.turn() !== color)
   const legal = useMemo(() => selected && game ? game.moves({ square: selected, verbose: true }) : [], [game, selected])
   const pieceAt = (square: Square) => tracked.find((piece) => piece.square === square)
+  // With a premove queued, its piece is drawn on the target square, covering whatever stands there.
+  const shown = premove ? tracked.filter((piece) => piece.square !== premove.to || piece.square === premove.from)
+    .map((piece) => piece.square === premove.from ? { ...piece, square: premove.to } : piece) : tracked
 
   function attempt(from: Square, to: Square) {
+    const mover = pieceAt(from)
+    if (mover && canPremove(mover.color)) {
+      if (!premoveReach(mover.type, mover.color, from, to)) return false
+      setSelected(null)
+      const promotion = mover.type === 'p' && /[18]/.test(to[1]) ? 'q' : undefined
+      setAnnounce('Premove ' + names[mover.type] + ' ' + from + ' to ' + to + ', played after your opponent moves if it is legal')
+      onPremove?.({ from, to, promotion })
+      return true
+    }
     const castle = castleOntoRook(legal, from, to)
     const options = castle ? [castle] : legal.filter((move) => move.from === from && move.to === to)
     if (!options.length) return false
@@ -135,7 +152,7 @@ export const Board = memo(function Board(props: Props) {
   }
   function select(square: Square) {
     const piece = pieceAt(square)
-    if (piece && canMove(piece.color)) {
+    if (piece && (canMove(piece.color) || canPremove(piece.color))) {
       setSelected(square)
       const count = game?.moves({ square }).length ?? 0
       setAnnounce(names[piece.type] + ' on ' + square + ' selected, ' + count + ' legal move' + (count === 1 ? '' : 's'))
@@ -153,6 +170,7 @@ export const Board = memo(function Board(props: Props) {
   function onPointerDown(event: React.PointerEvent) {
     const square = toSquare(event.clientX, event.clientY)
     if (!square) return
+    if (premove && event.button !== 1) onPremove?.(null)
     if (event.button === 2) { press.current = { square, button: 2, x: event.clientX, y: event.clientY, pointer: event.pointerId, dragging: false, wasSelected: false }; return }
     if (event.button !== 0) return
     if (drawn.arrows.length || drawn.circles.length) setDrawn({ arrows: [], circles: [] })
@@ -210,7 +228,7 @@ export const Board = memo(function Board(props: Props) {
     } else if ((event.key === 'Enter' || event.key === ' ') && (cursor || selected)) {
       event.preventDefault()
       activate(cursor ?? selected!)
-    } else if (event.key === 'Escape') { setSelected(null); setPending(null) }
+    } else if (event.key === 'Escape') { setSelected(null); setPending(null); if (premove) onPremove?.(null) }
   }
 
   const check = game?.inCheck() ? tracked.find((piece) => piece.type === 'k' && piece.color === game.turn())?.square : undefined
@@ -240,6 +258,7 @@ export const Board = memo(function Board(props: Props) {
         </g>
       })}
       {lastMove && lastMove.map((square) => { const [x, y] = xy(square as Square); return <rect key={'l' + square} className="hl last" x={x} y={y} width="100" height="100" /> })}
+      {premove && [premove.from, premove.to].map((square) => { const [x, y] = xy(square); return <rect key={'p' + square} className="hl premove" x={x} y={y} width="100" height="100" /> })}
       {selected && (() => { const [x, y] = xy(selected); return <rect className="hl selected" x={x} y={y} width="100" height="100" /> })()}
       {check && (() => { const [x, y] = xy(check); return <circle className="hl check" cx={x + 50} cy={y + 50} r="56" /> })()}
       {marks.map((mark) => { const [x, y] = xy(mark.square); return <g key={'m' + mark.square + mark.kind} className={'mark ' + mark.kind}>
@@ -253,7 +272,7 @@ export const Board = memo(function Board(props: Props) {
       })}
       {drawn.circles.map((square) => { const [x, y] = xy(square); return <rect key={'c' + square} className="drawn-square" x={x} y={y} width="100" height="100" /> })}
       {!hidePieces && <g className={'pieces' + (animate ? ' animate' : '')}>
-        {tracked.map((piece) => {
+        {shown.map((piece) => {
           if (drag?.id === piece.id) return null
           const [x, y] = xy(piece.square)
           // The piece that just arrived gets a short lift-and-settle; its key changes per move so the animation replays.

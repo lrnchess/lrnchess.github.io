@@ -22,6 +22,9 @@
 - Fixed: on phones, tapping the board no longer flashes a highlight over the whole board.
 - Fixed: on phones, swiping on a board you cannot move on (like the famous game on Home) now scrolls the page instead of getting stuck.
 
+**Premoves**
+- In Play you can move while the computer is thinking. Drag or tap a piece to any square it could reach: both squares turn red and the piece already stands on its new square, even on top of one of your own pieces (useful when you expect it to be captured). When the computer has moved, your premove is played at once if it is legal; if not, it is cancelled and the piece goes back. Click anywhere on the board, right-click or press Escape to cancel. A pawn premoved to the last rank becomes a queen.
+
 **Training**
 - Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.
 - "Mate in N" now gives the real number of moves. Puzzles with a mate in 6 or more were all labelled "mate in 5".

@@ -14,6 +14,7 @@
 .board .coord text { font: 600 17px var(--font-ui); opacity: 0.85; pointer-events: none; }
 .board .hl.last { fill: rgba(232, 196, 92, 0.42); mix-blend-mode: multiply; }
 .board .hl.selected { fill: rgba(232, 196, 92, 0.55); mix-blend-mode: multiply; }
+.board .hl.premove { fill: rgba(200, 40, 30, 0.5); mix-blend-mode: multiply; }
 .board .hl.check { fill: rgba(230, 60, 40, 0.55); filter: blur(10px); }
 .board .target { fill: rgba(20, 16, 10, 0.28); pointer-events: none; }
 .board .target.capture { fill: none; stroke: rgba(20, 16, 10, 0.3); stroke-width: 9; }
