@@ -182,3 +182,15 @@ input[type='range']:focus-visible { outline: 3px solid var(--gold-strong); outli
 .mobile-top { display: none; }
 @media (max-width: 760px) { .mobile-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; } .mobile-top .brand { flex-direction: row; gap: 0.4em; padding: 0; min-height: 44px; font-size: 1.3rem; } .mobile-top .logo-mark { width: 1.5em; height: 1.5em; } }
 .medal-glyph { font-size: 1.6rem; color: var(--gold); line-height: 1; }
+
+/* Shared across pages (Play, onboarding, Train, Review, Analyze, feedback, Library): kept here so they never depend
+   on which page happened to load its stylesheet first. */
+.good-text { color: var(--good); } .bad-text { color: var(--bad); }
+.modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.mode { position: relative; display: grid; gap: 6px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; color: inherit; transition: border-color var(--fast), transform var(--fast) var(--ease); }
+.mode:hover { border-color: var(--gold-line); transform: translateY(-1px); }
+.mode[aria-pressed='true'] { border-color: var(--gold); background: var(--gold-soft); }
+.mode p { color: var(--muted); font-size: 0.9rem; }
+.mode .glyph { position: absolute; right: 14px; top: 10px; font-size: 1.8rem; color: var(--gold); opacity: 0.55; }
+.mode > svg { width: 26px; height: 26px; color: var(--gold); }
+.mode small { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }

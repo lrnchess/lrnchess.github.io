@@ -31,30 +31,30 @@
 .skill-cell .btn { justify-self: start; }
 
 /* Milestones: a pawn's march up a file, promoting on the goal square */
-.promotion { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); }
-.promotion li { display: grid; gap: 6px; align-content: start; padding: 0 12px 16px; text-align: center; }
-.promotion li:nth-child(odd) { background: rgba(0, 0, 0, 0.2); }
-.promotion li:nth-child(even) { background: color-mix(in srgb, var(--text) 5%, transparent); }
-[data-theme='ivory'] .promotion li:nth-child(odd) { background: rgba(60, 40, 20, 0.06); }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); }
+.ladder li { display: grid; gap: 6px; align-content: start; padding: 0 12px 16px; text-align: center; }
+.ladder li:nth-child(odd) { background: rgba(0, 0, 0, 0.2); }
+.ladder li:nth-child(even) { background: color-mix(in srgb, var(--text) 5%, transparent); }
+[data-theme='ivory'] .ladder li:nth-child(odd) { background: rgba(60, 40, 20, 0.06); }
 .promo-square { position: relative; display: grid; place-items: center; height: 84px; margin: 0 -12px 4px; text-decoration: none; color: var(--gold-strong); }
 .promo-square img { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45)); transition: transform 400ms var(--spring); }
 .promo-square:hover img { transform: translateY(-6px); }
 .promo-square .ghost { opacity: 0.35; filter: grayscale(0.4); }
-.promotion li.goal.reached .ghost { opacity: 1; filter: drop-shadow(0 0 14px var(--gold)); }
+.ladder li.goal.reached .ghost { opacity: 1; filter: drop-shadow(0 0 14px var(--gold)); }
 .promo-square .tick { font-size: 1.5rem; }
 .promo-square .rank-no { position: absolute; top: 6px; left: 8px; font: 0.72rem var(--font-display); color: var(--faint); }
-.promotion li.current { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--gold) 4%, transparent)); }
-.promotion li.current img { animation: pawn-step 2.6s var(--ease) infinite; }
+.ladder li.current { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--gold) 4%, transparent)); }
+.ladder li.current img { animation: pawn-step 2.6s var(--ease) infinite; }
 @keyframes pawn-step { 0%, 70%, 100% { transform: none; } 82% { transform: translateY(-8px); } }
-.promotion strong { font: 500 1rem var(--font-display); }
-.promotion small { color: var(--faint); font-size: 0.8rem; }
-.promotion li.reached strong { color: var(--muted); }
+.ladder strong { font: 500 1rem var(--font-display); }
+.ladder small { color: var(--faint); font-size: 0.8rem; }
+.ladder li.reached strong { color: var(--muted); }
 @media (max-width: 560px) {
-  .promotion { grid-template-columns: 1fr; }
-  .promotion li { grid-template-columns: 72px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; padding: 0 14px 0 0; }
+  .ladder { grid-template-columns: 1fr; }
+  .ladder li { grid-template-columns: 72px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; padding: 0 14px 0 0; }
   .promo-square { grid-row: span 2; height: 72px; margin: 0; }
-  .promotion strong { align-self: end; }
-  .promotion small { align-self: start; padding-bottom: 6px; }
+  .ladder strong { align-self: end; }
+  .ladder small { align-self: start; padding-bottom: 6px; }
 }
 .clock-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: center; } @media (max-width: 900px) { .clock-row { grid-template-columns: 1fr; } }
 

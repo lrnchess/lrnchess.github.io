@@ -15,14 +15,5 @@
 .result-panel { display: grid; gap: 10px; padding: 18px; border-radius: var(--radius); background: var(--gold-soft); border: 1px solid var(--gold-line); }
 .result-panel h2 { font-size: 2rem; }
 .play-setup { display: grid; gap: 30px; max-width: 1180px; margin: 0 auto; }
-.modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-.mode { position: relative; display: grid; gap: 6px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; color: inherit; transition: border-color var(--fast), transform var(--fast) var(--ease); }
-.mode:hover { border-color: var(--gold-line); transform: translateY(-2px); }
-.mode[aria-pressed='true'] { border-color: var(--gold); background: var(--gold-soft); }
-.mode p { color: var(--muted); font-size: 0.9rem; }
-.mode .glyph { position: absolute; right: 14px; top: 10px; font-size: 1.8rem; color: var(--gold); opacity: 0.55; }
 .setup-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; align-items: start; }
-.mode > svg { width: 26px; height: 26px; color: var(--gold); }
-.mode small { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
-.mode:hover { border-color: var(--gold-line); transform: translateY(-1px); }
 .briefing { display: grid; gap: 12px; }

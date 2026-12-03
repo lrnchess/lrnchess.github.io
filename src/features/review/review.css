@@ -13,5 +13,5 @@
 .move-btn.bad { color: var(--bad); }
 .moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .moments li { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.meter { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
-.meter span { display: block; height: 100%; background: var(--gold); transition: width var(--fast); }
+.review-meter { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.review-meter span { display: block; height: 100%; background: var(--gold); transition: width var(--fast); }

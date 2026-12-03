@@ -161,7 +161,7 @@ function GameReviewPage({ game }: { game: AnyGame }) {
           <div className="chips">{Object.entries(review.counts).filter(([, value]) => value).map(([key, value]) => <span key={key} className="tag">{labels[key as keyof typeof labels]?.name ?? key} {value}</span>)}</div>
         </div> : <div className="stack">
           <p className="muted">Stockfish has not reviewed this game yet. It runs on your device and takes about a second per move.</p>
-          {progress ? <div role="status" aria-live="polite"><div className="meter"><span style={{ width: Math.round(progress[0] / progress[1] * 100) + '%' }} /></div><small className="faint">Analysing position {progress[0]} of {progress[1]}</small></div>
+          {progress ? <div role="status" aria-live="polite"><div className="review-meter"><span style={{ width: Math.round(progress[0] / progress[1] * 100) + '%' }} /></div><small className="faint">Analysing position {progress[0]} of {progress[1]}</small></div>
             : <button className="btn primary" onClick={() => void run()}><Icon name="analyze" />Review with Stockfish</button>}
           {error && <p className="bad-text">{error}</p>}
         </div>}

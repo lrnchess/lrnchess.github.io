@@ -155,7 +155,7 @@ function Milestones({ profile, prefs }: { profile: ReturnType<typeof useProfile>
   return <section className="panel pad stack" aria-labelledby="milestones-title">
     <div className="row"><h2 id="milestones-title" className="section-title">Milestones toward {ambitionText[prefs.goals.ambition]}</h2><span className="spacer" />
       <Link to={routes.settings + '?section=goals'} className="btn small quiet">Edit goals</Link></div>
-    <ol className="promotion">{squares.map((item, index) => {
+    <ol className="ladder">{squares.map((item, index) => {
       const isGoal = item === goal || index === squares.length - 1
       return <li key={item.id} className={(item.reached ? 'reached' : '') + (item === current ? ' current' : '') + (isGoal ? ' goal' : '')}>
         <Link to={href(item)} className="promo-square" aria-label={item.title + (item.reached ? ', reached' : item === current ? ', next' : '')}>

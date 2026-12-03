@@ -14,6 +14,8 @@
 
 **Training**
 - Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.
+- "Mate in N" now gives the real number of moves. Puzzles with a mate in 6 or more were all labelled "mate in 5".
+- Puzzles you have already seen in a lesson no longer come back as "fresh" in rated puzzles, and ones you missed in a lesson now come back in Repetition.
 - Puzzle attempts made before this fix are no longer counted in your ratings and statistics, because those puzzles could not measure anything. They stay in your saved history and backups, and Progress says how many were set aside.
 
 **Board**
@@ -23,6 +25,7 @@
 - While a piece is picked up, arrows fade so the legal-move dots underneath stay visible.
 - Right-clicking a square now colours the whole square red instead of drawing a ring. Right-click it again to clear it.
 - Fixed the Progress page after visiting a board: the milestones list could collapse into a narrow strip running underneath the cards below it.
+- Fixed other places where a page looked different depending on which pages you had opened before: the search box (Ctrl K) after visiting Analyze, the progress bars on Home and Review, green and red result text on the welcome screens, in Library and in the feedback form, and the choice cards on the welcome screens.
 
 **Feedback**
 - Reports are sent only by private email (Web3Forms). The "Open as a GitHub issue" option and the screenshot option are removed.

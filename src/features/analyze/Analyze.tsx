@@ -214,7 +214,7 @@ function Editor({ initial, onDone }: { initial: string; onDone: (fen: string | n
     <div className="stage">
       <div className="stage-board"><Board fen={candidate} onSquareClick={click} label="Position editor. Choose a piece, then click squares to place or remove it." /></div>
       <aside className="stage-side">
-        <div className="palette" role="radiogroup" aria-label="Piece to place">
+        <div className="piece-palette" role="radiogroup" aria-label="Piece to place">
           {palette.map((item) => <button key={item.color + item.type} role="radio" aria-checked={tool !== 'erase' && tool.color === item.color && tool.type === item.type} className="palette-piece"
             aria-label={(item.color === 'w' ? 'White ' : 'Black ') + pieceNames[item.type]} onClick={() => setTool(item)}>
             <img src={pieceSrc(prefs.look.pieces, item.color + item.type.toUpperCase())} alt="" width="40" height="40" /></button>)}
