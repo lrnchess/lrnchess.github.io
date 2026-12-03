@@ -6,6 +6,7 @@ import { usePrefs } from '../data/store.ts'
 import { arrowPath } from './arrows.ts'
 import { boardTexture } from './boardTexture.ts'
 import type { Material } from './boardTexture.ts'
+import { castleOntoRook } from './rules.ts'
 import { boardTheme, pieceSrc } from './themes.ts'
 import './board.css'
 
@@ -116,8 +117,10 @@ export const Board = memo(function Board(props: Props) {
   const pieceAt = (square: Square) => tracked.find((piece) => piece.square === square)
 
   function attempt(from: Square, to: Square) {
-    const options = legal.filter((move) => move.from === from && move.to === to)
+    const castle = castleOntoRook(legal, from, to)
+    const options = castle ? [castle] : legal.filter((move) => move.from === from && move.to === to)
     if (!options.length) return false
+    to = options[0].to
     if (options.length > 1 && options[0].promotion) { setPending({ from, to }); return true }
     finish({ from, to, promotion: options[0].promotion as Promotion | undefined })
     return true
@@ -212,7 +215,7 @@ export const Board = memo(function Board(props: Props) {
   const allArrows = [...arrows, ...drawn.arrows]
   const animate = look.animation !== 'off'
   const colorblind = look.colorblind
-  return <div className={'board' + (colorblind ? ' colorblind' : '')} style={{ ['--light' as string]: theme.light, ['--dark' as string]: theme.dark }}>
+  return <div className={'board' + (colorblind ? ' colorblind' : '') + (selected ? ' selecting' : '')} style={{ ['--light' as string]: theme.light, ['--dark' as string]: theme.dark }}>
     <svg ref={svg} viewBox="0 0 800 800" role="application" aria-roledescription="chessboard" aria-label={label + '. Use arrow keys to move between squares and Enter to select or move.'}
       tabIndex={0} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => { press.current = null; setDrag(null) }}
       onContextMenu={(event) => event.preventDefault()} onKeyDown={onKeyDown} onBlur={() => setCursor(null)}>
@@ -282,7 +285,7 @@ function ArrowShape({ arrow, xy }: { arrow: Arrow; xy: (square: Square) => numbe
   const df = Math.abs(arrow.from.charCodeAt(0) - arrow.to.charCodeAt(0)), dr = Math.abs(Number(arrow.from[1]) - Number(arrow.to[1]))
   const { shaft, head } = arrowPath(from, to, (df === 1 && dr === 2) || (df === 2 && dr === 1))
   return <g className={'arrow ' + (arrow.color ?? 'gold')}>
-    <path d={shaft} fill="none" strokeWidth="14" strokeLinecap="butt" strokeLinejoin="round" />
-    <path d={head} stroke="none" />
+    <path d={shaft} fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="butt" strokeLinejoin="round" />
+    <path d={head} fill="currentColor" stroke="none" />
   </g>
 }

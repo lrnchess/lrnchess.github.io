@@ -12,6 +12,11 @@
 - One size and spacing for every item. The current page gets a gold ring.
 - On phones, Home sits in the middle of the tab bar: Play, Train, Home, Learn, Progress.
 
+**Board**
+- Knight arrows draw cleanly again: the bent shaft was being filled in as a wide wedge.
+- Castling is easier on phones: tap or drag your king onto its own rook to castle, as well as onto the castling square.
+- While a piece is picked up, arrows fade so the legal-move dots underneath stay visible.
+
 **Feedback**
 - Reports are sent only by private email (Web3Forms). The "Open as a GitHub issue" option and the screenshot option are removed.
 - Clearer states: a spinner while sending, a thank-you only after delivery is confirmed, and a plain message if it fails or you are offline. Your report stays in the form so you can try again.

@@ -81,3 +81,9 @@ export function historyRows(history: Move[]) {
   }
   return rows
 }
+
+/** Dropping or tapping the king onto its own rook means castling on that side, as on most chess sites. */
+export function castleOntoRook(moves: Move[], from: Square, to: Square) {
+  return moves.find((move) => move.from === from && move.piece === 'k' && to[1] === from[1]
+    && (move.flags.includes('k') && to[0] === 'h' || move.flags.includes('q') && to[0] === 'a'))
+}
