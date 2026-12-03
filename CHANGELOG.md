@@ -19,6 +19,7 @@
 - Being checkmated: the room darkens, a dark red bolt strikes your king with soft thunder, cracks spread across the board and slowly fade, and your king tips over. It never uses a white flash.
 - All the sounds are made in the browser, so there is nothing to license. The Celebration setting (full, calm or off) and reduced motion are respected: calm shows the marks and the card without movement.
 - Fixed: the computer's "thinking" dots no longer keep spinning after the game is over.
+- Fixed: on phones, tapping the board no longer flashes a highlight over the whole board.
 
 **Training**
 - Fixed puzzles in daily training, lessons and skill checks: they started one move too late, with the answer already played and the wrong side to move (sometimes a position that was already checkmate). Puzzles now start where they should, with you to move.
