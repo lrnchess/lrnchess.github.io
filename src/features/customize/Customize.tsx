@@ -103,7 +103,7 @@ export function Customize({ sections = ['presets', 'board', 'site', 'sound', 'ac
       {sections.includes('accessibility') && <section><h3>Comfort and access</h3>
         <div className="field"><span>Text size</span><Segmented label="Text size" value={look.textSize} onChange={(textSize) => setLook({ textSize })} options={[{ value: 1, label: 'Normal' }, { value: 1.1, label: 'Large' }, { value: 1.2, label: 'Larger' }]} /></div>
         <Toggle label="Colour-blind friendly marks" hint="Blue and orange instead of green and red, with ✓ and ✗ symbols." checked={look.colorblind} onChange={(colorblind) => setLook({ colorblind })} />
-        <Toggle label="Performance mode" hint="Turns off background effects for slower devices." checked={look.performance} onChange={(performance) => setLook({ performance })} />
+        <Toggle label="Performance mode" hint="Turns off background effects and endless animations for slower devices. On by default for new visitors on devices with few processor cores or little memory." checked={look.performance} onChange={(performance) => setLook({ performance })} />
       </section>}
     </div>
   </div>

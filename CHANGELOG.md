@@ -63,6 +63,12 @@
 - New plumage colours: eleven presets (the original five plus Walnut, Ebony, Claret, Royal, Teal and Lavender), any custom colour, and a reset to Gold. Shading, belly and face colours are worked out automatically, so the owl stays readable in any colour. The eyes stay closed.
 - A tidier coach panel: the preview owl stands on a small board, with appearance and teaching style in separate groups.
 
+**Speed on slower devices**
+- The gold shimmer on the logo and page titles plays twice and then stops, instead of repainting the text on every frame forever.
+- Performance mode now also stops the owl's idle movement, the title shimmer and the other endless loops, and drops the blur behind the navigation bar. With it on, nothing on Home keeps animating.
+- New visitors on devices with four processor cores or fewer, or very little memory, start with performance mode on. It can be switched off in Customize. Existing settings are not changed.
+- Removed unused code.
+
 Saves from earlier versions load normally. Your progress, ratings, preferences and coach are kept.
 
 ## Beta 0.1.2 (2026-12-03)

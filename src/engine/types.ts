@@ -1,7 +1,6 @@
 export const DEFAULT_DEPTH = 12
 /** Beginner-facing analysis strengths; exact depths stay available under Advanced. */
 export const ANALYSIS_PRESETS = [{ label: 'Quick', depth: 10 }, { label: 'Balanced', depth: 12 }, { label: 'Detailed', depth: 16 }] as const
-export const DEPTH_CHOICES = [8, 10, 12, 14, 16, 18]
 export const MAX_DEPTH = 20
 export const MULTI_PV = 3
 // Analysis offers up to 5 lines; weaker Training Partner levels sample from a wider candidate list.

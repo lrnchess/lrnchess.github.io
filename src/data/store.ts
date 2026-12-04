@@ -157,7 +157,6 @@ export function setPrefs(update: (current: Prefs) => Prefs) {
   if (!storageLocked()) try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)) } catch { /* quota or private mode */ }
   prefListeners.forEach((listener) => listener())
 }
-export const getPrefs = () => prefs
 export const usePrefs = () => useSyncExternalStore((listener) => { prefListeners.add(listener); return () => prefListeners.delete(listener) }, () => prefs)
 
 // Another tab changed preferences: pick them up so two tabs never overwrite each other with stale copies.

@@ -98,6 +98,3 @@ export function summarize(evidence: Evidence[], prior: number, minSamples: numbe
   }
 }
 
-export const statusLabel: Record<RatingStatus, string> = {
-  unassessed: 'Not assessed', provisional: 'Provisional', established: 'Established',
-}

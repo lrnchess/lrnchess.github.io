@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { adaptiveOffset, chooseMethod, dailyPlan, pickPuzzle, recommend, struggling, wilson } from '../src/core/adaptive.ts'
+import { adaptiveOffset, chooseMethod, dailyPlan, pickPuzzle, recommend, wilson } from '../src/core/adaptive.ts'
 import type { Puzzle } from '../src/core/adaptive.ts'
 import { coachPolicy, say } from '../src/core/coach.ts'
 import type { AttemptEvent, GameEvent, LearningEvent } from '../src/core/events.ts'
@@ -67,14 +67,12 @@ test('daily plan follows the order and fits the time available', () => {
   assert.ok(dailyPlan(buildProfile([], T0), defaultPrefs, concepts, T0, 30).some((task) => task.kind === 'applied'))
 })
 
-test('adaptive difficulty moves gradually and struggle is detected', () => {
+test('adaptive difficulty moves gradually', () => {
   const wins = Array.from({ length: 8 }, (_, i) => attempt(i, { success: true }))
   const losses = Array.from({ length: 8 }, (_, i) => attempt(i, { success: false }))
   assert.ok(adaptiveOffset(wins) > 0 && adaptiveOffset(wins) <= 100)
   assert.ok(adaptiveOffset(losses) < 0 && adaptiveOffset(losses) >= -150)
   assert.equal(adaptiveOffset(wins.slice(0, 2)), 0, 'no change on tiny samples')
-  assert.equal(struggling(losses.map((a) => ({ ...a, concept: 'pins' })), 'pins'), true)
-  assert.equal(struggling(wins.map((a) => ({ ...a, concept: 'pins' })), 'pins'), false)
 })
 
 test('puzzle picking honours theme, rating window and never repeats seen items', () => {

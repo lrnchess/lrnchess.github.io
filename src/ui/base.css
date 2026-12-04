@@ -79,3 +79,6 @@ p { margin: 0; }
 /* Phones flash a grey box over anything tapped and select text on a long press; the navigation gives its own feedback. */
 a, button, label, summary { -webkit-tap-highlight-color: transparent; }
 .rail, .mobile-top .rail-head { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Performance mode: no blur behind the navigation and no endless decorative loops (each one repaints every frame on weak devices). */
+[data-performance='true'] .rail, [data-performance='true'] .sheet-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-performance='true'] :is(.page-title em, .display em, .owl .body, .coach .owl-wrap, .journey .route path, .rail-live .dot, .ladder li.current img, .mb-sq.next) { animation: none; }

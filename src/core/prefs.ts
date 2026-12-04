@@ -68,12 +68,15 @@ export const defaultCoach: CoachPrefs = {
   explanation: 'balanced', feedback: 'balanced', assistance: 'standard',
 }
 
+/** Few cores or little memory: start new visitors in performance mode. Saved choices are never changed. */
+const weakDevice = typeof navigator !== 'undefined' && ((navigator.hardwareConcurrency || 8) <= 4 || ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 2)
+
 export const defaultPrefs: Prefs = {
   version: 1, name: '', language: 'en',
   onboarding: { done: false, step: 0, tutorialDone: false },
   coach: defaultCoach,
   look: { theme: 'obsidian', wallpaper: 'atelier', background: '', board: 'atelier', material: 'flat', pieces: 'classic', coordinates: true, legalDots: true,
-    animation: 'system', pageTransition: true, celebration: 'cinematic', textSize: 1, performance: false, colorblind: false },
+    animation: 'system', pageTransition: true, celebration: 'cinematic', textSize: 1, performance: weakDevice, colorblind: false },
   sound: { pack: 'classic', volume: 0.6, muted: [], lessons: true, celebration: 0.8 },
   goals: { ambition: 'potential', focus: [], minutes: 15 },
   nav: { hidden: [] },
@@ -119,7 +122,7 @@ export function decodePrefs(raw: unknown): Prefs {
       animation: pick(l.animation, ['system', 'full', 'reduced', 'off'] as const, d.look.animation), pageTransition: bool(l.pageTransition, true),
       celebration: pick(l.celebration, ['cinematic', 'calm', 'off'] as const, 'cinematic'),
       textSize: pick(l.textSize as never, [1, 1.1, 1.2] as never[], 1 as never),
-      performance: bool(l.performance, false), colorblind: bool(l.colorblind, false),
+      performance: bool(l.performance, d.look.performance), colorblind: bool(l.colorblind, false),
     },
     sound: { pack: pick(s.pack, soundPacks, d.sound.pack), volume: numberIn(s.volume, 0, 1, d.sound.volume),
       muted: Array.isArray(s.muted) ? s.muted.filter((item): item is string => typeof item === 'string').slice(0, 20) : [],

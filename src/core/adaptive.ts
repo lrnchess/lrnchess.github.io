@@ -122,12 +122,6 @@ export function adaptiveOffset(attempts: AttemptEvent[]) {
   return rate >= 0.8 ? 75 : rate >= 0.65 ? 30 : rate <= 0.3 ? -125 : rate <= 0.45 ? -50 : 0
 }
 
-/** True when the player failed the last three attempts on a concept: offer something easier or a different method. */
-export function struggling(attempts: AttemptEvent[], concept?: string) {
-  const recent = attempts.filter((attempt) => !concept || attempt.concept === concept).sort((a, b) => b.at - a.at).slice(0, 3)
-  return recent.length === 3 && recent.every((attempt) => !attempt.success || attempt.revealed)
-}
-
 export interface PuzzleQuery { themes?: string[]; target: number; spread?: number; exclude?: Set<string>; seed?: number; avoidThemes?: string[] }
 
 /**

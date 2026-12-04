@@ -24,7 +24,7 @@
 
 /* Type: engraved headlines with a slow gold sheen; kickers ruled like a scoresheet ---------------------------- */
 .page-title { font-weight: 400; letter-spacing: -0.02em; }
-.page-title em, .display em { background: linear-gradient(100deg, var(--gold) 30%, var(--gold-strong) 50%, var(--gold) 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; padding-right: 0.06em; }
+.page-title em, .display em { background: linear-gradient(100deg, var(--gold) 30%, var(--gold-strong) 50%, var(--gold) 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out 2; padding-right: 0.06em; }
 @keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 .kicker { display: flex; align-items: center; gap: 12px; letter-spacing: 0.02em; }
 .kicker::before { content: ''; width: 30px; height: 1px; background: var(--gold); flex: none; }

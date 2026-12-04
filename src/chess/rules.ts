@@ -2,25 +2,9 @@ import { Chess } from 'chess.js'
 import type { Move, Square } from 'chess.js'
 
 export type Promotion = 'q' | 'r' | 'b' | 'n'
-export const promotions: { piece: Promotion; label: string }[] = [
-  { piece: 'q', label: 'Queen' },
-  { piece: 'r', label: 'Rook' },
-  { piece: 'b', label: 'Bishop' },
-  { piece: 'n', label: 'Knight' },
-]
-
 export function movesFrom(game: Chess, from: Square) {
   if (game.isGameOver()) return []
   return game.moves({ square: from, verbose: true })
-}
-
-export function moveOptions(game: Chess, from: Square, to: Square) {
-  return movesFrom(game, from).filter((move) => move.to === to)
-}
-
-export function playMove(game: Chess, from: Square, to: Square, promotion?: Promotion) {
-  const candidate = moveOptions(game, from, to).find((move) => move.promotion === promotion)
-  return candidate ? game.move({ from, to, promotion }) : null
 }
 
 export function loadPosition(fen: string): Chess {
@@ -65,21 +49,6 @@ export function loadPosition(fen: string): Chess {
   }
 
   return game
-}
-
-export function historyRows(history: Move[]) {
-  const rows: { number: number; w?: string; b?: string }[] = []
-  if (!history.length) return rows
-
-  let moveNumber = Number(history[0].before.split(' ')[5])
-  for (const move of history) {
-    const previous = rows.at(-1)
-    const row = previous?.number === moveNumber ? previous : { number: moveNumber }
-    if (row !== previous) rows.push(row)
-    row[move.color] = move.san
-    if (move.color === 'b') moveNumber += 1
-  }
-  return rows
 }
 
 /** Dropping or tapping the king onto its own rook means castling on that side, as on most chess sites. */
