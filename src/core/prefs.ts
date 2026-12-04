@@ -61,6 +61,8 @@ export interface Prefs {
   nav: { hidden: NavItem[] }
   /** Player edits to the coach-built learning path. */
   path: { pinned: string[]; removed: string[] }
+  /** Best stars (1–3) in each "Meet the pieces" mini game, keyed by piece and game: r0, r1, b0 … p1. */
+  pieceGames: Record<string, number>
 }
 
 export const defaultCoach: CoachPrefs = {
@@ -81,6 +83,7 @@ export const defaultPrefs: Prefs = {
   goals: { ambition: 'potential', focus: [], minutes: 15 },
   nav: { hidden: [] },
   path: { pinned: [], removed: [] },
+  pieceGames: {},
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -136,5 +139,6 @@ export function decodePrefs(raw: unknown): Prefs {
     },
     nav: { hidden: Array.isArray(n.hidden) ? n.hidden.filter((item): item is NavItem => (navItems as readonly unknown[]).includes(item) && item !== 'home') : [] },
     path: { pinned: ids(p.pinned), removed: ids(p.removed) },
+    pieceGames: isObject(raw.pieceGames) ? Object.fromEntries(Object.entries(raw.pieceGames).filter(([key, value]) => /^[rbqknp][01]$/.test(key) && [1, 2, 3].includes(value as number))) as Record<string, number> : {},
   }
 }

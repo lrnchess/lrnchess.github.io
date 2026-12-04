@@ -2,6 +2,13 @@
 
 ## Beta 0.1.3 (2026-12-03)
 
+**Meet the pieces**
+- New players learn how each piece moves through mini games: a short intro, then two games per piece against black pawns, from the rook to the pawn.
+- The second game of each piece adds a guard piece. Nothing marks which squares are guarded: you work it out, and a move onto one is refused with the piece that would capture you named.
+- Stars for the fewest moves (worked out by search, not guessed). Your best stars are saved with your preferences and included in backups.
+- Moves are written in chess notation as you play, and captured pawns tip over and land in a tray.
+- It is the "I'm new to chess" path in the welcome tour, and the Learn stage of "How the pieces move".
+
 **Page transition**
 - A new chessboard transition: a fully opaque board lays itself down column by column from left to right, then collapses from right to left like a falling bridge, each square tipping and dropping away to show the new page. It takes about nine tenths of a second.
 - The new page is swapped in only while the board fully covers the screen, so nothing flickers. If you click twice quickly, the last click wins. Back and forward stay instant.

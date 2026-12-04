@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { ImportedGameEvent, PlacementEvent } from '../../core/events.ts'
 import { GAMES_MIN } from '../../core/skills.ts'
@@ -14,9 +14,11 @@ import { CoachEditor, GoalsEditor } from '../settings/editors.tsx'
 import { Game, START } from '../play/Game.tsx'
 import type { GameSetup } from '../play/Game.tsx'
 import { ExerciseRunner } from '../train/ExerciseRunner.tsx'
-import { coordinateExercise, pieceMoveExercise, bestCaptureExercise } from '../train/exercises.ts'
+import { coordinateExercise, bestCaptureExercise } from '../train/exercises.ts'
 import '../learn/learn.css'
 import './onboarding.css'
+
+const MeetPieces = lazy(() => import('../learn/MeetPieces.tsx'))
 
 const STEPS = ['Welcome', 'Your coach', 'Look and sound', 'Your goals', 'Placement', 'Tutorial', 'Ready'] as const
 const setStep = (step: number) => setPrefs((p) => ({ ...p, onboarding: { ...p.onboarding, step } }))
@@ -205,22 +207,24 @@ function Tutorial({ nav }: { nav: (extra?: ReactNode, canContinue?: boolean) => 
   const [experienced, setExperienced] = useState<boolean | undefined>(prefs.onboarding.experienced)
   const [index, setIndex] = useState(0)
   const seed = useMemo(() => Math.floor(Math.random() * 1e6), [])
-  const steps = experienced
-    ? [{ text: 'Find the best capture. Ask me for a hint if you want one: hints come in steps, from an idea to the full answer.', make: () => bestCaptureExercise(seed) },
-      { text: 'Click the square I name. Board vision is a skill you can train here.', make: () => coordinateExercise(seed, 'w') }]
-    : [{ text: 'Move a piece: click it, then click a highlighted square. You can also drag it.', make: () => pieceMoveExercise(seed) },
-      { text: 'Squares have names, like e4: the letter is the column, the number is the row. Click the square I name.', make: () => coordinateExercise(seed + 1, 'w') },
-      { text: 'Capturing means moving onto an enemy piece. Find the capture that wins the most.', make: () => bestCaptureExercise(seed + 2) }]
-  const exercise = useMemo(() => experienced === undefined ? null : steps[Math.min(index, steps.length - 1)].make(), [experienced, index]) // eslint-disable-line react-hooks/exhaustive-deps
+  const steps = [{ text: 'Find the best capture. Ask me for a hint if you want one: hints come in steps, from an idea to the full answer.', make: () => bestCaptureExercise(seed) },
+    { text: 'Click the square I name. Board vision is a skill you can train here.', make: () => coordinateExercise(seed, 'w') }]
+  const exercise = useMemo(() => !experienced ? null : steps[Math.min(index, steps.length - 1)].make(), [experienced, index]) // eslint-disable-line react-hooks/exhaustive-deps
   const complete = () => setPrefs((p) => ({ ...p, onboarding: { ...p.onboarding, tutorialDone: true, step: 6 } }))
   if (experienced === undefined) return <section className="onboard-step">
     <h1 className="page-title">A quick <em>tour</em>.</h1>
     <p className="lead">Learn how lrnchess works by doing it.</p>
     <div className="modes">
-      <button className="mode panel" onClick={() => { setExperienced(false); setPrefs((p) => ({ ...p, onboarding: { ...p.onboarding, experienced: false } })) }}><Icon name="learn" /><strong>I’m new to chess</strong><small>How pieces move, square names and captures.</small></button>
+      <button className="mode panel" onClick={() => { setExperienced(false); setPrefs((p) => ({ ...p, onboarding: { ...p.onboarding, experienced: false } })) }}><Icon name="learn" /><strong>I’m new to chess</strong><small>Meet each piece in short mini games.</small></button>
       <button className="mode panel" onClick={() => { setExperienced(true); setPrefs((p) => ({ ...p, onboarding: { ...p.onboarding, experienced: true } })) }}><Icon name="bolt" /><strong>I already play</strong><small>Hints, exercises and the coach, in two minutes.</small></button>
     </div>
     {nav(undefined, false)}
+  </section>
+  // New players meet each piece through mini games instead of the exercises.
+  if (!experienced) return <section className="onboard-step">
+    <div className="row"><h1 className="page-title" style={{ fontSize: '2rem' }}>Meet the <em>pieces</em></h1><span className="spacer" /><button className="btn quiet" onClick={complete}>Skip tutorial</button></div>
+    <Suspense fallback={null}><MeetPieces onDone={complete} doneLabel="Finish tutorial" /></Suspense>
+    <div className="onboard-nav"><button className="btn quiet" onClick={() => setExperienced(undefined)}><Icon name="back" />Back</button></div>
   </section>
   const last = index >= steps.length - 1
   return <section className="onboard-step">

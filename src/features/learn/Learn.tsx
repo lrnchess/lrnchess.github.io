@@ -20,6 +20,7 @@ import { recordStage } from './stages.ts'
 import './learn.css'
 
 const ConceptLesson = lazy(() => import('./ConceptLesson.tsx'))
+const MeetPieces = lazy(() => import('./MeetPieces.tsx'))
 
 /** A concept's own rating, from clean first attempts on its themes. Hidden until there is enough evidence. */
 export function conceptRating(profile: Profile, concept: Concept) {
@@ -180,7 +181,12 @@ function ConceptPage({ concept }: { concept: Concept }) {
   const transfer = Object.entries(motifConcept).filter(([, id]) => id === concept.id).map(([motif]) => motifs.get(motif)).find(Boolean)
   const related = concepts.filter((item) => item.prereqs.includes(concept.id) || concept.prereqs.includes(item.id))
 
-  if (running === 'learn') return <Suspense fallback={null}><ConceptLesson concept={concept} onDone={() => { recordStage(concept.id, 'learn'); setRunning(null); setLast('Lesson complete. Guided practice is next.') }} /></Suspense>
+  const lessonDone = () => { recordStage(concept.id, 'learn'); setRunning(null); setLast('Lesson complete. Guided practice is next.') }
+  if (running === 'learn' && concept.id === 'piece-moves') return <section className="stage">
+    <div className="row"><button className="btn quiet" onClick={() => setRunning(null)}><Icon name="back" />{concept.title}</button></div>
+    <Suspense fallback={null}><MeetPieces onDone={lessonDone} /></Suspense>
+  </section>
+  if (running === 'learn') return <Suspense fallback={null}><ConceptLesson concept={concept} onDone={lessonDone} /></Suspense>
   if (running && running !== 'transfer') {
     const family = conceptFamily(concept.id, running as 'guided')!
     return <Session family={family} title={<div className="stack" style={{ ['--gap' as string]: '4px' }}><span className="tag gold" style={{ justifySelf: 'start' }}>{cycle.find((c) => c.stage === running)!.title}</span><h1 className="section-title">{concept.title}</h1></div>}
