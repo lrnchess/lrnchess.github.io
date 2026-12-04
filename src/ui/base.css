@@ -76,3 +76,6 @@ p { margin: 0; }
 [data-wallpaper='diagonals'] .ambient::before { background: repeating-linear-gradient(45deg, var(--rule) 0 1px, transparent 1px 44px), repeating-linear-gradient(-45deg, var(--rule) 0 1px, transparent 1px 44px); }
 [data-wallpaper='squares'] .ambient::before { background: repeating-conic-gradient(var(--floor-line) 0 25%, transparent 0 50%) 0 0 / 176px 176px; }
 [data-wallpaper='scoresheet'] .ambient::before { background: linear-gradient(to right, transparent 9vw, color-mix(in srgb, var(--gold) 26%, transparent) 9vw calc(9vw + 1px), transparent calc(9vw + 1px)), repeating-linear-gradient(to bottom, transparent 0 41px, var(--rule) 41px 42px); }
+/* Phones flash a grey box over anything tapped and select text on a long press; the navigation gives its own feedback. */
+a, button, label, summary { -webkit-tap-highlight-color: transparent; }
+.rail, .mobile-top .rail-head { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

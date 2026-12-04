@@ -194,3 +194,16 @@ input[type='range']:focus-visible { outline: 3px solid var(--gold-strong); outli
 .mode .glyph { position: absolute; right: 14px; top: 10px; font-size: 1.8rem; color: var(--gold); opacity: 0.55; }
 .mode > svg { width: 26px; height: 26px; color: var(--gold); }
 .mode small { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+
+/* Phone "More" tab: the destinations that do not fit in the tab bar. Hidden on wider screens, where the rail shows everything. */
+.more-tab, .more-backdrop, .more-menu { display: none; }
+@media (max-width: 760px) {
+  .more-tab { display: flex; order: 3; border: 0; background: none; font: inherit; cursor: pointer; }
+  .more-tab .nav-square svg { width: 18px; height: 18px; color: var(--gold); }
+  .more-tab[aria-expanded='true'] { color: var(--text); background: var(--surface-2); }
+  .more-backdrop { display: block; position: fixed; inset: 0; z-index: 19; border: 0; background: rgba(0, 0, 0, 0.35); }
+  .more-menu { display: grid; gap: 4px; position: fixed; z-index: 21; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); min-width: 210px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); animation: sheet-in var(--mid) var(--spring) both; }
+  .more-link { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; text-decoration: none; text-align: left; cursor: pointer; }
+  .more-link:hover, .more-link[aria-current='page'] { background: var(--gold-soft); color: var(--gold-strong); }
+  .more-link .nav-square svg { width: 18px; height: 18px; color: var(--gold); }
+}

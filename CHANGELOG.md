@@ -11,6 +11,8 @@
 - Rank numbers are gone. Each page keeps its chess piece, now set on a small board square: white pieces on dark squares, black pieces on light ones, so Analyze and Library are clearly visible on every theme.
 - One size and spacing for every item. The current page gets a gold ring.
 - On phones, Home sits in the middle of the tab bar: Play, Train, Home, Learn, Progress.
+- On phones, a new More tab at the end of the tab bar opens Review, Analyze, Library and Search, which had no button on phones before.
+- On phones, tapping the logo or a tab no longer flashes a highlight or selects its text.
 
 **Game endings**
 - Checkmate and stalemate in Play now end with an effect that also teaches. The mating line is drawn, each square the king could flee to is crossed off, and its own pieces that blocked it are boxed. The result card reads like a scoresheet: 1–0, ½–½ or 0–1, the final move, and the pattern's name when it is certain (back-rank or smothered mate).

@@ -40,7 +40,7 @@ const nav: { id: NavItem; label: string; to: string }[] = [
 ]
 // The rail groups destinations: practise first, then study your own play.
 const practice = new Set<NavItem>(['home', 'play', 'train', 'learn'])
-// The phone tab bar keeps five destinations; the rest stay reachable from Home and the "More" menu in Settings.
+// The phone tab bar keeps five destinations; the rest open from its "More" tab.
 const phoneNav = new Set<NavItem>(['home', 'play', 'train', 'learn', 'progress'])
 
 const pages: { prefix: string; page: ComponentType }[] = [
@@ -120,6 +120,7 @@ export default function App() {
   const profile = useProfile()
   const t = useT()
   const [sheet, setSheet] = useState<'customize' | 'feedback' | 'palette' | null>(null)
+  const [more, setMore] = useState(false)
   const live = useLearningNow()
   const close = () => setSheet(null)
   useEffect(() => {
@@ -141,6 +142,14 @@ export default function App() {
   const onboarding = path === routes.welcome
   const visible = nav.filter((item) => !prefs.nav.hidden.includes(item.id))
   const page = match?.prefix ?? '/'
+  const hidden = visible.filter((item) => !phoneNav.has(item.id))
+  useEffect(() => setMore(false), [path])
+  useEffect(() => {
+    if (!more) return
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMore(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [more])
   useScrollReveal(ready && decorativeMotion(prefs.look.animation) && !prefs.look.performance, page)
 
   return <>
@@ -157,6 +166,9 @@ export default function App() {
             {item.id === 'train' && due > 0 && <span className="count" aria-label={due + ' reviews due'}>{due}</span>}
           </Link></Fragment>
         })}
+        <button type="button" className="nav-item more-tab" aria-expanded={more} aria-controls="more-menu" aria-current={hidden.some((item) => path.startsWith(item.to)) ? 'page' : undefined} onClick={() => setMore(!more)}>
+          <span className="nav-square dark" aria-hidden="true"><Icon name="plus" /></span><span>{t('More')}</span>
+        </button>
         <div className="bottom">
           {live !== null && <p className="rail-live" role="status" aria-label={live + (live === 1 ? ' person' : ' people') + ' learning on lrnchess now'}><span className="dot" aria-hidden="true" /><span className="num">{live}</span><small>learning now</small></p>}
           <button type="button" className="nav-item tool feedback-item" onClick={() => setSheet('feedback')}><Icon name="feedback" /><span>{t('Send feedback')}</span></button>
@@ -165,6 +177,15 @@ export default function App() {
           <Link to={routes.settings} className="nav-item tool" aria-current={path.startsWith(routes.settings) ? 'page' : undefined}><Icon name="settings" /><span>{t('Settings')}</span></Link>
         </div>
       </nav>}
+      {more && <>
+        <button type="button" className="more-backdrop" aria-label={t('Close menu')} onClick={() => setMore(false)} />
+        <div id="more-menu" className="more-menu" role="menu">
+          {hidden.map((item) => <Link key={item.id} to={item.to} role="menuitem" className="more-link" aria-current={path.startsWith(item.to) ? 'page' : undefined}>
+            <span className={'nav-square ' + (navPiece[item.id][0] === 'w' ? 'dark' : 'light')}><img className="nav-piece" src={pieceSrc(prefs.look.pieces, navPiece[item.id])} alt="" width="28" height="28" /></span>{t(item.label)}
+          </Link>)}
+          <button type="button" role="menuitem" className="more-link" onClick={() => { setMore(false); setSheet('palette') }}><span className="nav-square dark"><Icon name="search" /></span>{t('Search')}</button>
+        </div>
+      </>}
       <main id="main" className="main" tabIndex={-1}>
         {!onboarding && <div className="mobile-top">
           <div className="rail-head"><Link to={routes.home} className="brand" aria-label="lrnchess home"><Logo /></Link><button type="button" className="beta" onClick={() => setSheet('feedback')} aria-label="lrnchess is in beta. Send feedback">Beta</button></div>
