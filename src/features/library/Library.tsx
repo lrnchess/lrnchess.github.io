@@ -4,6 +4,7 @@ import { conceptState } from '../../core/profile.ts'
 import { concepts, stageTitles } from '../../content/concepts.ts'
 import { MiniBoard } from '../../chess/MiniBoard.tsx'
 import { loadOpenings } from '../../data/content.ts'
+import { popularOpenings } from '../../content/popularOpenings.ts'
 import type { Opening } from '../../data/content.ts'
 import { useProfile } from '../../data/store.ts'
 import { Link, routes } from '../../app/router.tsx'
@@ -11,7 +12,7 @@ import { Icon } from '../../ui/icons.tsx'
 import { formatDate } from '../../ui/kit.tsx'
 import './library.css'
 
-type Tab = 'concepts' | 'openings' | 'notebook'
+type Tab = 'concepts' | 'popular' | 'openings' | 'notebook'
 const stateLabel = { unassessed: 'Not started', learning: 'Learning', mastered: 'Mastered', review: 'Needs review' } as const
 
 export default function Library() {
@@ -24,13 +25,14 @@ export default function Library() {
       <p className="lead">Every concept, every catalogued opening and every mistake you’ve saved, in one place.</p>
     </header>
     <div className="row">
-      <div className="chips" role="tablist" aria-label="Library sections">{([['concepts', 'Concepts'], ['openings', 'Openings'], ['notebook', 'Mistake notebook (' + profile.cards.length + ')']] as const).map(([id, label]) =>
+      <div className="chips" role="tablist" aria-label="Library sections">{([['concepts', 'Concepts'], ['popular', 'Popular openings'], ['openings', 'All openings'], ['notebook', 'Mistake notebook (' + profile.cards.length + ')']] as const).map(([id, label]) =>
         <button key={id} role="tab" aria-selected={tab === id} className="chip" aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}</div>
       <span className="spacer" />
-      {tab !== 'notebook' && <label className="search"><Icon name="search" /><input className="input" type="search" placeholder={tab === 'concepts' ? 'Search concepts' : 'Search by name or ECO code'} aria-label="Search"
+      {(tab === 'concepts' || tab === 'openings') && <label className="search"><Icon name="search" /><input className="input" type="search" placeholder={tab === 'concepts' ? 'Search concepts' : 'Search by name or ECO code'} aria-label="Search"
         value={query} onChange={(event) => setQuery(event.target.value)} /></label>}
     </div>
     {tab === 'concepts' && <Concepts query={query} />}
+    {tab === 'popular' && <Popular />}
     {tab === 'openings' && <Openings query={query} />}
     {tab === 'notebook' && <Notebook />}
   </div>
@@ -71,12 +73,22 @@ function Openings({ query }: { query: string }) {
   </div>
 }
 
-function OpeningRow({ opening }: { opening: Opening }) {
+function Popular() {
+  return <div className="stack">
+    <p className="faint" style={{ fontSize: '0.85rem' }}>A hand-picked starting list. Open any of them in Analyze to play through the moves, or search the full catalogue under All openings.</p>
+    {popularOpenings.map(({ group, openings }) => <section key={group} className="stack" style={{ ['--gap' as string]: '8px' }}>
+      <h2>{group}</h2>
+      <ul className="openings">{openings.map((opening) => <OpeningRow key={opening.name} opening={{ ...opening, id: 0 }} about={opening.about} />)}</ul>
+    </section>)}
+  </div>
+}
+
+function OpeningRow({ opening, about }: { opening: Opening; about?: string }) {
   const fen = useMemo(() => { const chess = new Chess(); try { chess.loadPgn(opening.pgn) } catch { return null } return chess.fen() }, [opening.pgn])
   if (!fen) return null
   return <li className="opening">
     <MiniBoard fen={fen} size={84} label={opening.name + ' position'} />
-    <div><strong>{opening.name}</strong><small className="num">{opening.eco} · {opening.pgn}</small></div>
+    <div><strong>{opening.name}</strong><small className="num">{opening.eco} · {opening.pgn}</small>{about && <small className="muted">{about}</small>}</div>
     <Link to={routes.analyze + '?fen=' + encodeURIComponent(fen)} className="btn small quiet">Analyse</Link>
   </li>
 }

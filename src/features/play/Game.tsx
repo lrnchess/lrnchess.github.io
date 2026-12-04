@@ -255,7 +255,7 @@ export function Game({ setup, initial, onEnd, onExit, header }: { setup: GameSet
   const myClock = setup.clock ? clocks[setup.color === 'w' ? 0 : 1] : null
   const botClock = setup.clock ? clocks[setup.color === 'w' ? 1 : 0] : null
 
-  return <div className="stage">
+  return <div className="stage game-stage">
     <div className="stage-board">
       <Board fen={fen} orientation={orientation} movable={result || pendingTakeback ? false : setup.color} onMove={onMove}
         premove={result ? null : premove} onPremove={setPremove}

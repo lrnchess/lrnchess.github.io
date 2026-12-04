@@ -36,3 +36,5 @@
 .task .badge svg { width: 18px; height: 18px; }
 .task small { display: block; color: var(--faint); font-size: 0.82rem; }
 @media (max-width: 1000px) { .daily-layout { grid-template-columns: 1fr; } }
+/* A game in Play fills the screen: centre it vertically too, instead of leaving a gap underneath. */
+@media (min-width: 1061px) { .main > .game-stage { min-height: calc(100dvh - 92px); align-content: center; } }
